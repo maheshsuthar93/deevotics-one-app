@@ -1,10 +1,10 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/features/projects/data/models/project_model.dart';
-import 'package:board_cut/features/projects/presentation/viewmodels/projects_view_model.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/features/projects/data/models/project_model.dart';
+import 'package:deevotics_one/features/projects/presentation/viewmodels/projects_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:board_cut/shared/shared.dart';
+import 'package:deevotics_one/shared/shared.dart';
 import 'package:provider/provider.dart';
 
 class ProjectsPage extends BaseStatefulScreen {

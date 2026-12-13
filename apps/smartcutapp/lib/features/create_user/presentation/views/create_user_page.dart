@@ -1,14 +1,13 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/features/create_user/presentation/viewmodels/create_user_view_model.dart';
-import 'package:board_cut/shared/shared.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/features/create_user/presentation/viewmodels/create_user_view_model.dart';
+import 'package:deevotics_one/shared/shared.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../../../core/network/api_error_feedback.dart';
-
 class CreateUserPage extends BaseStatefulScreen {
-  const CreateUserPage({super.key, this.user});
+  const CreateUserPage({super.key, this.user, this.platformCompanyId});
+  final String? platformCompanyId;
 
   final UserModel? user;
 
@@ -19,18 +18,15 @@ class CreateUserPage extends BaseStatefulScreen {
 }
 
 class _CreateUserPageState extends BaseState<CreateUserPage> {
-  final _viewModel = sl<CreateUserViewModel>();
+  late final _viewModel = sl<CreateUserViewModel>(
+    param1: widget.platformCompanyId,
+  );
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   UserRole? _selectedRole;
   UserStatus? _selectedStatus;
-  CompanyModel? _selectedCompany;
-  List<CompanyModel> _companies = [];
-  String? _companiesError;
-  bool _isSuperAdmin = false;
-  bool _isLoadingCompanies = false;
   bool _isSaving = false;
 
   @override
@@ -40,19 +36,6 @@ class _CreateUserPageState extends BaseState<CreateUserPage> {
     _emailController.text = widget.user?.email ?? '';
     _selectedRole = widget.user?.role;
     _selectedStatus = widget.user?.status ?? UserStatus.active;
-    _loadCompanyAccess();
-  }
-
-  Future<void> _loadCompanyAccess() async {
-    await _viewModel.loadCompanyAccess(isEditing: widget.isEditing);
-    if (!mounted) return;
-    setState(() {
-      _isSuperAdmin = _viewModel.isSuperAdmin;
-      _companies = _viewModel.companies;
-      _companiesError = _viewModel.companiesError;
-      _isLoadingCompanies = _viewModel.isLoadingCompanies;
-      if (_companies.length == 1) _selectedCompany = _companies.first;
-    });
   }
 
   @override
@@ -113,10 +96,6 @@ class _CreateUserPageState extends BaseState<CreateUserPage> {
                         Expanded(child: _statusField),
                       ],
                     ),
-                    if (_isSuperAdmin &&
-                        !widget.isEditing &&
-                        _selectedRole != UserRole.superAdmin)
-                      _companyField,
                     Row(
                       spacing: 10,
                       children: [Expanded(child: _passwordField)],
@@ -203,13 +182,9 @@ class _CreateUserPageState extends BaseState<CreateUserPage> {
 
   Widget get _roleField => _buildAutoCompleteField(
     labelText: 'Role',
-    options: _isSuperAdmin
+    options: widget.platformCompanyId != null
         ? UserRole.values
-        : UserRole.values
-              .where(
-                (role) => role != UserRole.admin && role != UserRole.superAdmin,
-              )
-              .toList(),
+        : UserRole.values.where((role) => role != UserRole.admin).toList(),
     initialValue: _selectedRole == null ? null : _roleLabel(_selectedRole!),
     displayStringForOption: _roleLabel,
     onSelected: (value) => setState(() => _selectedRole = value),
@@ -224,7 +199,7 @@ class _CreateUserPageState extends BaseState<CreateUserPage> {
   Widget get _statusField => _buildAutoCompleteField(
     labelText: 'Status',
     options: Constants.userStatus,
-    initialValue: _statusLabel(widget.user?.status),
+    initialValue: _statusLabel(_selectedStatus),
     displayStringForOption: (name) => name,
     isRequired: true,
     prefixIcon: const Icon(
@@ -240,44 +215,6 @@ class _CreateUserPageState extends BaseState<CreateUserPage> {
     },
   );
 
-  Widget get _companyField {
-    if (_isLoadingCompanies) {
-      return const LinearProgressIndicator();
-    }
-    if (_companiesError != null) {
-      return Align(
-        alignment: Alignment.centerLeft,
-        child: Text(
-          'Could not load companies: $_companiesError',
-          style: AppTextStyle.labelSmall.copyWith(color: AppColors.errorColor),
-        ),
-      );
-    }
-    if (_companies.isEmpty) {
-      return Align(
-        alignment: Alignment.centerLeft,
-        child: Text(
-          'Create a company before adding users.',
-          style: AppTextStyle.labelSmall.copyWith(color: AppColors.errorColor),
-        ),
-      );
-    }
-    return _buildAutoCompleteField<CompanyModel>(
-      labelText: 'Company',
-      hintText: 'Choose the user’s company',
-      options: _companies,
-      initialValue: _selectedCompany?.name,
-      displayStringForOption: (company) => company.name,
-      onSelected: (company) => _selectedCompany = company,
-      isRequired: true,
-      prefixIcon: const Icon(
-        Icons.business,
-        color: AppColors.textFieldIcon,
-        size: 20,
-      ),
-    );
-  }
-
   Widget get _buildCreateButton => ButtonWidget(
     label: widget.isEditing ? 'Update User' : 'Create User',
     onPressed: _submit,
@@ -291,25 +228,12 @@ class _CreateUserPageState extends BaseState<CreateUserPage> {
     final status = _selectedStatus;
     if (role == null || status == null) return;
 
-    if (user == null &&
-        _isSuperAdmin &&
-        role != UserRole.superAdmin &&
-        _selectedCompany == null) {
-      showApiErrorFeedback('Choose a company for this user.');
-      return;
-    }
-
     final data = <String, dynamic>{
       'name': _nameController.text.trim(),
       'email': _emailController.text.trim(),
       'role': _roleToApiValue(role),
+      'status': _statusToApiValue(status),
     };
-    if (user != null) {
-      data['status'] = _statusToApiValue(status);
-      data['companyId'] = user.companyId;
-    } else if (_isSuperAdmin && role != UserRole.superAdmin) {
-      data['companyId'] = _selectedCompany!.id;
-    }
     final password = _passwordController.text.trim();
     if (password.isNotEmpty || user == null) data['password'] = password;
 
@@ -332,7 +256,6 @@ class _CreateUserPageState extends BaseState<CreateUserPage> {
     UserRole.manager => 'Manager',
     UserRole.operator => 'Operator',
     UserRole.sales => 'Sales',
-    UserRole.superAdmin => 'Super Admin',
   };
 
   String? _statusLabel(UserStatus? status) => switch (status) {
@@ -354,7 +277,6 @@ class _CreateUserPageState extends BaseState<CreateUserPage> {
     UserRole.manager => 'MANAGER',
     UserRole.operator => 'OPERATOR',
     UserRole.sales => 'SALES',
-    UserRole.superAdmin => 'SUPER_ADMIN',
   };
 
   String _statusToApiValue(UserStatus status) => switch (status) {
@@ -409,6 +331,7 @@ class _CreateUserPageState extends BaseState<CreateUserPage> {
       labelText: labelText,
       prefixIcon: prefixIcon,
       isRequired: isRequired,
+      obscureText: controller == _passwordController,
       controller: controller,
     );
   }

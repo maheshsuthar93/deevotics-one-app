@@ -1,8 +1,8 @@
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/features/projects/domain/usecases/get_project_analytics.dart';
-import 'package:board_cut/features/projects/domain/usecases/get_project_by_id.dart';
-import 'package:board_cut/features/projects/domain/usecases/create_project.dart';
-import 'package:board_cut/features/projects/domain/usecases/update_project.dart';
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/features/projects/domain/usecases/get_project_analytics.dart';
+import 'package:deevotics_one/features/projects/domain/usecases/get_project_by_id.dart';
+import 'package:deevotics_one/features/projects/domain/usecases/create_project.dart';
+import 'package:deevotics_one/features/projects/domain/usecases/update_project.dart';
 
 import 'data/data_sources/remote/project_remote_data_source.dart';
 import 'data/data_sources/remote/project_remote_data_source_impl.dart';

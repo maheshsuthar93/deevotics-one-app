@@ -1,4 +1,4 @@
-import 'package:board_cut/core/core.dart';
+import 'package:deevotics_one/core/core.dart';
 import 'package:flutter/foundation.dart';
 
 /// Holds the state shared by the inventory form and exposes the options that

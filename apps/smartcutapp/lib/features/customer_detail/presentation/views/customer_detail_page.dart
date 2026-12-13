@@ -1,9 +1,9 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/features/customers/data/models/customer_model.dart';
-import 'package:board_cut/features/customer_detail/presentation/viewmodels/customer_detail_view_model.dart';
-import 'package:board_cut/features/projects/data/models/project_model.dart';
-import 'package:board_cut/shared/shared.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/features/customers/data/models/customer_model.dart';
+import 'package:deevotics_one/features/customer_detail/presentation/viewmodels/customer_detail_view_model.dart';
+import 'package:deevotics_one/features/projects/data/models/project_model.dart';
+import 'package:deevotics_one/shared/shared.dart';
 import 'package:flutter/material.dart';
 
 class CustomerDetailPage extends BaseStatefulScreen {

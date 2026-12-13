@@ -1,4 +1,4 @@
-# SmartCut Project Architecture
+# Deevotics One Project Architecture
 
 ## Workspace
 

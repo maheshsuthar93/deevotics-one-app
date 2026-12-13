@@ -1,4 +1,4 @@
-import 'package:board_cut/core/enums/enums.dart';
+import 'package:deevotics_one/core/enums/enums.dart';
 
 extension OptimizationLayoutStatusExt on LayoutStatus {
   String get label {

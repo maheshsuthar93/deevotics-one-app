@@ -1,7 +1,7 @@
-name: smartcut
-description: "A new Flutter project."
+name: deevotics_one_workspace
+description: "Flutter workspace for Deevotics One."
 version: 0.0.1
-homepage:
+homepage: https://deevotics.com
 
 environment:
   sdk: ^3.13.5

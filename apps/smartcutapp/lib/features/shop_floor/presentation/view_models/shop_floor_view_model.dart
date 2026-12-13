@@ -1,9 +1,9 @@
-import 'package:board_cut/core/enums/enums.dart';
-import 'package:board_cut/core/extensions/process_status_ext.dart';
-import 'package:board_cut/features/piece_detail/data/model/selected_piece_model.dart';
-import 'package:board_cut/features/piece_detail/domain/usecases/get_piece_by_code.dart';
-import 'package:board_cut/features/piece_detail/domain/usecases/get_piece_by_id.dart';
-import 'package:board_cut/features/piece_detail/domain/usecases/update_piece_process_status.dart';
+import 'package:deevotics_one/core/enums/enums.dart';
+import 'package:deevotics_one/core/extensions/process_status_ext.dart';
+import 'package:deevotics_one/features/piece_detail/data/model/selected_piece_model.dart';
+import 'package:deevotics_one/features/piece_detail/domain/usecases/get_piece_by_code.dart';
+import 'package:deevotics_one/features/piece_detail/domain/usecases/get_piece_by_id.dart';
+import 'package:deevotics_one/features/piece_detail/domain/usecases/update_piece_process_status.dart';
 import 'package:flutter/foundation.dart';
 
 class ShopFloorViewModel extends ChangeNotifier {

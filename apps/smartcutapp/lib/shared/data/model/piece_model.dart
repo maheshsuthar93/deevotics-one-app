@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:board_cut/core/enums/enums.dart';
+import 'package:deevotics_one/core/enums/enums.dart';
 
 part 'piece_model.freezed.dart';
 

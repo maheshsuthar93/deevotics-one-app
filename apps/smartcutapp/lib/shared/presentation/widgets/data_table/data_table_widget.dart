@@ -1,4 +1,4 @@
-import 'package:board_cut/core/core.dart';
+import 'package:deevotics_one/core/core.dart';
 import 'package:flutter/material.dart';
 
 import '../empty/empty_state_widget.dart';
@@ -15,6 +15,7 @@ class DataTableWidget extends StatelessWidget {
     this.showEmptyRows = true,
     this.availableRowsPerPage,
     this.onPageChanged,
+    this.initialFirstRowIndex = 0,
     this.emptyState,
   });
 
@@ -25,6 +26,7 @@ class DataTableWidget extends StatelessWidget {
   final List<DataColumn> columns;
 
   final int rowsPerPage;
+  final int initialFirstRowIndex;
   final bool showCheckboxColumn;
   final bool showEmptyRows;
   final List<int>? availableRowsPerPage;
@@ -61,6 +63,7 @@ class DataTableWidget extends StatelessWidget {
         // availableRowsPerPage: availableRowsPerPage,
         columns: columns,
         source: dataSource,
+        initialFirstRowIndex: initialFirstRowIndex,
         onPageChanged: onPageChanged,
       ),
     );

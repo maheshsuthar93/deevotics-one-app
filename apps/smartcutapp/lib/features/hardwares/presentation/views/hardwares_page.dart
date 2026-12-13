@@ -1,13 +1,13 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:board_cut/core/auth/role_access.dart';
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/features/hardwares/data/models/hardware_model.dart';
-import 'package:board_cut/features/hardwares/presentation/viewmodels/hardwares_view_model.dart';
-import 'package:board_cut/features/warehouses/data/models/warehouse_model.dart';
-import 'package:board_cut/shared/shared.dart';
+import 'package:deevotics_one/core/auth/role_access.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/features/hardwares/data/models/hardware_model.dart';
+import 'package:deevotics_one/features/hardwares/presentation/viewmodels/hardwares_view_model.dart';
+import 'package:deevotics_one/features/warehouses/data/models/warehouse_model.dart';
+import 'package:deevotics_one/shared/shared.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';

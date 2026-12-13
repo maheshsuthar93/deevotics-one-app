@@ -1,76 +1,82 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class AuthInterceptor extends Interceptor {
   AuthInterceptor(this.storage);
-
-  static const _accessTokenKey = 'auth_access_token';
-  static const _tokenTypeKey = 'auth_token_type';
-
   final FlutterSecureStorage storage;
-  final ValueNotifier<String?> activeCompanyId = ValueNotifier(null);
-  VoidCallback? onCompanyInactive;
-  String? _accessToken;
-  String? _activeCompanyId;
-  String _tokenType = 'Bearer';
-  bool _companyInactiveLogoutStarted = false;
+  final _tokens = <bool, String>{};
+  final _timers = <bool, Timer>{};
+  void Function(bool platform)? onExpired;
+
+  String _prefix(bool platform) => platform ? 'platform_auth' : 'auth';
 
   Future<void> restoreToken() async {
-    _accessToken = await storage.read(key: _accessTokenKey);
-    _tokenType = await storage.read(key: _tokenTypeKey) ?? 'Bearer';
-    _activeCompanyId = await storage.read(key: 'auth_active_company_id');
-    activeCompanyId.value = _activeCompanyId;
-    if (_accessToken?.isEmpty ?? true) _accessToken = null;
-  }
-
-  Future<void> setAccessToken(
-    String accessToken, {
-    String tokenType = 'Bearer',
-  }) async {
-    await storage.write(key: _accessTokenKey, value: accessToken);
-    await storage.write(key: _tokenTypeKey, value: tokenType);
-    await storage.delete(key: 'auth_active_company_id');
-    _accessToken = accessToken;
-    _activeCompanyId = null;
-    activeCompanyId.value = null;
-    _tokenType = tokenType;
-    _companyInactiveLogoutStarted = false;
-  }
-
-  Future<void> setActiveCompanyId(String? companyId) async {
-    if (companyId == null || companyId.isEmpty) {
-      await storage.delete(key: 'auth_active_company_id');
-    } else {
-      await storage.write(key: 'auth_active_company_id', value: companyId);
+    for (final platform in [false, true]) {
+      final token = await storage.read(
+        key: '${_prefix(platform)}_access_token',
+      );
+      if (token != null) _schedule(platform, token);
     }
-    _activeCompanyId = companyId;
-    activeCompanyId.value = companyId;
+    await storage.delete(key: 'auth_active_company_id');
   }
 
-  Future<void> clearToken() async {
-    _accessToken = null;
-    _activeCompanyId = null;
-    activeCompanyId.value = null;
-    _tokenType = 'Bearer';
-    await storage.delete(key: _accessTokenKey);
-    await storage.delete(key: _tokenTypeKey);
-    await storage.delete(key: 'auth_active_company_id');
+  bool hasSession(bool platform) => _tokens.containsKey(platform);
+
+  void _schedule(bool platform, String token) {
+    _timers.remove(platform)?.cancel();
+    try {
+      final payload = jsonDecode(
+        utf8.decode(base64Url.decode(base64Url.normalize(token.split('.')[1]))),
+      );
+      final remaining = DateTime.fromMillisecondsSinceEpoch(
+        (payload['exp'] as int) * 1000,
+      ).difference(DateTime.now());
+      if (remaining <= Duration.zero) return;
+      _tokens[platform] = token;
+      _timers[platform] = Timer(remaining, () => _expire(platform));
+    } on FormatException {
+      _tokens.remove(platform);
+    } on RangeError {
+      _tokens.remove(platform);
+    } on TypeError {
+      _tokens.remove(platform);
+    }
+  }
+
+  Future<void> setAccessToken(String token, {bool platform = false}) async {
+    await storage.write(key: '${_prefix(platform)}_access_token', value: token);
+    _schedule(platform, token);
+  }
+
+  Future<void> clearToken({bool platform = false}) async {
+    _tokens.remove(platform);
+    _timers.remove(platform)?.cancel();
+    await Future.wait([
+      for (final key in [
+        'access_token',
+        'token_type',
+        'user_name',
+        'user_email',
+        'user_role',
+      ])
+        storage.delete(key: '${_prefix(platform)}_$key'),
+    ]);
+  }
+
+  Future<void> _expire(bool platform) async {
+    await clearToken(platform: platform);
+    onExpired?.call(platform);
   }
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
-    final token = _accessToken;
-    if (token != null && token.isNotEmpty) {
-      options.headers['Authorization'] = '$_tokenType $token';
-    }
-    final companyId = _activeCompanyId;
-    if (companyId != null && companyId.isNotEmpty) {
-      options.headers['X-Company-Id'] = companyId;
-    } else {
-      options.headers.remove('X-Company-Id');
+    final path = options.uri.path;
+    final token = _tokens[path.startsWith('/api/platform/')];
+    if (token != null && !path.endsWith('/auth/login')) {
+      options.headers['Authorization'] = 'Bearer $token';
     }
     handler.next(options);
   }
@@ -78,28 +84,16 @@ class AuthInterceptor extends Interceptor {
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
     final data = err.response?.data;
-    final companyIsInactive =
-        err.response?.statusCode == 403 &&
-        data is Map &&
-        data['message'] == 'Company is inactive';
-
-    if (companyIsInactive && !_companyInactiveLogoutStarted) {
-      _companyInactiveLogoutStarted = true;
-      unawaited(_logoutForInactiveCompany());
+    final platform = err.requestOptions.uri.path.startsWith('/api/platform/');
+    final token = _tokens[platform];
+    if (token != null &&
+        err.requestOptions.headers['Authorization'] == 'Bearer $token' &&
+        (err.response?.statusCode == 401 ||
+            (err.response?.statusCode == 403 &&
+                data is Map &&
+                data['message'] == 'Company is inactive'))) {
+      unawaited(_expire(platform));
     }
     handler.next(err);
-  }
-
-  Future<void> _logoutForInactiveCompany() async {
-    try {
-      await clearToken();
-      await Future.wait([
-        storage.delete(key: 'auth_user_name'),
-        storage.delete(key: 'auth_user_email'),
-        storage.delete(key: 'auth_user_role'),
-      ]);
-    } finally {
-      onCompanyInactive?.call();
-    }
   }
 }

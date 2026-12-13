@@ -1,15 +1,15 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/features/customers/data/models/customer_model.dart';
-import 'package:board_cut/features/customers/domain/usecases/get_customers.dart';
-import 'package:board_cut/features/factories/data/models/factory_model.dart';
-import 'package:board_cut/features/factories/domain/usecases/get_factories.dart';
-import 'package:board_cut/features/create_order/presentation/viewmodels/create_order_view_model.dart';
-import 'package:board_cut/features/orders/data/models/order_model.dart';
-import 'package:board_cut/features/orders/domain/usecases/get_order_for_update.dart';
-import 'package:board_cut/features/projects/data/models/project_model.dart';
-import 'package:board_cut/features/projects/domain/usecases/get_projects.dart';
-import 'package:board_cut/shared/shared.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/features/customers/data/models/customer_model.dart';
+import 'package:deevotics_one/features/customers/domain/usecases/get_customers.dart';
+import 'package:deevotics_one/features/factories/data/models/factory_model.dart';
+import 'package:deevotics_one/features/factories/domain/usecases/get_factories.dart';
+import 'package:deevotics_one/features/create_order/presentation/viewmodels/create_order_view_model.dart';
+import 'package:deevotics_one/features/orders/data/models/order_model.dart';
+import 'package:deevotics_one/features/orders/domain/usecases/get_order_for_update.dart';
+import 'package:deevotics_one/features/projects/data/models/project_model.dart';
+import 'package:deevotics_one/features/projects/domain/usecases/get_projects.dart';
+import 'package:deevotics_one/shared/shared.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

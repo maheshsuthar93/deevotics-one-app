@@ -1,5 +1,5 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/features/materials/data/models/material_model.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/features/materials/data/models/material_model.dart';
 
 abstract class MaterialRemoteDataSource {
   Future<PaginatedResult<MaterialModel>> getMaterials({

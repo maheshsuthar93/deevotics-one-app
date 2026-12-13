@@ -3,6 +3,7 @@ export 'extensions/date_ext.dart';
 export 'theme/theme.dart';
 export 'router/router.dart';
 export 'util/constants.dart';
+export 'util/app_brand.dart';
 export 'util/responsive_helper.dart';
 export 'network/dio_error_handler.dart';
 export 'error/failure.dart';

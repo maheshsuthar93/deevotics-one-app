@@ -1,11 +1,11 @@
 {
-    "name": "SmartIndOne",
-    "short_name": "SmartIndOne",
+    "name": "Deevotics One",
+    "short_name": "Deevotics One",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "One platform for your whole business.",
+    "background_color": "#F5F7FC",
+    "theme_color": "#2455D6",
+    "description": "Deevotics One by Deevotics Technologies. Optimize. Produce. Deliver.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

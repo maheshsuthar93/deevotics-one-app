@@ -1,4 +1,4 @@
-import 'package:board_cut/core/theme/theme.dart';
+import 'package:deevotics_one/core/theme/theme.dart';
 import 'package:flutter/material.dart';
 
 class TableHeader extends StatelessWidget {

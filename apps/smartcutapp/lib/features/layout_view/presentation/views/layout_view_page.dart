@@ -1,9 +1,9 @@
-import 'package:board_cut/core/core.dart' hide PieceStatus;
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/features/layout_view/data/model/optimization_material_group_model.dart';
-import 'package:board_cut/features/layout_view/presentation/extensions/optimization_material_group_mapper.dart';
-import 'package:board_cut/features/layout_view/presentation/view_models/layout_view_view_model.dart';
-import 'package:board_cut/shared/shared.dart';
+import 'package:deevotics_one/core/core.dart' hide PieceStatus;
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/features/layout_view/data/model/optimization_material_group_model.dart';
+import 'package:deevotics_one/features/layout_view/presentation/extensions/optimization_material_group_mapper.dart';
+import 'package:deevotics_one/features/layout_view/presentation/view_models/layout_view_view_model.dart';
+import 'package:deevotics_one/shared/shared.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:sheet_viewer/sheet_viewer.dart';

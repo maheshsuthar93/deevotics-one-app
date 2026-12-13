@@ -1,6 +1,6 @@
-import 'package:board_cut/features/customers/data/models/customer_model.dart';
-import 'package:board_cut/features/customers/domain/usecases/get_customer_analytics.dart';
-import 'package:board_cut/features/customers/domain/usecases/get_customers.dart';
+import 'package:deevotics_one/features/customers/data/models/customer_model.dart';
+import 'package:deevotics_one/features/customers/domain/usecases/get_customer_analytics.dart';
+import 'package:deevotics_one/features/customers/domain/usecases/get_customers.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 

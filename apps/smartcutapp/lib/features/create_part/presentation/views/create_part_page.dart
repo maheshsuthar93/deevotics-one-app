@@ -1,10 +1,10 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/features/create_part/data/models/part_material_option.dart';
-import 'package:board_cut/features/create_part/data/models/part_request_model.dart';
-import 'package:board_cut/features/create_part/presentation/viewmodels/create_part_view_model.dart';
-import 'package:board_cut/features/part_detail/data/model/part_detail_model.dart';
-import 'package:board_cut/shared/shared.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/features/create_part/data/models/part_material_option.dart';
+import 'package:deevotics_one/features/create_part/data/models/part_request_model.dart';
+import 'package:deevotics_one/features/create_part/presentation/viewmodels/create_part_view_model.dart';
+import 'package:deevotics_one/features/part_detail/data/model/part_detail_model.dart';
+import 'package:deevotics_one/shared/shared.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';

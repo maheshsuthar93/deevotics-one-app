@@ -1,7 +1,7 @@
 // import 'dart:ui';
 //
-// import 'package:board_cut/core/util/cut_manager.dart';
-// import 'package:board_cut/shared/shared.dart';
+// import 'package:deevotics_one/core/util/cut_manager.dart';
+// import 'package:deevotics_one/shared/shared.dart';
 // import 'package:flutter/cupertino.dart';
 //
 // import 'free_rect_model.dart';

@@ -1,5 +1,5 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/shared/data/model/company_model.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/shared/data/model/company_model.dart';
 import 'package:fpdart/fpdart.dart';
 
 import '../../domain/repositories/company_repository.dart';
@@ -25,4 +25,8 @@ class CompanyRepositoryImpl implements CompanyRepository {
   }) => safeCall(
     () => remoteDataSource.updateCompany(companyId: companyId, data: data),
   );
+
+  @override
+  Future<Either<Failure, CompanyModel>> getCompany(String id) =>
+      safeCall(() => remoteDataSource.getCompany(id));
 }

@@ -1,4 +1,4 @@
-import 'package:board_cut/shared/data/model/company_model.dart';
+import 'package:deevotics_one/shared/data/model/company_model.dart';
 
 import '../../models/subscription_models.dart';
 import '../../models/subscription_dashboard_model.dart';

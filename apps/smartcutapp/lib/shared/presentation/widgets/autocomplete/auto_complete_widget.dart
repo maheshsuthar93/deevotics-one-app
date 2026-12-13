@@ -1,5 +1,5 @@
-import 'package:board_cut/core/theme/app_size.dart';
-import 'package:board_cut/shared/presentation/widgets/textformfield/text_form_field_widget.dart';
+import 'package:deevotics_one/core/theme/app_size.dart';
+import 'package:deevotics_one/shared/presentation/widgets/textformfield/text_form_field_widget.dart';
 import 'package:flutter/material.dart';
 
 class AutoCompleteWidget<T extends Object> extends StatelessWidget {

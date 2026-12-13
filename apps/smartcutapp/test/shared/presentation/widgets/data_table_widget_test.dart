@@ -1,4 +1,4 @@
-import 'package:board_cut/shared/presentation/widgets/data_table/data_table_widget.dart';
+import 'package:deevotics_one/shared/presentation/widgets/data_table/data_table_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

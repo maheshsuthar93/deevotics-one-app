@@ -1,5 +1,5 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/shared/presentation/widgets/bordered_panel/bordered_panel.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/shared/presentation/widgets/bordered_panel/bordered_panel.dart';
 import 'package:flutter/material.dart';
 
 class EmptyStateWidget extends StatelessWidget {

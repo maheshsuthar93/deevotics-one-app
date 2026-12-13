@@ -1,4 +1,4 @@
-import 'package:board_cut/shared/shared.dart';
+import 'package:deevotics_one/shared/shared.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'package_item_model.freezed.dart';

@@ -1,6 +1,6 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/features/layout_view/domain/usecases/get_sheet_by_id.dart';
-import 'package:board_cut/features/layout_view/domain/usecases/select_optimization_layout.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/features/layout_view/domain/usecases/get_sheet_by_id.dart';
+import 'package:deevotics_one/features/layout_view/domain/usecases/select_optimization_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:fpdart/fpdart.dart';
 

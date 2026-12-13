@@ -1,4 +1,4 @@
-import 'package:board_cut/core/core.dart';
+import 'package:deevotics_one/core/core.dart';
 import 'package:flutter/material.dart';
 
 enum ButtonType { primary, secondary, danger }

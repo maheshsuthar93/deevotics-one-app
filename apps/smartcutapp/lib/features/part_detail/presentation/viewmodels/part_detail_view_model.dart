@@ -1,6 +1,6 @@
-import 'package:board_cut/features/part_detail/data/model/model.dart';
-import 'package:board_cut/features/part_detail/domain/usecases/get_part_by_id.dart';
-import 'package:board_cut/features/part_detail/domain/usecases/get_pieces_by_part_id.dart';
+import 'package:deevotics_one/features/part_detail/data/model/model.dart';
+import 'package:deevotics_one/features/part_detail/domain/usecases/get_part_by_id.dart';
+import 'package:deevotics_one/features/part_detail/domain/usecases/get_pieces_by_part_id.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 

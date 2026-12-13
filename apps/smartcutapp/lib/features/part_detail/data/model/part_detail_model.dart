@@ -1,4 +1,4 @@
-import 'package:board_cut/core/enums/enums.dart';
+import 'package:deevotics_one/core/enums/enums.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'part_detail_model.freezed.dart';

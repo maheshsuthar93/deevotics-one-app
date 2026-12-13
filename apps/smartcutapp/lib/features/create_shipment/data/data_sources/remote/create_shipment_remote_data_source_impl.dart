@@ -1,7 +1,7 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/features/create_shipment/data/models/create_shipment_order_model.dart';
-import 'package:board_cut/features/create_shipment/data/models/create_shipment_project_model.dart';
-import 'package:board_cut/features/create_shipment/data/models/shipment_driver_model.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/features/create_shipment/data/models/create_shipment_order_model.dart';
+import 'package:deevotics_one/features/create_shipment/data/models/create_shipment_project_model.dart';
+import 'package:deevotics_one/features/create_shipment/data/models/shipment_driver_model.dart';
 import 'package:dio/dio.dart';
 
 import 'create_shipment_remote_data_source.dart';

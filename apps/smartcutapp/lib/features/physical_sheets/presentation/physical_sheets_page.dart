@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/features/physical_sheets/physical_sheets_view_model.dart';
-import 'package:board_cut/features/physical_sheets/data/models/physical_sheet_model.dart';
-import 'package:board_cut/features/receive_sheets/presentation/receive_sheets_popup.dart';
-import 'package:board_cut/shared/shared.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/features/physical_sheets/physical_sheets_view_model.dart';
+import 'package:deevotics_one/features/physical_sheets/data/models/physical_sheet_model.dart';
+import 'package:deevotics_one/features/receive_sheets/presentation/receive_sheets_popup.dart';
+import 'package:deevotics_one/shared/shared.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

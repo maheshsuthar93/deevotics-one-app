@@ -1,6 +1,6 @@
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/features/shipments/domain/usecases/get_shipments.dart';
-import 'package:board_cut/features/shipments/presentation/viewmodels/shipments_view_model.dart';
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/features/shipments/domain/usecases/get_shipments.dart';
+import 'package:deevotics_one/features/shipments/presentation/viewmodels/shipments_view_model.dart';
 
 import 'data/data_sources/remote/shipment_remote_data_source.dart';
 import 'data/data_sources/remote/shipment_remote_data_source_impl.dart';

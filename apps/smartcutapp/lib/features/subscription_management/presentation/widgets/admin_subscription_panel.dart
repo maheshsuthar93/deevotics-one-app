@@ -1,10 +1,10 @@
 import 'dart:convert';
 
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/features/subscription_management/data/models/subscription_models.dart';
-import 'package:board_cut/features/subscription_management/presentation/viewmodels/subscription_admin_view_model.dart';
-import 'package:board_cut/shared/shared.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/features/subscription_management/data/models/subscription_models.dart';
+import 'package:deevotics_one/features/subscription_management/presentation/viewmodels/subscription_admin_view_model.dart';
+import 'package:deevotics_one/shared/shared.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -1883,7 +1883,7 @@ Future<T?> _pushSubscriptionDialog<T>(
 }) async {
   final requestId = SubscriptionModalRequest.register(builder, controllers);
   try {
-    return await SubscriptionModalRoute(requestId: requestId).push<T>(context);
+    return await PlatformModalRoute(requestId: requestId).push<T>(context);
   } catch (_) {
     SubscriptionModalRequest.release(requestId);
     rethrow;

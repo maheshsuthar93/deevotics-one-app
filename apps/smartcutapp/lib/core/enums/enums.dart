@@ -4,8 +4,6 @@ part 'enums.g.dart';
 
 @JsonEnum(alwaysCreate: true)
 enum UserRole {
-  @JsonValue('SUPER_ADMIN')
-  superAdmin,
   @JsonValue('ADMIN')
   admin,
   @JsonValue('MANAGER')

@@ -1,12 +1,12 @@
-import 'package:board_cut/core/core.dart';
+import 'package:deevotics_one/core/core.dart';
 import 'package:fpdart/fpdart.dart';
 
 import '../../domain/repositories/physical_sheets_repository.dart';
 import '../data_sources/remote/physical_sheets_remote_data_source.dart';
 import '../models/physical_sheet_model.dart';
 
-import 'package:board_cut/features/materials/data/models/material_model.dart';
-import 'package:board_cut/features/warehouses/data/models/warehouse_model.dart';
+import 'package:deevotics_one/features/materials/data/models/material_model.dart';
+import 'package:deevotics_one/features/warehouses/data/models/warehouse_model.dart';
 
 class PhysicalSheetsRepositoryImpl implements PhysicalSheetsRepository {
   PhysicalSheetsRepositoryImpl(this.remote);

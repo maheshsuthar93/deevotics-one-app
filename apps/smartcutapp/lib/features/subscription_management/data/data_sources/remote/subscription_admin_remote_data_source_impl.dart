@@ -1,5 +1,5 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/shared/data/model/company_model.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/shared/data/model/company_model.dart';
 import 'package:dio/dio.dart';
 
 import '../../models/subscription_models.dart';
@@ -34,7 +34,7 @@ class SubscriptionAdminRemoteDataSourceImpl
 
   @override
   Future<List<CompanyModel>> getCompanies() => _getList(
-    '/api/companies',
+    '/api/platform/companies',
     (data) => data
         .map(
           (item) =>
@@ -45,7 +45,7 @@ class SubscriptionAdminRemoteDataSourceImpl
 
   @override
   Future<List<SubscriptionPlanModel>> getPlans() => _getList(
-    '/api/admin/subscription-plans',
+    '/api/platform/subscription-plans',
     (data) => data
         .map(
           (item) => SubscriptionPlanModel.fromJson(
@@ -58,7 +58,7 @@ class SubscriptionAdminRemoteDataSourceImpl
   @override
   Future<List<CompanySubscriptionModel>> getSubscriptions() async {
     final response = await apiClient.get(
-      '/api/admin/subscriptions',
+      '/api/platform/subscriptions',
       queryParameters: {'page': 1, 'limit': 100},
     );
     final result = ApiResponse<List<CompanySubscriptionModel>>.fromJson(
@@ -85,7 +85,7 @@ class SubscriptionAdminRemoteDataSourceImpl
   @override
   Future<List<SubscriptionPaymentModel>> getPayments(String subscriptionId) =>
       _getList(
-        '/api/admin/subscriptions/$subscriptionId/payments',
+        '/api/platform/subscriptions/$subscriptionId/payments',
         (data) => data
             .map(
               (item) => SubscriptionPaymentModel.fromJson(
@@ -98,7 +98,7 @@ class SubscriptionAdminRemoteDataSourceImpl
   @override
   Future<SubscriptionDashboardModel> getDashboard() async {
     final response = await apiClient.get(
-      '/api/admin/subscription-dashboard',
+      '/api/platform/subscription-dashboard',
       queryParameters: {'page': 1, 'limit': 8},
     );
     final result = ApiResponse<SubscriptionDashboardModel>.fromJson(
@@ -127,31 +127,34 @@ class SubscriptionAdminRemoteDataSourceImpl
 
   @override
   Future<void> createPlan(Map<String, dynamic> data) =>
-      _post('/api/admin/subscription-plans', data: data);
+      _post('/api/platform/subscription-plans', data: data);
   @override
   Future<void> updatePlan(String id, Map<String, dynamic> data) =>
-      _put('/api/admin/subscription-plans/$id', data: data);
+      _put('/api/platform/subscription-plans/$id', data: data);
   @override
   Future<void> setPlanStatus(String id, bool isActive) => _patch(
-    '/api/admin/subscription-plans/$id/status',
+    '/api/platform/subscription-plans/$id/status',
     data: {'isActive': isActive},
   );
   @override
   Future<void> createTrial(String companyId, String planId) => _post(
-    '/api/admin/companies/$companyId/subscription/trial',
+    '/api/platform/companies/$companyId/subscription/trial',
     data: {'planId': planId},
   );
   @override
   Future<void> createActivationInvoice(
     String companyId,
     Map<String, dynamic> data,
-  ) => _post('/api/admin/companies/$companyId/invoices/activation', data: data);
+  ) => _post(
+    '/api/platform/companies/$companyId/invoices/activation',
+    data: data,
+  );
   @override
   Future<void> createRenewalInvoice(
     String subscriptionId,
     Map<String, dynamic> data,
   ) => _post(
-    '/api/admin/subscriptions/$subscriptionId/invoices/renewal',
+    '/api/platform/subscriptions/$subscriptionId/invoices/renewal',
     data: data,
   );
   @override
@@ -159,24 +162,24 @@ class SubscriptionAdminRemoteDataSourceImpl
     String subscriptionId,
     Map<String, dynamic> data,
   ) => _post(
-    '/api/admin/subscriptions/$subscriptionId/invoices/factory-upgrade',
+    '/api/platform/subscriptions/$subscriptionId/invoices/factory-upgrade',
     data: data,
   );
   @override
   Future<void> verifyPayment(String id) =>
-      _patch('/api/admin/payments/$id/verify', data: {});
+      _patch('/api/platform/payments/$id/verify', data: {});
   @override
   Future<void> rejectPayment(String id, String reason) =>
-      _patch('/api/admin/payments/$id/reject', data: {'reason': reason});
+      _patch('/api/platform/payments/$id/reject', data: {'reason': reason});
   @override
   Future<void> refundPayment(String id, {String? reason}) => _patch(
-    '/api/admin/payments/$id/refund',
+    '/api/platform/payments/$id/refund',
     data: reason == null ? {} : {'reason': reason},
   );
   @override
   Future<void> suspend(String id) =>
-      _patch('/api/admin/subscriptions/$id/suspend', data: {});
+      _patch('/api/platform/subscriptions/$id/suspend', data: {});
   @override
   Future<void> reactivate(String id) =>
-      _patch('/api/admin/subscriptions/$id/reactivate', data: {});
+      _patch('/api/platform/subscriptions/$id/reactivate', data: {});
 }

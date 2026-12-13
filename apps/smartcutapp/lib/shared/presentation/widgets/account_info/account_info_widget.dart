@@ -1,5 +1,5 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/core/core_injection.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/core/core_injection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
@@ -7,10 +7,12 @@ class AccountInfoWidget extends StatefulWidget {
   const AccountInfoWidget({
     super.key,
     this.compact = false,
+    this.platform = false,
     this.fullWidth = false,
   });
 
   final bool compact;
+  final bool platform;
   final bool fullWidth;
 
   @override
@@ -22,10 +24,11 @@ class _AccountInfoWidgetState extends State<AccountInfoWidget> {
 
   Future<Map<String, String?>> _loadAccount() async {
     final storage = sl<FlutterSecureStorage>();
+    final prefix = widget.platform ? 'platform_auth' : 'auth';
     return {
-      'name': await storage.read(key: 'auth_user_name'),
-      'email': await storage.read(key: 'auth_user_email'),
-      'role': await storage.read(key: 'auth_user_role'),
+      'name': await storage.read(key: '${prefix}_user_name'),
+      'email': await storage.read(key: '${prefix}_user_email'),
+      'role': await storage.read(key: '${prefix}_user_role'),
     };
   }
 

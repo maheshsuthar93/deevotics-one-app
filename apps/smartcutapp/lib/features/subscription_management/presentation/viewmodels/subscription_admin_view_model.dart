@@ -1,5 +1,5 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/shared/data/model/company_model.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/shared/data/model/company_model.dart';
 import 'package:flutter/foundation.dart';
 import 'package:fpdart/fpdart.dart';
 

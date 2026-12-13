@@ -1,4 +1,4 @@
-# SmartCut Flutter App Agent Guide
+# Deevotics One Flutter App Agent Guide
 
 ## Structure
 
@@ -24,7 +24,7 @@
 - After a successful create or update, refresh the owning list/view model and verify both create and edit paths. Ensure the refreshed data is available when returning to the list.
 - Keep responsive behavior aligned with `BaseStatefulScreen`, `ScreenType`, and shared responsive helpers.
 - Shell screens get their title, back/menu control, and account action from `BasePage`; do not add duplicate page app bars or title headers. Keep `DialogHeaderWidget` for dialogs.
-- Use the registered Montserrat family through `AppTextStyle` and the app theme. Avoid setting another font family or relying on a platform default. Text widgets inherit Montserrat from the app theme; text drawn with `TextPainter` or a canvas renderer must set `AppTextStyle.fontFamily` explicitly.
+- Use the registered Inter family through `AppTextStyle` and the app theme. Avoid setting another font family or relying on a platform default. Text widgets inherit Inter from the app theme; text drawn with `TextPainter` or a canvas renderer must set `AppTextStyle.fontFamily` explicitly.
 - Surface failures to users with the existing `Failure` messages and app feedback patterns. Do not silently swallow failures.
 
 ## Machine management

@@ -1,9 +1,9 @@
-import 'package:board_cut/features/item_detail/data/model/order_item_details_model.dart';
-import 'package:board_cut/features/item_detail/data/model/model.dart';
-import 'package:board_cut/features/item_detail/domain/usecases/get_item_by_id.dart';
-import 'package:board_cut/features/item_detail/domain/usecases/get_parts_by_item_id.dart';
-import 'package:board_cut/features/item_detail/domain/usecases/upload_parts_by_item_id.dart';
-import 'package:board_cut/features/item_detail/domain/usecases/download_parts_template.dart';
+import 'package:deevotics_one/features/item_detail/data/model/order_item_details_model.dart';
+import 'package:deevotics_one/features/item_detail/data/model/model.dart';
+import 'package:deevotics_one/features/item_detail/domain/usecases/get_item_by_id.dart';
+import 'package:deevotics_one/features/item_detail/domain/usecases/get_parts_by_item_id.dart';
+import 'package:deevotics_one/features/item_detail/domain/usecases/upload_parts_by_item_id.dart';
+import 'package:deevotics_one/features/item_detail/domain/usecases/download_parts_template.dart';
 
 import 'dart:typed_data';
 

@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:board_cut/shared/data/model/company_model.dart';
+import 'package:deevotics_one/shared/data/model/company_model.dart';
 
 import '../../domain/usecases/get_companies.dart';
 

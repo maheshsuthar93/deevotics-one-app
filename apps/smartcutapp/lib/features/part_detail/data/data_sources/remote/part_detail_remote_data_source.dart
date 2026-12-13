@@ -1,4 +1,4 @@
-import 'package:board_cut/core/core.dart';
+import 'package:deevotics_one/core/core.dart';
 
 import '../../model/part_detail_model.dart';
 import '../../model/part_detail_piece_model.dart';

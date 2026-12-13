@@ -1,5 +1,5 @@
-import 'package:board_cut/features/shipment_detail/domain/usecases/get_shipment_detail.dart';
-import 'package:board_cut/features/shipment_detail/domain/usecases/get_shipment_packages.dart';
+import 'package:deevotics_one/features/shipment_detail/domain/usecases/get_shipment_detail.dart';
+import 'package:deevotics_one/features/shipment_detail/domain/usecases/get_shipment_packages.dart';
 import 'package:flutter/material.dart';
 
 import '../../data/models/shipment_detail_model.dart';

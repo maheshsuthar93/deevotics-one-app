@@ -7,7 +7,6 @@ part of 'enums.dart';
 // **************************************************************************
 
 const _$UserRoleEnumMap = {
-  UserRole.superAdmin: 'SUPER_ADMIN',
   UserRole.admin: 'ADMIN',
   UserRole.manager: 'MANAGER',
   UserRole.operator: 'OPERATOR',

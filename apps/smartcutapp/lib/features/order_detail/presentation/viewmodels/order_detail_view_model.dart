@@ -1,7 +1,7 @@
-import 'package:board_cut/features/order_detail/data/model/model.dart';
-import 'package:board_cut/features/order_detail/data/model/order_item_model.dart';
-import 'package:board_cut/features/order_detail/domain/usecases/get_items_by_order_id.dart';
-import 'package:board_cut/features/order_detail/domain/usecases/get_order_by_id.dart';
+import 'package:deevotics_one/features/order_detail/data/model/model.dart';
+import 'package:deevotics_one/features/order_detail/data/model/order_item_model.dart';
+import 'package:deevotics_one/features/order_detail/domain/usecases/get_items_by_order_id.dart';
+import 'package:deevotics_one/features/order_detail/domain/usecases/get_order_by_id.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 

@@ -1,8 +1,8 @@
-import 'package:board_cut/core/network/paginated_result_model.dart';
-import 'package:board_cut/features/factories/data/models/factory_model.dart';
-import 'package:board_cut/features/factories/domain/usecases/get_factories.dart';
-import 'package:board_cut/features/machines/data/data_sources/machine_remote_data_source.dart';
-import 'package:board_cut/features/machines/data/models/machine_model.dart';
+import 'package:deevotics_one/core/network/paginated_result_model.dart';
+import 'package:deevotics_one/features/factories/data/models/factory_model.dart';
+import 'package:deevotics_one/features/factories/domain/usecases/get_factories.dart';
+import 'package:deevotics_one/features/machines/data/data_sources/machine_remote_data_source.dart';
+import 'package:deevotics_one/features/machines/data/models/machine_model.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 

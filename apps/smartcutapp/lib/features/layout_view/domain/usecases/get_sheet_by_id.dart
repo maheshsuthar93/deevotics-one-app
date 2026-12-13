@@ -1,4 +1,4 @@
-import 'package:board_cut/core/core.dart';
+import 'package:deevotics_one/core/core.dart';
 import 'package:fpdart/fpdart.dart';
 
 import '../../data/model/sheet_detail_model.dart';

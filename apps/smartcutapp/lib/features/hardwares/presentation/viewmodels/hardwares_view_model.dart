@@ -1,7 +1,7 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/features/hardwares/data/models/hardware_model.dart';
-import 'package:board_cut/features/warehouses/data/models/warehouse_model.dart';
-import 'package:board_cut/features/warehouses/domain/usecases/get_warehouses.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/features/hardwares/data/models/hardware_model.dart';
+import 'package:deevotics_one/features/warehouses/data/models/warehouse_model.dart';
+import 'package:deevotics_one/features/warehouses/domain/usecases/get_warehouses.dart';
 import 'package:flutter/foundation.dart';
 
 import '../../domain/usecases/create_hardware.dart';

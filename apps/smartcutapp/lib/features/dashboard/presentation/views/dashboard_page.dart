@@ -1,13 +1,10 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/core/auth/role_access.dart';
-import 'package:board_cut/features/dashboard/data/models/dashboard_order_model.dart';
-import 'package:board_cut/features/dashboard/presentation/viewmodels/dashboard_view_model.dart';
-import 'package:board_cut/features/subscription_management/presentation/widgets/super_admin_dashboard_panel.dart';
-import 'package:board_cut/shared/shared.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/features/dashboard/data/models/dashboard_order_model.dart';
+import 'package:deevotics_one/features/dashboard/presentation/viewmodels/dashboard_view_model.dart';
+import 'package:deevotics_one/shared/shared.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -21,28 +18,8 @@ class DashboardPage extends BaseStatefulScreen {
 class _DashboardPageState extends BaseState<DashboardPage> {
   int? _sortColumnIndex;
   final bool _sortAscending = true;
-  UserRole? _role;
-
-  @override
-  void initState() {
-    super.initState();
-    _loadRole();
-  }
-
-  Future<void> _loadRole() async {
-    final storedRole = await sl<FlutterSecureStorage>().read(
-      key: 'auth_user_role',
-    );
-    if (!mounted) return;
-    setState(() => _role = userRoleFromApi(storedRole));
-  }
-
   @override
   Widget buildResponsive(BuildContext context, ScreenType screenType) {
-    if (_role == null) return const Center(child: CircularProgressIndicator());
-    if (_role == UserRole.superAdmin) {
-      return const SingleChildScrollView(child: SuperAdminDashboardPanel());
-    }
     return ChangeNotifierProvider(
       create: (_) => sl<DashboardViewModel>()
         ..fetchDashboardAnalytics()

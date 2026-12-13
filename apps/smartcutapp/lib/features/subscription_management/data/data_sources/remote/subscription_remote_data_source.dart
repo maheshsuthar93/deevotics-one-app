@@ -1,6 +1,6 @@
 import '../../models/subscription_models.dart';
 
-import 'package:board_cut/core/core.dart';
+import 'package:deevotics_one/core/core.dart';
 
 abstract interface class SubscriptionRemoteDataSource {
   Future<SubscriptionSummaryModel> getCompanySummary();

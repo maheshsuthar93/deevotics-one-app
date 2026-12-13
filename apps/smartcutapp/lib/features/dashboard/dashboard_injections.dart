@@ -1,9 +1,9 @@
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/features/dashboard/data/data_sources/remote/dashboard_remote_data_source.dart';
-import 'package:board_cut/features/dashboard/domain/repositories/dashboard_repository.dart';
-import 'package:board_cut/features/dashboard/domain/usecases/get_dashboard_analytics.dart';
-import 'package:board_cut/features/dashboard/domain/usecases/get_dashboard_orders.dart';
-import 'package:board_cut/features/dashboard/presentation/viewmodels/dashboard_view_model.dart';
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/features/dashboard/data/data_sources/remote/dashboard_remote_data_source.dart';
+import 'package:deevotics_one/features/dashboard/domain/repositories/dashboard_repository.dart';
+import 'package:deevotics_one/features/dashboard/domain/usecases/get_dashboard_analytics.dart';
+import 'package:deevotics_one/features/dashboard/domain/usecases/get_dashboard_orders.dart';
+import 'package:deevotics_one/features/dashboard/presentation/viewmodels/dashboard_view_model.dart';
 
 import 'data/data_sources/remote/dashboard_remote_data_source_impl.dart';
 import 'data/repositories/dashboard_repository_impl.dart';

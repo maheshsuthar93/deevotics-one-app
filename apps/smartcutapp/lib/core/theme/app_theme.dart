@@ -24,7 +24,7 @@
 //     ).titleLarge,
 //     systemOverlayStyle: SystemUiOverlayStyle.light,
 //   ),
-//   fontFamily: "Montserrat",
+//   fontFamily: AppTextStyle.fontFamily,
 //   scaffoldBackgroundColor: AppColors.white,
 //   iconTheme: const IconThemeData(color: AppColors.black, size: 25),
 //   textTheme: const TextTheme(
@@ -80,7 +80,7 @@
 //     ).titleLarge,
 //     systemOverlayStyle: SystemUiOverlayStyle.light,
 //   ),
-//   fontFamily: "Montserrat",
+//   fontFamily: AppTextStyle.fontFamily,
 //   scaffoldBackgroundColor: AppColors.primaryColor,
 //   iconTheme: const IconThemeData(color: AppColors.white, size: 25),
 //   textTheme: const TextTheme(

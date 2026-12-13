@@ -1,5 +1,5 @@
-import 'package:board_cut/features/part_detail/data/model/part_detail_model.dart';
-import 'package:board_cut/features/part_detail/domain/usecases/get_part_by_id.dart';
+import 'package:deevotics_one/features/part_detail/data/model/part_detail_model.dart';
+import 'package:deevotics_one/features/part_detail/domain/usecases/get_part_by_id.dart';
 import 'package:flutter/foundation.dart';
 
 import '../../data/models/part_material_option.dart';

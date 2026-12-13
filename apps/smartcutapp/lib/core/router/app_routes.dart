@@ -2,7 +2,7 @@ part of 'route_config.dart';
 
 @TypedShellRoute<BasePageRoute>(
   routes: [
-    TypedGoRoute<DashboardPageRoute>(path: '/'),
+    TypedGoRoute<DashboardPageRoute>(path: '/dashboard'),
     TypedGoRoute<OrdersPageRoute>(
       path: '/orders',
       routes: [
@@ -122,10 +122,6 @@ part of 'route_config.dart';
       path: '/machines',
       routes: [TypedGoRoute<MachineFormPageRoute>(path: 'create-machine')],
     ),
-    TypedGoRoute<CompaniesPageRoute>(
-      path: '/companies',
-      routes: [TypedGoRoute<CompanyFormPageRoute>(path: 'add-company')],
-    ),
     TypedGoRoute<ProcessTypesPageRoute>(
       path: '/process-types',
       routes: [
@@ -133,11 +129,6 @@ part of 'route_config.dart';
       ],
     ),
     TypedGoRoute<SettingsPageRoute>(path: '/settings', routes: []),
-    TypedGoRoute<SubscriptionManagementPageRoute>(
-      path: '/subscription-management',
-    ),
-    TypedGoRoute<SubscriptionPlansPageRoute>(path: '/subscription-plans'),
-    TypedGoRoute<CompanySubscriptionsPageRoute>(path: '/company-subscriptions'),
     TypedGoRoute<MySubscriptionPageRoute>(path: '/my-subscription'),
     TypedGoRoute<SubscriptionModalRoute>(
       path: '/subscription-dialog/:requestId',
@@ -551,16 +542,6 @@ class SettingsPageRoute extends GoRouteData with $SettingsPageRoute {
 }
 
 @immutable
-class SubscriptionManagementPageRoute extends GoRouteData
-    with $SubscriptionManagementPageRoute {
-  const SubscriptionManagementPageRoute();
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) =>
-      const SubscriptionManagementPage();
-}
-
-@immutable
 class SubscriptionPlansPageRoute extends GoRouteData
     with $SubscriptionPlansPageRoute {
   const SubscriptionPlansPageRoute();
@@ -795,4 +776,128 @@ class CreateCustomerPageRoute extends GoRouteData
     builder: (_) =>
         CreateCustomerPage(customerId: state.uri.queryParameters['customerId']),
   );
+}
+
+@TypedShellRoute<PlatformShellRoute>(
+  routes: [
+    TypedGoRoute<PlatformDashboardRoute>(path: '/platform/dashboard'),
+    TypedGoRoute<CompaniesPageRoute>(
+      path: '/platform/companies',
+      routes: [
+        TypedGoRoute<CompanyFormPageRoute>(path: 'add-company'),
+        TypedGoRoute<PlatformCompanyDetailsRoute>(
+          path: ':companyId',
+          routes: [
+            TypedGoRoute<PlatformUsersRoute>(
+              path: 'users',
+              routes: [TypedGoRoute<PlatformUserFormRoute>(path: 'add-user')],
+            ),
+            TypedGoRoute<PlatformFactoriesRoute>(path: 'factories'),
+          ],
+        ),
+      ],
+    ),
+    TypedGoRoute<SubscriptionPlansPageRoute>(
+      path: '/platform/subscription-plans',
+    ),
+    TypedGoRoute<CompanySubscriptionsPageRoute>(
+      path: '/platform/subscriptions',
+    ),
+    TypedGoRoute<PlatformPaymentsRoute>(path: '/platform/payments'),
+    TypedGoRoute<PlatformInvoicesRoute>(path: '/platform/invoices'),
+    TypedGoRoute<PlatformSettingsRoute>(path: '/platform/settings'),
+    TypedGoRoute<PlatformModalRoute>(
+      path: '/platform/subscription-dialog/:requestId',
+    ),
+  ],
+)
+class PlatformShellRoute extends ShellRouteData {
+  const PlatformShellRoute();
+  @override
+  Widget builder(BuildContext context, GoRouterState state, Widget navigator) =>
+      BasePage(platform: true, child: navigator);
+}
+
+class PlatformModalRoute extends GoRouteData with $PlatformModalRoute {
+  const PlatformModalRoute({required this.requestId});
+  final String requestId;
+  @override
+  Page<void> buildPage(BuildContext context, GoRouterState state) =>
+      DialogPage(builder: (_) => SubscriptionModalHost(requestId: requestId));
+}
+
+class PlatformUserFormRoute extends GoRouteData with $PlatformUserFormRoute {
+  const PlatformUserFormRoute({required this.companyId});
+  final String companyId;
+  @override
+  Page<void> buildPage(BuildContext context, GoRouterState state) => DialogPage(
+    builder: (_) => CreateUserPage(
+      platformCompanyId: companyId,
+      user: state.extra as UserModel?,
+    ),
+  );
+}
+
+class PlatformDashboardRoute extends GoRouteData with $PlatformDashboardRoute {
+  const PlatformDashboardRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const SingleChildScrollView(child: SuperAdminDashboardPanel());
+}
+
+class PlatformCompanyDetailsRoute extends GoRouteData
+    with $PlatformCompanyDetailsRoute {
+  const PlatformCompanyDetailsRoute({required this.companyId});
+  final String companyId;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      PlatformCompanyDetailsPage(
+        key: ValueKey(companyId),
+        companyId: companyId,
+      );
+}
+
+class PlatformUsersRoute extends GoRouteData with $PlatformUsersRoute {
+  const PlatformUsersRoute({required this.companyId});
+  final String companyId;
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      UsersPage(key: ValueKey(companyId), platformCompanyId: companyId);
+}
+
+class PlatformFactoriesRoute extends GoRouteData with $PlatformFactoriesRoute {
+  const PlatformFactoriesRoute({required this.companyId});
+  final String companyId;
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      PlatformRecordsPage(
+        key: ValueKey(companyId),
+        path: "/companies/$companyId/factories",
+      );
+}
+
+class PlatformPaymentsRoute extends GoRouteData with $PlatformPaymentsRoute {
+  const PlatformPaymentsRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const PlatformBillingPage.payments();
+}
+
+class PlatformInvoicesRoute extends GoRouteData with $PlatformInvoicesRoute {
+  const PlatformInvoicesRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const PlatformBillingPage.invoices();
+}
+
+class PlatformSettingsRoute extends GoRouteData with $PlatformSettingsRoute {
+  const PlatformSettingsRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const PlatformSettingsPage();
 }

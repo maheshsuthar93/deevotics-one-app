@@ -1,5 +1,5 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/features/dashboard/data/models/dashboard_analytics_model.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/features/dashboard/data/models/dashboard_analytics_model.dart';
 import 'package:dio/dio.dart';
 
 import '../../models/dashboard_order_model.dart';

@@ -1,17 +1,23 @@
-import 'package:board_cut/core/auth/role_access.dart';
-import 'package:board_cut/core/router/dialog.dart';
-import 'package:board_cut/features/customer_detail/customer_detail.dart';
-import 'package:board_cut/features/features.dart';
-import 'package:board_cut/features/materials/data/models/material_model.dart';
-import 'package:board_cut/features/orders/data/models/order_model.dart';
-import 'package:board_cut/features/warehouses/data/models/warehouse_model.dart';
-import 'package:board_cut/shared/data/model/company_model.dart';
-import 'package:board_cut/shared/data/model/user_model.dart';
+import 'package:deevotics_one/core/auth/role_access.dart';
+import 'package:deevotics_one/core/router/dialog.dart';
+import 'package:deevotics_one/features/customer_detail/customer_detail.dart';
+import 'package:deevotics_one/features/features.dart';
+import 'package:deevotics_one/features/materials/data/models/material_model.dart';
+import 'package:deevotics_one/features/orders/data/models/order_model.dart';
+import 'package:deevotics_one/features/warehouses/data/models/warehouse_model.dart';
+import 'package:deevotics_one/shared/data/model/company_model.dart';
+import 'package:deevotics_one/shared/data/model/user_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:go_router/go_router.dart';
 
 import '../enums/enums.dart';
+import '../core_injection.dart';
+import '../network/api_client.dart';
+import '../network/interceptors/auth_interceptor.dart';
+import '../../features/subscription_management/presentation/widgets/super_admin_dashboard_panel.dart';
+import '../../features/companies/presentation/views/platform_pages.dart';
+import '../../features/subscription_management/presentation/views/platform_billing_page.dart';
 
 part 'app_routes.dart';
 
@@ -24,26 +30,33 @@ final _rootNavigatorKey = GlobalKey<NavigatorState>();
 final router = GoRouter(
   initialLocation: "/login",
   debugLogDiagnostics: true,
-  routes: [...$appRoutes],
+  routes: [
+    GoRoute(path: '/', redirect: (_, _) => '/dashboard'),
+    GoRoute(path: '/platform', redirect: (_, _) => '/platform/dashboard'),
+    ...$appRoutes,
+  ],
   navigatorKey: _rootNavigatorKey,
   redirect: (_, state) async {
     final path = state.uri.path;
     if (path == '/login' || path == '/forgot-password') return null;
-    const storage = FlutterSecureStorage();
-    final roleValue = await storage.read(key: 'auth_user_role');
-    final role = userRoleFromApi(roleValue);
-    if (role == null) return '/login';
-    // Modal routes preserve the subscription page beneath them for either role.
-    if (path.startsWith('/subscription-dialog/')) return null;
-    if (role == UserRole.admin && moduleForPath(path) == 'companies') {
-      return '/my-subscription';
+    final auth = sl<AuthInterceptor>();
+    if (path == '/platform' || path.startsWith('/platform/')) {
+      if (!auth.hasSession(true)) return '/login?mode=platform';
+      try {
+        final response = await sl<ApiClient>().get('/api/platform/auth/me');
+        if (response.data['data']['role'] == 'SUPER_ADMIN') return null;
+      } catch (_) {
+        // Failed verification must never open a platform route.
+      }
+      return '/login?mode=platform';
     }
-    if (role == UserRole.superAdmin &&
-        !{'companies', 'users'}.contains(moduleForPath(path)) &&
-        moduleForPath(path) != 'subscriptionManagement' &&
-        moduleForPath(path) != 'dashboard' &&
-        (await storage.read(key: 'auth_active_company_id')) == null) {
-      return '/companies';
+    if (!auth.hasSession(false)) return '/login';
+    final role = userRoleFromApi(
+      await const FlutterSecureStorage().read(key: 'auth_user_role'),
+    );
+    if (role == null) return '/login';
+    if (path.startsWith('/subscription-dialog/')) {
+      return role == UserRole.admin ? null : '/dashboard';
     }
     final segments = state.uri.pathSegments;
     final isWritePage = segments.any(
@@ -53,7 +66,9 @@ final router = GoRouter(
           segment.startsWith('upload-'),
     );
     final action = isWritePage ? 'create' : 'read';
-    if (!canPerformModule(role, moduleForPath(path), action)) return '/';
+    if (!canPerformModule(role, moduleForPath(path), action)) {
+      return '/dashboard';
+    }
     return null;
   },
 );

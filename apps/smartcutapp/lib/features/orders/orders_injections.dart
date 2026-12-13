@@ -1,9 +1,9 @@
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/features/orders/domain/usecases/get_order_analytics.dart';
-import 'package:board_cut/features/orders/domain/usecases/get_orders.dart';
-import 'package:board_cut/features/orders/domain/usecases/get_order_for_update.dart';
-import 'package:board_cut/features/orders/domain/usecases/create_order.dart';
-import 'package:board_cut/features/orders/domain/usecases/update_order.dart';
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/features/orders/domain/usecases/get_order_analytics.dart';
+import 'package:deevotics_one/features/orders/domain/usecases/get_orders.dart';
+import 'package:deevotics_one/features/orders/domain/usecases/get_order_for_update.dart';
+import 'package:deevotics_one/features/orders/domain/usecases/create_order.dart';
+import 'package:deevotics_one/features/orders/domain/usecases/update_order.dart';
 
 import 'data/data_sources/remote/order_remote_data_source.dart';
 import 'data/data_sources/remote/order_remote_data_source_impl.dart';

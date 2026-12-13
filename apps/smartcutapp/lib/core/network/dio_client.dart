@@ -33,7 +33,6 @@ class DioClient {
     if (isMock) {
       dio.interceptors.add(MockInterceptor());
     }
-    dio.interceptors.add(LogInterceptor(requestBody: true, responseBody: true));
   }
 
   bool isMock = false;

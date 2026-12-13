@@ -1,8 +1,8 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/features/item_detail/data/model/model.dart';
-import 'package:board_cut/features/item_detail/presentation/viewmodels/item_detail_view_model.dart';
-import 'package:board_cut/shared/shared.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/features/item_detail/data/model/model.dart';
+import 'package:deevotics_one/features/item_detail/presentation/viewmodels/item_detail_view_model.dart';
+import 'package:deevotics_one/shared/shared.dart';
 import 'package:dio/dio.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';

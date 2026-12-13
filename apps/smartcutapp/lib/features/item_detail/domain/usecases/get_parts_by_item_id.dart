@@ -1,5 +1,5 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/features/item_detail/data/model/model.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/features/item_detail/data/model/model.dart';
 import 'package:fpdart/fpdart.dart';
 
 import '../repositories/item_detail_repository.dart';

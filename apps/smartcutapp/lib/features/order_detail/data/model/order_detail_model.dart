@@ -1,6 +1,6 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/features/order_detail/data/model/order_detail_customer_model.dart';
-import 'package:board_cut/features/order_detail/data/model/order_detail_project_model.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/features/order_detail/data/model/order_detail_customer_model.dart';
+import 'package:deevotics_one/features/order_detail/data/model/order_detail_project_model.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'order_detail_model.freezed.dart';

@@ -1,5 +1,5 @@
-import 'package:board_cut/core/theme/app_colors.dart';
-import 'package:board_cut/core/theme/app_size.dart';
+import 'package:deevotics_one/core/theme/app_colors.dart';
+import 'package:deevotics_one/core/theme/app_size.dart';
 import 'package:flutter/material.dart';
 
 class PackageSummaryCard extends StatelessWidget {

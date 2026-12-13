@@ -1,7 +1,6 @@
 import '../enums/enums.dart';
 
 UserRole? userRoleFromApi(String? value) => switch (value) {
-  'SUPER_ADMIN' => UserRole.superAdmin,
   'ADMIN' => UserRole.admin,
   'MANAGER' => UserRole.manager,
   'OPERATOR' => UserRole.operator,
@@ -16,7 +15,7 @@ bool canAccessModule(UserRole role, String module) {
 }
 
 bool canPerformModule(UserRole role, String module, String action) {
-  if (role == UserRole.superAdmin) return true;
+  if (module == 'platform') return false;
   if (role == UserRole.admin) {
     if (module == 'companies') return false;
     if (module == 'mySubscription') return action == 'read';
@@ -66,6 +65,7 @@ String moduleForPath(String path) {
   final first = segments.isEmpty ? null : segments.first;
   return switch (first) {
     null => 'dashboard',
+    'platform' => 'platform',
     'orders' || 'order-items' || 'order-item-parts' => 'orders',
     'customers' => 'customers',
     'projects' => 'projects',

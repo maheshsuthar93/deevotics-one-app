@@ -1,10 +1,10 @@
-import 'package:board_cut/core/core.dart';
+import 'package:deevotics_one/core/core.dart';
 import 'package:fpdart/fpdart.dart';
 
 import '../../domain/repositories/create_part_repository.dart';
 import '../data_sources/remote/create_part_remote_data_source.dart';
 import '../models/part_material_option.dart';
-import 'package:board_cut/features/part_detail/data/model/part_detail_model.dart';
+import 'package:deevotics_one/features/part_detail/data/model/part_detail_model.dart';
 
 class CreatePartRepositoryImpl implements CreatePartRepository {
   CreatePartRepositoryImpl(this.remoteDataSource);

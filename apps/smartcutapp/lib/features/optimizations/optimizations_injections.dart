@@ -1,6 +1,6 @@
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/features/optimizations/domain/usecases/create_order_optimization.dart';
-import 'package:board_cut/features/optimizations/domain/usecases/get_material_groups_by_optimization_id.dart';
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/features/optimizations/domain/usecases/create_order_optimization.dart';
+import 'package:deevotics_one/features/optimizations/domain/usecases/get_material_groups_by_optimization_id.dart';
 
 import 'data/data_sources/remote/optimizations_remote_data_source.dart';
 import 'data/data_sources/remote/optimizations_remote_data_source_impl.dart';

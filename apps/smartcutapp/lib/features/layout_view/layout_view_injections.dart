@@ -1,8 +1,8 @@
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/features/layout_view/domain/usecases/select_optimization_layout.dart';
-import 'package:board_cut/features/layout_view/domain/usecases/cancel_optimization_layout.dart';
-import 'package:board_cut/features/layout_view/domain/usecases/complete_optimization_production.dart';
-import 'package:board_cut/features/layout_view/domain/usecases/classify_remaining_area.dart';
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/features/layout_view/domain/usecases/select_optimization_layout.dart';
+import 'package:deevotics_one/features/layout_view/domain/usecases/cancel_optimization_layout.dart';
+import 'package:deevotics_one/features/layout_view/domain/usecases/complete_optimization_production.dart';
+import 'package:deevotics_one/features/layout_view/domain/usecases/classify_remaining_area.dart';
 
 import 'data/data_sources/remote/layout_view_remote_data_source.dart';
 import 'data/data_sources/remote/layout_view_remote_data_source_impl.dart';

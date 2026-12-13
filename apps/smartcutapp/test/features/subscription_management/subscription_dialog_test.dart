@@ -1,4 +1,4 @@
-import 'package:board_cut/features/subscription_management/presentation/widgets/subscription_dialog.dart';
+import 'package:deevotics_one/features/subscription_management/presentation/widgets/subscription_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

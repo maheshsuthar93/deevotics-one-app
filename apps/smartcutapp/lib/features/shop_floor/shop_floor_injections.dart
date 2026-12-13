@@ -1,4 +1,4 @@
-import 'package:board_cut/core/core_injection.dart';
+import 'package:deevotics_one/core/core_injection.dart';
 
 import 'presentation/view_models/shop_floor_view_model.dart';
 

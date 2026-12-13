@@ -1,4 +1,4 @@
-import 'package:board_cut/shared/shared.dart';
+import 'package:deevotics_one/shared/shared.dart';
 
 
 class CutResult {

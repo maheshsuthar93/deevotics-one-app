@@ -1,4 +1,4 @@
-import 'package:board_cut/shared/presentation/widgets/bordered_panel/bordered_panel.dart';
+import 'package:deevotics_one/shared/presentation/widgets/bordered_panel/bordered_panel.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';

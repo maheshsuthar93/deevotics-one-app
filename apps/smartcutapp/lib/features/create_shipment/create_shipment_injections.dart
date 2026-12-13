@@ -1,5 +1,5 @@
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/features/create_shipment/domain/usecases/get_drivers_by_comapny_id.dart';
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/features/create_shipment/domain/usecases/get_drivers_by_comapny_id.dart';
 
 import 'data/data_sources/remote/create_shipment_remote_data_source.dart';
 import 'data/data_sources/remote/create_shipment_remote_data_source_impl.dart';

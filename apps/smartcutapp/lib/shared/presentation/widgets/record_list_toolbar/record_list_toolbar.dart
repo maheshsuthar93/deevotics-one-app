@@ -1,5 +1,5 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/shared/presentation/widgets/autocomplete/auto_complete_widget.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/shared/presentation/widgets/autocomplete/auto_complete_widget.dart';
 import 'package:flutter/material.dart';
 
 import '../sub_header/sub_header.dart';

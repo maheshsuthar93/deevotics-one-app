@@ -1,4 +1,4 @@
-import 'package:board_cut/features/dashboard/domain/usecases/get_dashboard_orders.dart';
+import 'package:deevotics_one/features/dashboard/domain/usecases/get_dashboard_orders.dart';
 import 'package:flutter/material.dart';
 
 import '../../data/models/dashboard_analytics_model.dart';

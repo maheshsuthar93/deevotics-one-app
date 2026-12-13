@@ -1,7 +1,7 @@
-import 'package:board_cut/core/core.dart';
+import 'package:deevotics_one/core/core.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:board_cut/features/materials/data/models/material_model.dart';
-import 'package:board_cut/features/warehouses/data/models/warehouse_model.dart';
+import 'package:deevotics_one/features/materials/data/models/material_model.dart';
+import 'package:deevotics_one/features/warehouses/data/models/warehouse_model.dart';
 
 import '../../data/models/physical_sheet_model.dart';
 

@@ -1,7 +1,7 @@
-import 'package:board_cut/features/orders/data/models/order_model.dart';
-import 'package:board_cut/features/orders/domain/repositories/order_repository.dart';
+import 'package:deevotics_one/features/orders/data/models/order_model.dart';
+import 'package:deevotics_one/features/orders/domain/repositories/order_repository.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:board_cut/core/core.dart';
+import 'package:deevotics_one/core/core.dart';
 
 class GetOrders {
   final OrderRepository repository;

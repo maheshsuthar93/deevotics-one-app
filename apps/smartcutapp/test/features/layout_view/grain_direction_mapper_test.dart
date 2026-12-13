@@ -1,6 +1,6 @@
-import 'package:board_cut/core/enums/enums.dart';
-import 'package:board_cut/features/layout_view/data/model/optimization_material_group_model.dart';
-import 'package:board_cut/features/layout_view/presentation/extensions/optimization_material_group_mapper.dart';
+import 'package:deevotics_one/core/enums/enums.dart';
+import 'package:deevotics_one/features/layout_view/data/model/optimization_material_group_model.dart';
+import 'package:deevotics_one/features/layout_view/presentation/extensions/optimization_material_group_mapper.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sheet_viewer/sheet_viewer.dart' as sheet_lib;
 

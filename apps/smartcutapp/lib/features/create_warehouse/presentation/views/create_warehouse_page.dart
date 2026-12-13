@@ -1,10 +1,10 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/features/factories/data/models/factory_model.dart';
-import 'package:board_cut/features/factories/domain/usecases/get_factories.dart';
-import 'package:board_cut/features/warehouses/data/models/warehouse_model.dart';
-import 'package:board_cut/features/warehouses/domain/usecases/save_warehouse.dart';
-import 'package:board_cut/shared/shared.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/features/factories/data/models/factory_model.dart';
+import 'package:deevotics_one/features/factories/domain/usecases/get_factories.dart';
+import 'package:deevotics_one/features/warehouses/data/models/warehouse_model.dart';
+import 'package:deevotics_one/features/warehouses/domain/usecases/save_warehouse.dart';
+import 'package:deevotics_one/shared/shared.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 

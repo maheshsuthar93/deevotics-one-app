@@ -1,6 +1,6 @@
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/features/part_detail/domain/usecases/generate_pieces_by_part_id.dart';
-import 'package:board_cut/features/part_detail/domain/usecases/get_part_by_id.dart';
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/features/part_detail/domain/usecases/generate_pieces_by_part_id.dart';
+import 'package:deevotics_one/features/part_detail/domain/usecases/get_part_by_id.dart';
 
 import 'data/data_sources/remote/part_detail_remote_data_source.dart';
 import 'data/data_sources/remote/part_detail_remote_data_source_impl.dart';

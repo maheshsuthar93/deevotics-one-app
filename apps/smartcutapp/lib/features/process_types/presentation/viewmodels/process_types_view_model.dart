@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:board_cut/core/core.dart';
+import 'package:deevotics_one/core/core.dart';
 import 'package:fpdart/fpdart.dart';
 
 import '../../data/models/process_type_model.dart';

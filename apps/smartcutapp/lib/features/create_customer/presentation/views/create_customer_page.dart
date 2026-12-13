@@ -1,8 +1,8 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/features/customers/data/models/customer_model.dart';
-import 'package:board_cut/features/create_customer/presentation/viewmodels/create_customer_view_model.dart';
-import 'package:board_cut/shared/shared.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/features/customers/data/models/customer_model.dart';
+import 'package:deevotics_one/features/create_customer/presentation/viewmodels/create_customer_view_model.dart';
+import 'package:deevotics_one/shared/shared.dart';
 import 'package:flutter/material.dart';
 
 class CreateCustomerPage extends BaseStatefulScreen {

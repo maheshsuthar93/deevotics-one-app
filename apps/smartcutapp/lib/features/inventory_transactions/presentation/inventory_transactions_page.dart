@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/features/inventory_transactions/inventory_transactions_view_model.dart';
-import 'package:board_cut/features/inventory_transactions/data/models/inventory_transaction_model.dart';
-import 'package:board_cut/shared/shared.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/features/inventory_transactions/inventory_transactions_view_model.dart';
+import 'package:deevotics_one/features/inventory_transactions/data/models/inventory_transaction_model.dart';
+import 'package:deevotics_one/shared/shared.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

@@ -1,12 +1,9 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/core/auth/role_access.dart';
-import 'package:board_cut/core/network/interceptors/auth_interceptor.dart';
-import 'package:board_cut/features/companies/presentation/viewmodels/companies_view_model.dart';
-import 'package:board_cut/shared/data/model/company_model.dart';
-import 'package:board_cut/shared/shared.dart' hide CompanyModel;
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/features/companies/presentation/viewmodels/companies_view_model.dart';
+import 'package:deevotics_one/shared/data/model/company_model.dart';
+import 'package:deevotics_one/shared/shared.dart' hide CompanyModel;
 import 'package:flutter/material.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:provider/provider.dart';
 
 class CompaniesPage extends BaseStatefulScreen {
@@ -21,24 +18,10 @@ class _CompaniesPageState extends BaseState<CompaniesPage> {
   final _searchController = TextEditingController();
   String _searchQuery = '';
   String _statusFilter = 'All Status';
-  String? _activeCompanyId;
-  UserRole? _role;
-
   @override
   void initState() {
     super.initState();
-    _activeCompanyId = sl<AuthInterceptor>().activeCompanyId.value;
-    _loadRole();
-  }
-
-  Future<void> _loadRole() async {
-    final storedRole = await sl<FlutterSecureStorage>().read(
-      key: 'auth_user_role',
-    );
-    if (!mounted) return;
-    final role = userRoleFromApi(storedRole);
-    setState(() => _role = role);
-    if (role == UserRole.superAdmin) _viewModel.fetchCompanies();
+    _viewModel.fetchCompanies();
   }
 
   @override
@@ -49,9 +32,6 @@ class _CompaniesPageState extends BaseState<CompaniesPage> {
 
   @override
   Widget buildResponsive(BuildContext context, ScreenType _) {
-    if (_role == null) {
-      return const Center(child: CircularProgressIndicator());
-    }
     return ChangeNotifierProvider.value(
       value: _viewModel,
       child: Consumer<CompaniesViewModel>(
@@ -75,8 +55,9 @@ class _CompaniesPageState extends BaseState<CompaniesPage> {
       children: [
         RecordListToolbar(
           title: 'Companies',
-          subtitle: 'Manage companies across your Cut Optimizer workspace.',
-          description: _activeCompanyDescription(vm.companies),
+          subtitle:
+              'Manage companies across your ${AppBrand.product} workspace.',
+          description: 'Open a company to manage users and view factories.',
           action: ButtonWidget.primary(
             label: 'Add Company',
             icon: Icons.add,
@@ -109,12 +90,10 @@ class _CompaniesPageState extends BaseState<CompaniesPage> {
               const DataColumn(label: TableHeader(label: 'ACTION')),
             ],
             dataSource: CompanyDataSource(
+              context: context,
               companies: _filteredCompanies(vm.companies),
               onView: _showDetails,
               onEdit: _editCompany,
-              onSelect: _selectCompany,
-              selectedCompanyId: _activeCompanyId,
-              context: context,
             ),
           ),
         ),
@@ -142,23 +121,6 @@ class _CompaniesPageState extends BaseState<CompaniesPage> {
     }).toList();
   }
 
-  String _activeCompanyDescription(List<CompanyModel> companies) {
-    for (final company in companies) {
-      if (company.id == _activeCompanyId) {
-        return 'Active company: ${company.name}. Select another company to switch data.';
-      }
-    }
-    return 'Choose “Use company” to open that company’s data.';
-  }
-
-  Future<void> _selectCompany(CompanyModel company) async {
-    if (!company.isActive) return;
-    await sl<AuthInterceptor>().setActiveCompanyId(company.id);
-    if (!mounted) return;
-    setState(() => _activeCompanyId = company.id);
-    router.go('/');
-  }
-
   void _clearFilters() {
     _searchController.clear();
     setState(() {
@@ -178,125 +140,7 @@ class _CompaniesPageState extends BaseState<CompaniesPage> {
   }
 
   void _showDetails(CompanyModel company) {
-    showDialog<void>(
-      context: context,
-      builder: (dialogContext) {
-        final size = MediaQuery.sizeOf(dialogContext);
-        return Dialog(
-          backgroundColor: AppColors.transparent,
-          insetPadding: const EdgeInsets.all(16),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              maxWidth: AppSize.dialogWidth,
-              maxHeight: size.height * .85,
-            ),
-            child: Container(
-              decoration: BoxDecoration(
-                color: AppColors.surface,
-                borderRadius: BorderRadius.circular(AppSize.borderRadius),
-              ),
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  DialogHeaderWidget(title: company.name),
-                  const SizedBox(height: 16),
-                  Flexible(
-                    child: SingleChildScrollView(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            width: double.infinity,
-                            margin: const EdgeInsets.only(bottom: 14),
-                            padding: const EdgeInsets.all(12),
-                            decoration: BoxDecoration(
-                              color: AppColors.backgroundColor,
-                              borderRadius: BorderRadius.circular(
-                                AppSize.borderRadius,
-                              ),
-                            ),
-                            child: Wrap(
-                              spacing: 24,
-                              runSpacing: 8,
-                              children: [
-                                ItemSectionWidget(
-                                  label: 'Company ID',
-                                  value: company.id,
-                                ),
-                                ItemSectionWidget(
-                                  label: 'Created',
-                                  value: company.createdAt.toDdMMMyyyy(),
-                                ),
-                                if (company.updatedAt != null)
-                                  ItemSectionWidget(
-                                    label: 'Last updated',
-                                    value: company.updatedAt!.toDdMMMyyyy(),
-                                  ),
-                                ItemSectionWidget(
-                                  label: 'Status',
-                                  value: company.isActive
-                                      ? 'Active'
-                                      : 'Inactive',
-                                ),
-                                ItemSectionWidget(
-                                  label: 'Company service/type',
-                                  value:
-                                      company.serviceType?.trim().isNotEmpty ==
-                                          true
-                                      ? company.serviceType!
-                                      : '—',
-                                ),
-                                ItemSectionWidget(
-                                  label: 'Owner name',
-                                  value:
-                                      company.ownerName?.trim().isNotEmpty ==
-                                          true
-                                      ? company.ownerName!
-                                      : '—',
-                                ),
-                                ItemSectionWidget(
-                                  label: 'Owner email',
-                                  value:
-                                      company.ownerEmail?.trim().isNotEmpty ==
-                                          true
-                                      ? company.ownerEmail!
-                                      : '—',
-                                ),
-                                ItemSectionWidget(
-                                  label: 'Owner phone',
-                                  value:
-                                      company.ownerPhone?.trim().isNotEmpty ==
-                                          true
-                                      ? company.ownerPhone!
-                                      : '—',
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: SizedBox(
-                      width: 200,
-                      child: ButtonWidget.secondary(
-                        label: 'Close',
-                        onPressed: () => Navigator.of(dialogContext).pop(),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        );
-      },
-    );
+    PlatformCompanyDetailsRoute(companyId: company.id).go(context);
   }
 }
 
@@ -305,16 +149,14 @@ class CompanyDataSource extends DataTableSource {
     required this.companies,
     required this.onView,
     required this.onEdit,
-    required this.onSelect,
-    required this.selectedCompanyId,
+
     required this.context,
   });
 
   final List<CompanyModel> companies;
   final ValueChanged<CompanyModel> onView;
   final ValueChanged<CompanyModel> onEdit;
-  final ValueChanged<CompanyModel> onSelect;
-  final String? selectedCompanyId;
+
   final BuildContext context;
 
   @override
@@ -346,22 +188,6 @@ class CompanyDataSource extends DataTableSource {
         DataCell(
           Row(
             children: [
-              IconButton(
-                tooltip: !company.isActive
-                    ? 'Inactive companies cannot be selected'
-                    : selectedCompanyId == company.id
-                    ? 'Active company'
-                    : 'Use company',
-                icon: Icon(
-                  selectedCompanyId == company.id
-                      ? Icons.check_circle
-                      : Icons.play_circle_outline,
-                  color: selectedCompanyId == company.id
-                      ? AppColors.successColor
-                      : AppColors.textSecondary,
-                ),
-                onPressed: company.isActive ? () => onSelect(company) : null,
-              ),
               IconButton(
                 tooltip: 'View company',
                 icon: Icon(

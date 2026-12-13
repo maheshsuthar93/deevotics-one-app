@@ -1,5 +1,5 @@
-import 'package:board_cut/features/orders/domain/usecases/create_order.dart';
-import 'package:board_cut/features/orders/domain/usecases/update_order.dart';
+import 'package:deevotics_one/features/orders/domain/usecases/create_order.dart';
+import 'package:deevotics_one/features/orders/domain/usecases/update_order.dart';
 import 'package:flutter/foundation.dart';
 
 class CreateOrderViewModel extends ChangeNotifier {

@@ -1,5 +1,5 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/features/inventories/data/models/inventory_analytics_model.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/features/inventories/data/models/inventory_analytics_model.dart';
 import 'package:dio/dio.dart';
 
 import '../../models/inventory_model.dart';

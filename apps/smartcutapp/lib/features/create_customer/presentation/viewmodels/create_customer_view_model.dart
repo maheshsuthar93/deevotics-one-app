@@ -1,7 +1,7 @@
-import 'package:board_cut/features/customers/data/models/customer_model.dart';
-import 'package:board_cut/features/customers/domain/usecases/create_customer.dart';
-import 'package:board_cut/features/customers/domain/usecases/get_customer_by_id.dart';
-import 'package:board_cut/features/customers/domain/usecases/update_customer.dart';
+import 'package:deevotics_one/features/customers/data/models/customer_model.dart';
+import 'package:deevotics_one/features/customers/domain/usecases/create_customer.dart';
+import 'package:deevotics_one/features/customers/domain/usecases/get_customer_by_id.dart';
+import 'package:deevotics_one/features/customers/domain/usecases/update_customer.dart';
 import 'package:flutter/foundation.dart';
 
 class CreateCustomerViewModel extends ChangeNotifier {

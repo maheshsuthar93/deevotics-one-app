@@ -1,6 +1,6 @@
-import 'package:board_cut/shared/presentation/widgets/bordered_panel/bordered_panel.dart';
+import 'package:deevotics_one/shared/presentation/widgets/bordered_panel/bordered_panel.dart';
 import 'package:flutter/material.dart';
-import 'package:board_cut/core/core.dart';
+import 'package:deevotics_one/core/core.dart';
 
 class OrderItem extends StatelessWidget {
   const OrderItem({super.key, required this.onTap});

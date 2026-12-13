@@ -1,4 +1,4 @@
-package com.example.board_cut
+package com.deevotics.one
 
 import io.flutter.embedding.android.FlutterActivity
 

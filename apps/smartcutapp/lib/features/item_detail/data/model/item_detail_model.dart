@@ -1,4 +1,4 @@
-import 'package:board_cut/core/core.dart';
+import 'package:deevotics_one/core/core.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'item_detail_model.freezed.dart';

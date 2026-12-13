@@ -1,6 +1,8 @@
-# SmartIndOne
+# Deevotics One
 
-One platform for your whole business.
+Optimize. Produce. Deliver.
+
+By [Deevotics Technologies](https://deevotics.com).
 
 A new Flutter project.
 

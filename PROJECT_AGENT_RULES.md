@@ -1,4 +1,4 @@
-# SmartIndOne Project Agent Rules
+# Deevotics One Project Agent Rules
 
 - Treat backend contracts as authoritative for permissions, company scope, request fields, and calculated values. Keep server-generated values out of create and update payloads unless the contract accepts them.
 - Verify list refresh and return navigation when changing create or edit flows.

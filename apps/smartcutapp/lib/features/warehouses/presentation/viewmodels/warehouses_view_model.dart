@@ -1,4 +1,4 @@
-import 'package:board_cut/features/warehouses/data/models/warehouse_model.dart';
+import 'package:deevotics_one/features/warehouses/data/models/warehouse_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 

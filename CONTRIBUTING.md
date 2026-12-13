@@ -1,4 +1,4 @@
-# Contributing to SmartIndOne Admin
+# Contributing to Deevotics One Admin
 
 Read the [README](README.md) for setup and the [architecture guide](docs/architecture.md) to find the owning module. Use the app or package directory for Flutter commands.
 

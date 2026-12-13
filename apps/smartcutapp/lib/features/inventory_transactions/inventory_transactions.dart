@@ -1,7 +1,7 @@
 export 'inventory_transactions_view_model.dart';
 export 'presentation/inventory_transactions_page.dart';
 
-import 'package:board_cut/core/core_injection.dart';
+import 'package:deevotics_one/core/core_injection.dart';
 
 import 'data/data_sources/remote/inventory_transactions_remote_data_source.dart';
 import 'data/data_sources/remote/inventory_transactions_remote_data_source_impl.dart';

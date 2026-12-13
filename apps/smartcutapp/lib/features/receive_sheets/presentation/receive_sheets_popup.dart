@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/features/physical_sheets/physical_sheets_view_model.dart';
-import 'package:board_cut/shared/shared.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/features/physical_sheets/physical_sheets_view_model.dart';
+import 'package:deevotics_one/shared/shared.dart';
 import 'package:flutter/material.dart';
 
 Future<void> showReceiveSheetsPopup(

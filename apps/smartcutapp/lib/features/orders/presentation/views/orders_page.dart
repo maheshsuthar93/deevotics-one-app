@@ -1,7 +1,7 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/features/orders/data/models/order_model.dart';
-import 'package:board_cut/shared/shared.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/features/orders/data/models/order_model.dart';
+import 'package:deevotics_one/shared/shared.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -72,7 +72,8 @@ class _OrdersPageState extends BaseState<OrdersPage> {
           children: [
             RecordListToolbar(
               title: 'Orders',
-              subtitle: 'Manage orders across your Cut Optimizer workspace.',
+              subtitle:
+                  'Manage orders across your ${AppBrand.product} workspace.',
               description:
                   'Track customers, projects, production, and delivery status.',
               action: ButtonWidget.primary(

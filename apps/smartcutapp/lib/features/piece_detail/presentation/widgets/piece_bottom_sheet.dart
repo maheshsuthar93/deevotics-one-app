@@ -1,5 +1,5 @@
-// import 'package:board_cut/features/layout_view/presentation/view_models/layout_view_view_model.dart';
-// import 'package:board_cut/features/layout_view/presentation/widgets/selected_piece_info.dart';
+// import 'package:deevotics_one/features/layout_view/presentation/view_models/layout_view_view_model.dart';
+// import 'package:deevotics_one/features/layout_view/presentation/widgets/selected_piece_info.dart';
 // import 'package:flutter/material.dart';
 //
 // class PieceBottomSheet extends StatelessWidget {

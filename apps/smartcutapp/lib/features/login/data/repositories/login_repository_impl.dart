@@ -1,4 +1,4 @@
-import 'package:board_cut/core/core.dart';
+import 'package:deevotics_one/core/core.dart';
 import 'package:fpdart/fpdart.dart';
 
 import '../../domain/repositories/login_repository.dart';
@@ -12,11 +12,16 @@ class LoginRepositoryImpl implements LoginRepository {
   @override
   Future<Either<Failure, Map<String, dynamic>>> login({
     required String email,
+    bool platform = false,
     required String password,
   }) async {
     try {
       return await safeCall(
-        () => remoteDataSource.login(email: email, password: password),
+        () => remoteDataSource.login(
+          email: email,
+          password: password,
+          platform: platform,
+        ),
       );
     } on Object {
       return const Left(

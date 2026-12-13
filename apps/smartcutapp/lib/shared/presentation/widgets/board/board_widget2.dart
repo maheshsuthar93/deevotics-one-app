@@ -3,7 +3,7 @@
 // //
 // import 'package:flutter/material.dart';
 //
-// import 'package:board_cut/shared/shared.dart';
+// import 'package:deevotics_one/shared/shared.dart';
 //
 // class BoardWidget extends CustomPainter {
 //   final double sheetW;

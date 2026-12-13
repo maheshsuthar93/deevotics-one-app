@@ -1,5 +1,5 @@
-import 'package:board_cut/core/auth/role_access.dart';
-import 'package:board_cut/core/enums/enums.dart';
+import 'package:deevotics_one/core/auth/role_access.dart';
+import 'package:deevotics_one/core/enums/enums.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -8,10 +8,7 @@ void main() {
     expect(moduleForPath('/subscription-plans'), 'subscriptionManagement');
     expect(moduleForPath('/company-subscriptions'), 'subscriptionManagement');
     expect(canAccessModule(UserRole.admin, 'subscriptionManagement'), isFalse);
-    expect(
-      canAccessModule(UserRole.superAdmin, 'subscriptionManagement'),
-      isTrue,
-    );
+    expect(userRoleFromApi('SUPER_ADMIN'), isNull);
     expect(
       canAccessModule(UserRole.manager, 'subscriptionManagement'),
       isFalse,
@@ -25,7 +22,12 @@ void main() {
   test('company admins use the dedicated subscription route', () {
     expect(moduleForPath('/companies'), 'companies');
     expect(canAccessModule(UserRole.admin, 'companies'), isFalse);
-    expect(canAccessModule(UserRole.superAdmin, 'companies'), isTrue);
+    for (final role in UserRole.values) {
+      expect(
+        canAccessModule(role, moduleForPath('/platform/dashboard')),
+        isFalse,
+      );
+    }
     expect(canPerformModule(UserRole.admin, 'companies', 'create'), isFalse);
     expect(canPerformModule(UserRole.admin, 'companies', 'read'), isFalse);
     expect(moduleForPath('/my-subscription'), 'mySubscription');

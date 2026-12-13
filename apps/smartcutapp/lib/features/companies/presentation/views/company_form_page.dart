@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/features/companies/presentation/viewmodels/company_form_view_model.dart';
-import 'package:board_cut/shared/data/model/company_model.dart';
-import 'package:board_cut/shared/shared.dart' hide CompanyModel;
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/features/companies/presentation/viewmodels/company_form_view_model.dart';
+import 'package:deevotics_one/shared/data/model/company_model.dart';
+import 'package:deevotics_one/shared/shared.dart' hide CompanyModel;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

@@ -1,10 +1,14 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/features/users/data/data_sources/remote/user_remote_data_source.dart';
-import 'package:board_cut/shared/shared.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/features/users/data/data_sources/remote/user_remote_data_source.dart';
+import 'package:deevotics_one/shared/shared.dart';
 import 'package:dio/dio.dart';
 
 class UserRemoteDataSourceImpl implements UserRemoteDataSource {
-  UserRemoteDataSourceImpl(this.apiClient);
+  UserRemoteDataSourceImpl(this.apiClient, {String? platformCompanyId})
+    : _base = platformCompanyId == null
+          ? '/api/users'
+          : '/api/platform/companies/${Uri.encodeComponent(platformCompanyId)}/users';
+  final String _base;
 
   final ApiClient apiClient;
 
@@ -15,7 +19,7 @@ class UserRemoteDataSourceImpl implements UserRemoteDataSource {
   }) async {
     try {
       final response = await apiClient.get(
-        '/api/users',
+        _base,
         queryParameters: {"page": page, "limit": limit},
       );
 
@@ -23,8 +27,6 @@ class UserRemoteDataSourceImpl implements UserRemoteDataSource {
         response.data,
         (data) => (data as List).map((item) {
           final json = Map<String, dynamic>.from(item as Map);
-          // Global super-admin accounts have no company relation.
-          json['companyId'] ??= '';
           return UserModel.fromJson(json);
         }).toList(),
       );
@@ -52,13 +54,13 @@ class UserRemoteDataSourceImpl implements UserRemoteDataSource {
     required String userId,
     required Map<String, dynamic> data,
   }) async {
-    final response = await apiClient.put('/api/users/$userId', data: data);
+    final response = await apiClient.put('$_base/$userId', data: data);
     return ApiResponse.fromJson(response.data, (data) => data);
   }
 
   @override
   Future<ApiResponse> createUser({required Map<String, dynamic> data}) async {
-    final response = await apiClient.post('/api/users', data: data);
+    final response = await apiClient.post(_base, data: data);
     return ApiResponse.fromJson(response.data, (data) => data);
   }
 }

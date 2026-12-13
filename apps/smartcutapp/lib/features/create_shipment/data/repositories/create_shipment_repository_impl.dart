@@ -1,5 +1,5 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/features/create_shipment/data/models/shipment_driver_model.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/features/create_shipment/data/models/shipment_driver_model.dart';
 import 'package:fpdart/fpdart.dart';
 
 import '../../domain/repositories/create_shipment_repository.dart';

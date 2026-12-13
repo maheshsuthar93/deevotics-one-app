@@ -4,8 +4,8 @@ abstract class AppColors {
   static const white = Color(0xFFFFFFFF);
   static const black = Color(0xFF000000);
 
-  // static const primaryColor = Color(0xFF102A45);
-  // static const secondaryColor = Color(0xFF087E8B);
+  // static const primaryColor = Color(0xFF0B1F44);
+  // static const secondaryColor = Color(0xFF0E9F8E);
   // static const orange = Color(0xFFFF5433);
   // static const lightGray = Color(0xFFdddddd);
   // static const darkGray = Color(0xFF808080);
@@ -20,16 +20,16 @@ abstract class AppColors {
   //
   // static const black2 = Color(0xff0F1B2B);
 
-  static const primaryNavy = Color(0xFF102A45);
-  static const accentTeal = Color(0xFF087E8B);
-  static const lightNeutral = Color(0xFFF5F7FA);
+  static const primaryNavy = Color(0xFF0B1F44);
+  static const accentTeal = Color(0xFF0E9F8E);
+  static const lightNeutral = Color(0xFFF5F7FC);
 
-  static const primaryColor = primaryNavy;
-  static const primaryColorWebHex = '#102A45';
+  static const primaryColor = Color(0xFF2455D6);
+  static const primaryColorWebHex = '#2455D6';
   static const secondaryColor = accentTeal;
   static const textFieldIcon = Color(0xFF64748B);
 
-  static const surface = Color(0xFFFAFAFD);
+  static const surface = lightNeutral;
 
   // static const backgroundColor = Color(0xFF0F172A);   // Page
   // static const surfaceColor = Color(0xFF111827);      // Cards
@@ -42,7 +42,7 @@ abstract class AppColors {
   //
   //
   // static const textPrimary   = Color(0xFF1F2937);
-  // static const textSecondary = Color(0xFF6B7280);
+  // static const textSecondary = Color(0xFF64748B);
   // static const textMuted     = Color(0xFF9CA3AF);
 
   static const backgroundColor = lightNeutral; // Page
@@ -53,7 +53,7 @@ abstract class AppColors {
   static const dividerColor = Color(0xFFE5E7EB);
 
   static const textPrimary = Color(0xFF1F2937);
-  static const textSecondary = Color(0xFF6B7280);
+  static const textSecondary = Color(0xFF64748B);
   static const textMuted = Color(0xFF9CA3AF);
 
   static const successColor = Color(0xFF16A34A);

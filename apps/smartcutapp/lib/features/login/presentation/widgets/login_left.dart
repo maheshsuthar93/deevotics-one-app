@@ -1,4 +1,5 @@
-import 'package:board_cut/core/core.dart';
+import 'package:deevotics_one/gen/assets.gen.dart';
+import 'package:deevotics_one/core/core.dart';
 import 'package:flutter/material.dart';
 
 class LoginLeftPanel extends StatelessWidget {
@@ -24,119 +25,96 @@ class LoginLeftPanel extends StatelessWidget {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              AppColors.primaryColor.withValues(alpha: .8),
-              AppColors.primaryColor.withValues(alpha: .7),
-              AppColors.primaryColor.withValues(alpha: .6),
+              AppColors.primaryNavy.withValues(alpha: .8),
+              AppColors.primaryNavy.withValues(alpha: .7),
+              AppColors.primaryNavy.withValues(alpha: .6),
             ],
           ),
         ),
         child: SafeArea(
           child: Padding(
             padding: const EdgeInsets.all(48),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Spacer(),
-
-                /// Heading
-                RichText(
-                  text: TextSpan(
-                    style: AppTextStyle.displaySmall
-                        .responsive(context)
-                        .regular,
+            child: LayoutBuilder(
+              builder: (context, constraints) => SingleChildScrollView(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      TextSpan(
-                        text: "One Platform.\n",
-                        style: TextStyle(color: AppColors.secondaryColor),
+                      Text(
+                        AppBrand.tagline,
+                        style: AppTextStyle.displaySmall
+                            .responsive(context)
+                            .bold
+                            .copyWith(color: Colors.white),
                       ),
-                      TextSpan(
-                        text: "Your Whole Business.",
-                        style: TextStyle(color: Colors.white),
+                      const SizedBox(height: 24),
+                      Text(
+                        'Plan cuts, track production and manage deliveries in ${AppBrand.product}.',
+                        style: AppTextStyle.bodyMedium
+                            .responsive(context)
+                            .regular
+                            .copyWith(color: Colors.white70),
                       ),
+
+                      const SizedBox(height: 55),
+
+                      const _FeatureTile(
+                        icon: Icons.auto_graph_rounded,
+                        title: "Smart Optimization",
+                        subtitle: "Advanced algorithms for better cutting and less waste.",
+                      ),
+
+                      SizedBox(height: 30),
+
+                      _FeatureTile(
+                        icon: Icons.factory_outlined,
+                        title: "Real-time Production",
+                        subtitle: "Track orders, boards and machine status in real time.",
+                      ),
+
+                      SizedBox(height: 30),
+
+                      _FeatureTile(
+                        icon: Icons.inventory_2_outlined,
+                        title: "Inventory Management",
+                        subtitle: "Manage sheets, offcuts and hardware with complete control.",
+                      ),
+
+                      SizedBox(height: 30),
+
+                      _FeatureTile(
+                        icon: Icons.local_shipping_outlined,
+                        title: "Timely Deliveries",
+                        subtitle:
+                            "Streamline shipments and keep your promises.",
+                      ),
+
+                      const SizedBox(height: 32),
+
+                      const Divider(color: Colors.white24),
+
+                      const SizedBox(height: 20),
+
+                      Assets.images.logo.image(
+                        width: 170,
+                        semanticLabel: AppBrand.company,
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        AppBrand.companyTagline,
+                        style: AppTextStyle.bodySmall
+                            .responsive(context)
+                            .regular
+                            .copyWith(color: Colors.white70),
+                      ),
+
+                      const SizedBox(height: 10),
                     ],
                   ),
                 ),
-
-                const SizedBox(height: 28),
-
-                Text(
-                  "SmartIndOne brings your teams, operations and business "
-                  "workflows together in one platform, built to adapt across "
-                  "industries.",
-                  style: AppTextStyle.bodyMedium
-                      .responsive(context)
-                      .regular
-                      .copyWith(color: Colors.white70),
-                ),
-
-                const SizedBox(height: 55),
-
-                const _FeatureTile(
-                  icon: Icons.auto_graph_rounded,
-                  title: "Smart Optimization",
-                  subtitle:
-                      "Advanced algorithms for better cutting and less waste.",
-                ),
-
-                SizedBox(height: 30),
-
-                _FeatureTile(
-                  icon: Icons.factory_outlined,
-                  title: "Real-time Production",
-                  subtitle:
-                      "Track orders, boards and machine status in real time.",
-                ),
-
-                SizedBox(height: 30),
-
-                _FeatureTile(
-                  icon: Icons.inventory_2_outlined,
-                  title: "Inventory Management",
-                  subtitle: "Manage sheets, offcuts and hardware with complete control.",
-                ),
-
-                SizedBox(height: 30),
-
-                _FeatureTile(
-                  icon: Icons.local_shipping_outlined,
-                  title: "Timely Deliveries",
-                  subtitle: "Streamline shipments and keep your promises.",
-                ),
-
-                const Spacer(),
-
-                const Divider(color: Colors.white24),
-
-                const SizedBox(height: 20),
-
-                Row(
-                  children: const [
-                    Icon(Icons.verified_user, color: AppColors.secondaryColor),
-
-                    SizedBox(width: 12),
-
-                    Text("Secure", style: TextStyle(color: Colors.white70)),
-
-                    SizedBox(width: 12),
-
-                    Text("•", style: TextStyle(color: Colors.white38)),
-
-                    SizedBox(width: 12),
-
-                    Text("Reliable", style: TextStyle(color: Colors.white70)),
-
-                    SizedBox(width: 12),
-
-                    Text("•", style: TextStyle(color: Colors.white38)),
-
-                    SizedBox(width: 12),
-
-                    Text("Efficient", style: TextStyle(color: Colors.white70)),
-                  ],
-                ),
-
-                const SizedBox(height: 10),
-              ],
+              ),
             ),
           ),
         ),

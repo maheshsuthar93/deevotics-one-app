@@ -1,5 +1,4 @@
-import 'package:board_cut/core/enums/enums.dart';
-import 'package:board_cut/shared/shared.dart';
+import 'package:deevotics_one/shared/shared.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -78,12 +77,6 @@ class UsersViewModel extends ChangeNotifier {
     }
 
     _users.sort((a, b) {
-      final aIsSuperAdmin = a.role == UserRole.superAdmin;
-      final bIsSuperAdmin = b.role == UserRole.superAdmin;
-      if (aIsSuperAdmin != bIsSuperAdmin) {
-        return aIsSuperAdmin ? -1 : 1;
-      }
-
       final aValue = getField(a);
       final bValue = getField(b);
 

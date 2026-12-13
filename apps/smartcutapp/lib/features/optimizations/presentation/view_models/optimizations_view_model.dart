@@ -1,5 +1,5 @@
-import 'package:board_cut/features/optimizations/data/model/model.dart';
-import 'package:board_cut/features/optimizations/domain/usecases/create_order_optimization.dart';
+import 'package:deevotics_one/features/optimizations/data/model/model.dart';
+import 'package:deevotics_one/features/optimizations/domain/usecases/create_order_optimization.dart';
 import 'package:flutter/material.dart';
 
 import '../../data/model/material_group_model.dart';

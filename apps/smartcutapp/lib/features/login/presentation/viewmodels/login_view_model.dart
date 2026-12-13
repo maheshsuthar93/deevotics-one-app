@@ -15,12 +15,20 @@ class LoginViewModel extends ChangeNotifier {
   String? get error => _error;
   Map<String, dynamic>? get session => _session;
 
-  Future<bool> signIn({required String email, required String password}) async {
+  Future<bool> signIn({
+    required String email,
+    bool platform = false,
+    required String password,
+  }) async {
     _isLoading = true;
     _error = null;
     notifyListeners();
     try {
-      final result = await login(email: email, password: password);
+      final result = await login(
+        email: email,
+        password: password,
+        platform: platform,
+      );
       return await result.match(
         (failure) {
           _error = failure.message;

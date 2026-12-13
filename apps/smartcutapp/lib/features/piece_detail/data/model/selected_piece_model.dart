@@ -2,7 +2,7 @@
 /// Package mode: all
 library;
 
-import 'package:board_cut/core/core.dart';
+import 'package:deevotics_one/core/core.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'selected_piece_model.freezed.dart';

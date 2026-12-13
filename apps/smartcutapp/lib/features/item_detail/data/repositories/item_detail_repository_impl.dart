@@ -1,7 +1,7 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/features/item_detail/data/data_sources/remote/item_detail_remote_data_source.dart';
-import 'package:board_cut/features/item_detail/data/model/order_item_details_model.dart';
-import 'package:board_cut/features/item_detail/data/model/part_model.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/features/item_detail/data/data_sources/remote/item_detail_remote_data_source.dart';
+import 'package:deevotics_one/features/item_detail/data/model/order_item_details_model.dart';
+import 'package:deevotics_one/features/item_detail/data/model/part_model.dart';
 import 'package:fpdart/fpdart.dart';
 
 import 'dart:typed_data';

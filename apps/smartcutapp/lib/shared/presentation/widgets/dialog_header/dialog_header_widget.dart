@@ -1,4 +1,4 @@
-import 'package:board_cut/core/core.dart';
+import 'package:deevotics_one/core/core.dart';
 import 'package:flutter/material.dart';
 
 class DialogHeaderWidget extends StatelessWidget {
@@ -12,7 +12,7 @@ class DialogHeaderWidget extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(title, style: AppTextStyle.titleSmall.bold),
+        Flexible(child: Text(title, style: AppTextStyle.titleSmall.bold)),
         IconButton(
           icon: Icon(Icons.close, size: 20),
           onPressed: onClose ?? () => router.pop(),

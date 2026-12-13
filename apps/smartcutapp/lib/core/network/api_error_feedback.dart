@@ -1,4 +1,4 @@
-import 'package:board_cut/core/theme/app_colors.dart';
+import 'package:deevotics_one/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 final apiScaffoldMessengerKey = GlobalKey<ScaffoldMessengerState>();

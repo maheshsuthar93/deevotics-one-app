@@ -1,7 +1,7 @@
 export 'physical_sheets_view_model.dart';
 export 'presentation/physical_sheets_page.dart';
 
-import 'package:board_cut/core/core_injection.dart';
+import 'package:deevotics_one/core/core_injection.dart';
 
 import 'data/data_sources/remote/physical_sheets_remote_data_source.dart';
 import 'data/data_sources/remote/physical_sheets_remote_data_source_impl.dart';

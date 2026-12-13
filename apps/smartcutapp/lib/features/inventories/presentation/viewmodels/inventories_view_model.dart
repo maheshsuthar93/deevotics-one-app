@@ -1,7 +1,7 @@
-import 'package:board_cut/features/inventories/data/models/inventory_model.dart';
-import 'package:board_cut/features/inventories/domain/usecases/get_inventories.dart';
-import 'package:board_cut/features/inventories/domain/usecases/get_inventory_analytics.dart';
-import 'package:board_cut/features/inventories/domain/usecases/create_inventory_adjustment.dart';
+import 'package:deevotics_one/features/inventories/data/models/inventory_model.dart';
+import 'package:deevotics_one/features/inventories/domain/usecases/get_inventories.dart';
+import 'package:deevotics_one/features/inventories/domain/usecases/get_inventory_analytics.dart';
+import 'package:deevotics_one/features/inventories/domain/usecases/create_inventory_adjustment.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 

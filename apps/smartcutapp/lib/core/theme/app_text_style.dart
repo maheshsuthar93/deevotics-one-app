@@ -1,10 +1,10 @@
-import 'package:board_cut/gen/fonts.gen.dart';
+import 'package:deevotics_one/gen/fonts.gen.dart';
 import 'package:flutter/material.dart';
 
 import 'app_font_size.dart';
 
 abstract final class AppTextStyle {
-  static const String fontFamily = FontFamily.montserrat;
+  static const String fontFamily = FontFamily.inter;
 
   //--------------------------------------------------------------------------
   // Display

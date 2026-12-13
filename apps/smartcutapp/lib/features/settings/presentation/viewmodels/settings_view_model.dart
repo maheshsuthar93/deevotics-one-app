@@ -1,5 +1,5 @@
-import 'package:board_cut/features/printer/data/models/printer_settings.dart';
-import 'package:board_cut/features/printer/data/services/printer_service.dart';
+import 'package:deevotics_one/features/printer/data/models/printer_settings.dart';
+import 'package:deevotics_one/features/printer/data/services/printer_service.dart';
 import 'package:flutter/foundation.dart';
 
 class SettingsViewModel extends ChangeNotifier {

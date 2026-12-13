@@ -1,5 +1,5 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/features/hardwares/data/models/hardware_model.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/features/hardwares/data/models/hardware_model.dart';
 import 'package:fpdart/fpdart.dart';
 
 abstract class HardwareRepository {

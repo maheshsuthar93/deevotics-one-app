@@ -1,8 +1,8 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/features/printer/printer.dart';
-import 'package:board_cut/features/settings/presentation/viewmodels/settings_view_model.dart';
-import 'package:board_cut/shared/shared.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/features/printer/printer.dart';
+import 'package:deevotics_one/features/settings/presentation/viewmodels/settings_view_model.dart';
+import 'package:deevotics_one/shared/shared.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -148,6 +148,7 @@ class _SettingsPageState extends BaseState<SettingsPage> {
               _printerSettingsCard(),
               _printerStatusRow(),
               Align(alignment: Alignment.centerRight, child: _buildActions()),
+              const SelectableText(AppBrand.about),
             ],
           ),
         ),

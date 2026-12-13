@@ -1,11 +1,12 @@
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/core/network/api_error_feedback.dart';
-import 'package:board_cut/core/network/interceptors/auth_interceptor.dart';
-import 'package:board_cut/core/router/route_config.dart';
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/core/network/api_error_feedback.dart';
+import 'package:deevotics_one/core/network/interceptors/auth_interceptor.dart';
+import 'package:deevotics_one/core/router/route_config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 
 import 'core/theme/app_theme.dart';
+import 'core/util/app_brand.dart';
 import 'features/features.dart';
 
 void main() async {
@@ -29,12 +30,19 @@ class _MyAppState extends State<MyApp> {
   void initState() {
     super.initState();
     _authInterceptor = sl<AuthInterceptor>();
-    _authInterceptor.onCompanyInactive = () => router.go('/login');
+    _authInterceptor.onExpired = (platform) {
+      if (router.routeInformationProvider.value.uri.path.startsWith(
+            '/platform/',
+          ) ==
+          platform) {
+        router.go(platform ? '/login?mode=platform' : '/login');
+      }
+    };
   }
 
   @override
   void dispose() {
-    _authInterceptor.onCompanyInactive = null;
+    _authInterceptor.onExpired = null;
     super.dispose();
   }
 
@@ -44,7 +52,7 @@ class _MyAppState extends State<MyApp> {
     return MaterialApp.router(
       scaffoldMessengerKey: apiScaffoldMessengerKey,
       routerConfig: router,
-      title: 'SmartIndOne',
+      title: AppBrand.product,
       theme: appTheme,
       builder: (context, child) {
         final screenWidth = MediaQuery.sizeOf(context).width;

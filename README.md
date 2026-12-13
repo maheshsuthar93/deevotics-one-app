@@ -1,6 +1,6 @@
-# SmartIndOne Flutter Admin
+# Deevotics One Flutter Admin
 
-The admin application lives in [apps/smartcutapp](apps/smartcutapp/). Its Dart package is named `board_cut`. The app uses [sheet_viewer](packages/sheet_viewer/) through a local path dependency to display sheet layouts.
+The admin application lives in [apps/smartcutapp](apps/smartcutapp/). Its Dart package is named `deevotics_one`. The app uses [sheet_viewer](packages/sheet_viewer/) through a local path dependency to display sheet layouts.
 
 ## Run the app
 
@@ -44,3 +44,19 @@ For sheet viewer work, run Flutter commands from `packages/sheet_viewer/` with a
 - [State management](docs/state_management.md), [dependency injection](docs/dependency_injection.md), [navigation](docs/navigation.md), and [networking](docs/networking.md)
 - [Design system](docs/design_system.md), [accessibility](docs/accessibility.md), and [Figma handoff](docs/figma.md)
 - [Testing](docs/testing.md) and [tickets](docs/tickets.md)
+
+## Deevotics One release configuration
+
+The Flutter package is `deevotics_one` and both mobile identifiers are
+`com.deevotics.one`. The existing app directory stays in place for tooling.
+Configure the Android release signing key and Apple App ID and provisioning
+before distribution. The workspace has no bundled Firebase or OAuth configuration.
+
+Keep the current production API origin until the planned domains are verified.
+After DNS, TLS and backend checks, publish the web app at `https://one.deevotics.com`
+and pass `--dart-define=API_BASE_URL=https://api-one.deevotics.com` to the
+Flutter build for each target. The API origin excludes the `/api` path.
+Development defaults are unchanged.
+
+Inter is bundled from [Google Fonts](https://github.com/google/fonts/tree/main/ofl/inter)
+under the [SIL Open Font License](apps/smartcutapp/assets/fonts/Inter-OFL.txt).

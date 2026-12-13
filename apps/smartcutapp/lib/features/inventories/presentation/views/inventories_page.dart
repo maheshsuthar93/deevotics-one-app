@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/features/inventories/data/models/inventory_model.dart';
-import 'package:board_cut/features/inventories/presentation/viewmodels/inventories_view_model.dart';
-import 'package:board_cut/shared/shared.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/features/inventories/data/models/inventory_model.dart';
+import 'package:deevotics_one/features/inventories/presentation/viewmodels/inventories_view_model.dart';
+import 'package:deevotics_one/shared/shared.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';

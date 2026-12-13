@@ -1,4 +1,4 @@
-import 'package:board_cut/features/inventories/data/models/inventory_material_model.dart';
+import 'package:deevotics_one/features/inventories/data/models/inventory_material_model.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'inventory_hardware_model.dart';

@@ -1,5 +1,5 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/core/network/interceptors/auth_interceptor.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/core/network/interceptors/auth_interceptor.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
@@ -19,11 +19,12 @@ class LoginRemoteDataSourceImpl implements LoginRemoteDataSource {
   @override
   Future<Map<String, dynamic>> login({
     required String email,
+    bool platform = false,
     required String password,
   }) async {
     try {
       final response = await apiClient.post(
-        '/api/auth/login',
+        platform ? '/api/platform/auth/login' : '/api/auth/login',
         data: {'email': email, 'password': password},
       );
       final result = ApiResponse<Map<String, dynamic>>.fromJson(
@@ -40,22 +41,22 @@ class LoginRemoteDataSourceImpl implements LoginRemoteDataSource {
       }
       final session = result.data!;
       final token = session['accessToken'] as String;
-      final tokenType = session['tokenType'] as String;
-      await authInterceptor.setAccessToken(token, tokenType: tokenType);
+      final prefix = platform ? 'platform_auth' : 'auth';
+      await authInterceptor.setAccessToken(token, platform: platform);
       final user = Map<String, dynamic>.from(session['user'] as Map);
       await secureStorage.write(
-        key: 'auth_user_name',
+        key: '${prefix}_user_name',
         value: user['name'] as String?,
       );
       await secureStorage.write(
-        key: 'auth_user_email',
+        key: '${prefix}_user_email',
         value: user['email'] as String?,
       );
       await secureStorage.write(
-        key: 'auth_user_role',
+        key: '${prefix}_user_role',
         value: user['role'] as String?,
       );
-      return session;
+      return user;
     } on DioException {
       rethrow;
     }

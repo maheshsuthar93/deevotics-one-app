@@ -1,12 +1,12 @@
-import 'package:board_cut/features/create_shipment/data/models/create_shipment_order_model.dart';
-import 'package:board_cut/features/create_shipment/data/models/create_shipment_project_model.dart';
-import 'package:board_cut/features/create_shipment/domain/usecases/create_shipment.dart';
-import 'package:board_cut/features/create_shipment/domain/usecases/get_create_shipment_projects.dart';
-import 'package:board_cut/features/create_shipment/domain/usecases/get_drivers_by_comapny_id.dart';
-import 'package:board_cut/features/create_shipment/domain/usecases/get_orders_by_project_id.dart';
-import 'package:board_cut/features/create_shipment/domain/usecases/update_shipment.dart';
-import 'package:board_cut/features/shipment_detail/data/models/shipment_detail_model.dart';
-import 'package:board_cut/features/shipment_detail/domain/usecases/get_shipment_detail.dart';
+import 'package:deevotics_one/features/create_shipment/data/models/create_shipment_order_model.dart';
+import 'package:deevotics_one/features/create_shipment/data/models/create_shipment_project_model.dart';
+import 'package:deevotics_one/features/create_shipment/domain/usecases/create_shipment.dart';
+import 'package:deevotics_one/features/create_shipment/domain/usecases/get_create_shipment_projects.dart';
+import 'package:deevotics_one/features/create_shipment/domain/usecases/get_drivers_by_comapny_id.dart';
+import 'package:deevotics_one/features/create_shipment/domain/usecases/get_orders_by_project_id.dart';
+import 'package:deevotics_one/features/create_shipment/domain/usecases/update_shipment.dart';
+import 'package:deevotics_one/features/shipment_detail/data/models/shipment_detail_model.dart';
+import 'package:deevotics_one/features/shipment_detail/domain/usecases/get_shipment_detail.dart';
 import 'package:flutter/material.dart';
 
 import '../../data/models/shipment_driver_model.dart';

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:board_cut/core/enums/enums.dart';
+import 'package:deevotics_one/core/enums/enums.dart';
 
 abstract class ResponsiveHelper {
   static ScreenType getScreenType(BuildContext context) {

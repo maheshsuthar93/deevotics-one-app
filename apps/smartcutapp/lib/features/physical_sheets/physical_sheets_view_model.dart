@@ -3,8 +3,8 @@ import 'package:flutter/foundation.dart';
 import 'domain/usecases/physical_sheet_usecases.dart';
 import 'data/models/physical_sheet_model.dart';
 
-import 'package:board_cut/features/materials/data/models/material_model.dart';
-import 'package:board_cut/features/warehouses/data/models/warehouse_model.dart';
+import 'package:deevotics_one/features/materials/data/models/material_model.dart';
+import 'package:deevotics_one/features/warehouses/data/models/warehouse_model.dart';
 
 class PhysicalSheetsViewModel extends ChangeNotifier {
   PhysicalSheetsViewModel(this.useCases);

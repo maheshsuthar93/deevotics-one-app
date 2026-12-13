@@ -1,4 +1,4 @@
-import 'package:board_cut/core/network/api_response.dart';
+import 'package:deevotics_one/core/network/api_response.dart';
 
 import '../../model/selected_piece_model.dart';
 import '../../model/update_status_response_model.dart';

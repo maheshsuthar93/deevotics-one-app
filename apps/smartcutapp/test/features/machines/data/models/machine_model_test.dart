@@ -1,5 +1,5 @@
-import 'package:board_cut/core/enums/enums.dart';
-import 'package:board_cut/features/machines/data/models/machine_model.dart';
+import 'package:deevotics_one/core/enums/enums.dart';
+import 'package:deevotics_one/features/machines/data/models/machine_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

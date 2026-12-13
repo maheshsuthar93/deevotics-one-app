@@ -1,4 +1,4 @@
-import 'package:board_cut/core/core.dart';
+import 'package:deevotics_one/core/core.dart';
 import 'package:dio/dio.dart';
 
 import 'inventory_transactions_remote_data_source.dart';

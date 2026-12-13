@@ -1,8 +1,8 @@
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/features/subscription_management/data/models/subscription_dashboard_model.dart';
-import 'package:board_cut/features/subscription_management/data/models/subscription_models.dart';
-import 'package:board_cut/features/subscription_management/presentation/viewmodels/subscription_admin_view_model.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/features/subscription_management/data/models/subscription_dashboard_model.dart';
+import 'package:deevotics_one/features/subscription_management/data/models/subscription_models.dart';
+import 'package:deevotics_one/features/subscription_management/presentation/viewmodels/subscription_admin_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -50,7 +50,7 @@ class _SuperAdminDashboardPanelState extends State<SuperAdminDashboardPanel> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Super Admin Overview',
+                      '${AppBrand.product} • Super Admin Overview',
                       style: AppTextStyle.titleSmall.bold.copyWith(
                         color: AppColors.textPrimary,
                       ),

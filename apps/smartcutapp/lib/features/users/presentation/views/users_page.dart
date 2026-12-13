@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:board_cut/core/core.dart';
-import 'package:board_cut/core/core_injection.dart';
-import 'package:board_cut/shared/shared.dart';
+import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/shared/shared.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -10,7 +10,8 @@ import 'package:provider/provider.dart';
 import '../viewmodels/users_view_model.dart';
 
 class UsersPage extends BaseStatefulScreen {
-  const UsersPage({super.key});
+  const UsersPage({super.key, this.platformCompanyId});
+  final String? platformCompanyId;
 
   @override
   BaseState<UsersPage> createState() => _UsersPagePageState();
@@ -40,7 +41,8 @@ class _UsersPagePageState extends BaseState<UsersPage> {
         screenType == ScreenType.mobile || screenType == ScreenType.tablet;
 
     return ChangeNotifierProvider(
-      create: (_) => sl<UsersViewModel>()..fetchUsers(),
+      create: (_) =>
+          sl<UsersViewModel>(param1: widget.platformCompanyId)..fetchUsers(),
       child: Consumer<UsersViewModel>(
         builder: (context, vm, child) {
           if (vm.isLoading) {
@@ -188,7 +190,7 @@ class _UsersPagePageState extends BaseState<UsersPage> {
         dataSource: FilteredDataTableSource<UserModel>(
           source: UsersDataSource(
             viewModel: vm,
-            onEdit: _onEdit,
+            onEdit: (user) => unawaited(_editUser(user, vm)),
             onView: _onView,
           ),
           records: vm.users,
@@ -202,22 +204,19 @@ class _UsersPagePageState extends BaseState<UsersPage> {
     //const CustomerDetailPageRoute('1').push(context);
   }
 
-  void _onEdit(UserModel user) {
-    unawaited(_editUser(user));
-  }
+  String get _formLocation => widget.platformCompanyId == null
+      ? CreateUserPageRoute().location
+      : PlatformUserFormRoute(companyId: widget.platformCompanyId!).location;
 
-  Future<void> _editUser(UserModel user) async {
-    final didUpdate = await context.push<bool>(
-      CreateUserPageRoute().location,
-      extra: user,
-    );
+  Future<void> _editUser(UserModel user, UsersViewModel viewModel) async {
+    final didUpdate = await context.push<bool>(_formLocation, extra: user);
     if (didUpdate != true || !mounted) return;
-    final viewModel = context.read<UsersViewModel>();
+
     await viewModel.fetchUsers(page: viewModel.currentPage);
   }
 
   Future<void> _createUser(UsersViewModel viewModel) async {
-    final didCreate = await context.push<bool>(CreateUserPageRoute().location);
+    final didCreate = await context.push<bool>(_formLocation);
     if (didCreate != true || !mounted) return;
     await viewModel.fetchUsers(page: viewModel.currentPage);
   }

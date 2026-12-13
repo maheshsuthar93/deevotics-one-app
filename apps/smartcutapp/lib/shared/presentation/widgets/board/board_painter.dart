@@ -1,7 +1,7 @@
 import 'dart:math';
 
-import 'package:board_cut/core/theme/app_text_style.dart';
-import 'package:board_cut/shared/shared.dart';
+import 'package:deevotics_one/core/theme/app_text_style.dart';
+import 'package:deevotics_one/shared/shared.dart';
 import 'package:flutter/material.dart';
 
 class BoardPainter extends CustomPainter {

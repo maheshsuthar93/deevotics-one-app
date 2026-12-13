@@ -1,4 +1,4 @@
-import 'package:board_cut/core/core_injection.dart';
+import 'package:deevotics_one/core/core_injection.dart';
 
 import 'data/data_sources/remote/user_remote_data_source.dart';
 import 'data/data_sources/remote/user_remote_data_source_impl.dart';
@@ -9,7 +9,7 @@ import 'domain/usecases/get_users.dart';
 import 'domain/usecases/update_user.dart';
 import 'presentation/viewmodels/users_view_model.dart';
 
-import 'package:board_cut/features/create_user/presentation/viewmodels/create_user_view_model.dart';
+import 'package:deevotics_one/features/create_user/presentation/viewmodels/create_user_view_model.dart';
 
 Future<void> initUsers() async {
   // ---------------- DATA ----------------
@@ -25,13 +25,19 @@ Future<void> initUsers() async {
   sl.registerLazySingleton(() => UpdateUser(sl()));
 
   // ---------------- PRESENTATION ----------------
-  sl.registerFactory(() => UsersViewModel(getUsers: sl()));
-  sl.registerFactory(
-    () => CreateUserViewModel(
-      getCompanies: sl(),
-      createUser: sl(),
-      updateUser: sl(),
-      storage: sl(),
-    ),
+  UserRepository repository(String? companyId) => companyId == null
+      ? sl<UserRepository>()
+      : UserRepositoryImpl(
+          UserRemoteDataSourceImpl(sl(), platformCompanyId: companyId),
+        );
+  sl.registerFactoryParam<UsersViewModel, String?, void>(
+    (id, _) => UsersViewModel(getUsers: GetUsers(repository(id))),
   );
+  sl.registerFactoryParam<CreateUserViewModel, String?, void>((id, _) {
+    final users = repository(id);
+    return CreateUserViewModel(
+      createUser: CreateUser(users),
+      updateUser: UpdateUser(users),
+    );
+  });
 }

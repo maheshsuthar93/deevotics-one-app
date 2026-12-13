@@ -1,4 +1,4 @@
-import 'package:board_cut/core/core.dart';
+import 'package:deevotics_one/core/core.dart';
 
 import '../../model/optimization_material_group_model.dart';
 import '../../model/sheet_detail_model.dart';

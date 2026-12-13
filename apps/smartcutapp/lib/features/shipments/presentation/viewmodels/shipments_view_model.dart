@@ -1,6 +1,6 @@
-import 'package:board_cut/core/enums/enums.dart';
-import 'package:board_cut/features/shipments/data/models/model.dart';
-import 'package:board_cut/features/shipments/domain/usecases/get_shipments.dart';
+import 'package:deevotics_one/core/enums/enums.dart';
+import 'package:deevotics_one/features/shipments/data/models/model.dart';
+import 'package:deevotics_one/features/shipments/domain/usecases/get_shipments.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
