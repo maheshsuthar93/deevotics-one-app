@@ -109,6 +109,10 @@ class PhysicalSheetsRemoteDataSourceImpl
       _mutate(() => api.post('/api/sheets/full', data: data));
 
   @override
+  Future<ApiResponse> registerOffcuts(Map<String, dynamic> data) =>
+      _mutate(() => api.post('/api/sheets/manual-offcuts', data: data));
+
+  @override
   Future<ApiResponse> createOffcut(Map<String, dynamic> data) =>
       _mutate(() => api.post('/api/sheets/offcut', data: data));
 

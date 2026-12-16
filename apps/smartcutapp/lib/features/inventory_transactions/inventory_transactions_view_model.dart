@@ -1,10 +1,19 @@
+import 'package:deevotics_one/core/util/sheet_stock_changes.dart';
 import 'package:flutter/foundation.dart';
 
 import 'domain/usecases/get_inventory_transactions.dart';
 import 'data/models/inventory_transaction_model.dart';
 
 class InventoryTransactionsViewModel extends ChangeNotifier {
-  InventoryTransactionsViewModel(this.getTransactions);
+  InventoryTransactionsViewModel(this.getTransactions) {
+    sheetStockRevision.addListener(load);
+  }
+
+  @override
+  void dispose() {
+    sheetStockRevision.removeListener(load);
+    super.dispose();
+  }
 
   final GetInventoryTransactions getTransactions;
   List<InventoryTransactionModel> transactions = [];

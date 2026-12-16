@@ -142,7 +142,11 @@ class _InventoryTransactionsPageState
                               DataCell(
                                 TableValue(
                                   label:
-                                      '${t.quantityChange} ${t.hardware?.unit ?? t.material?.unit ?? ''}',
+                                      t.sheetId != null &&
+                                          t.material?.unit == 'SHEET' &&
+                                          t.quantityChange == 0
+                                      ? '1 offcut'
+                                      : '${t.quantityChange} ${t.hardware?.unit ?? t.material?.unit ?? ''}',
                                 ),
                               ),
                               DataCell(

@@ -1,3 +1,4 @@
+import 'package:deevotics_one/core/util/sheet_stock_changes.dart';
 import 'package:deevotics_one/core/core.dart';
 import 'package:deevotics_one/core/core_injection.dart';
 import 'package:deevotics_one/features/warehouses/data/models/warehouse_model.dart';
@@ -23,7 +24,14 @@ class _WarehouseDetailPageState extends BaseState<WarehouseDetailPage> {
   @override
   void initState() {
     super.initState();
+    sheetStockRevision.addListener(_loadWarehouse);
     _loadWarehouse();
+  }
+
+  @override
+  void dispose() {
+    sheetStockRevision.removeListener(_loadWarehouse);
+    super.dispose();
   }
 
   Future<void> _loadWarehouse() async {

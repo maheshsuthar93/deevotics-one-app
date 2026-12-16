@@ -1,3 +1,4 @@
+import 'package:deevotics_one/core/util/sheet_stock_changes.dart';
 import 'package:deevotics_one/features/inventories/data/models/inventory_model.dart';
 import 'package:deevotics_one/features/inventories/domain/usecases/get_inventories.dart';
 import 'package:deevotics_one/features/inventories/domain/usecases/get_inventory_analytics.dart';
@@ -14,7 +15,15 @@ class InventoriesViewModel extends ChangeNotifier {
     required this.getInventories,
     required this.getInventoryAnalytics,
     required this.createInventoryAdjustment,
-  });
+  }) {
+    sheetStockRevision.addListener(refreshInventory);
+  }
+
+  @override
+  void dispose() {
+    sheetStockRevision.removeListener(refreshInventory);
+    super.dispose();
+  }
 
   List<InventoryModel> _inventories = [];
   bool _isLoading = false;
@@ -25,11 +34,11 @@ class InventoriesViewModel extends ChangeNotifier {
 
   final int _limit = 100;
 
-  var _totalSheets = 0;
   var _totalHardwares = 0;
   var _totalConsumables = 0;
 
-  int get totalSheets => _totalSheets;
+  int get totalSheets =>
+      _inventories.fold<int>(0, (n, i) => n + i.fullSheetCount);
 
   int get totalHardwares => _totalHardwares;
 
@@ -91,7 +100,6 @@ class InventoriesViewModel extends ChangeNotifier {
     try {
       final result = await getInventoryAnalytics();
       result.match((failure) => _error = failure.message, (response) {
-        _totalSheets = response.materialCount;
         _totalHardwares = response.hardwareCount;
         _totalConsumables = 0;
       });

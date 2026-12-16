@@ -35,6 +35,10 @@ class PhysicalSheetUseCases {
   Future<Either<Failure, ApiResponse>> createFull(Map<String, dynamic> data) =>
       repo.createFull(data);
 
+  Future<Either<Failure, ApiResponse>> registerOffcuts(
+    Map<String, dynamic> data,
+  ) => repo.registerOffcuts(data);
+
   Future<Either<Failure, ApiResponse>> createOffcut(
     Map<String, dynamic> data,
   ) => repo.createOffcut(data);

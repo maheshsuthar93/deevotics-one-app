@@ -43,6 +43,11 @@ class PhysicalSheetsRepositoryImpl implements PhysicalSheetsRepository {
       safeCall(() => remote.createFull(data));
 
   @override
+  Future<Either<Failure, ApiResponse>> registerOffcuts(
+    Map<String, dynamic> data,
+  ) => safeCall(() => remote.registerOffcuts(data));
+
+  @override
   Future<Either<Failure, ApiResponse>> createOffcut(
     Map<String, dynamic> data,
   ) => safeCall(() => remote.createOffcut(data));

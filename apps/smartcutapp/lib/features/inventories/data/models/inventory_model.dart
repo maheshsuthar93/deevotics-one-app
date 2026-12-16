@@ -21,6 +21,7 @@ abstract class InventoryModel with _$InventoryModel {
     @JsonKey(fromJson: stockQuantity) @Default(0) double offcutAreaSqm,
     @Default(0) int fullSheetCount,
     @Default(0) int offcutCount,
+    @Default(0) int reservedOffcutCount,
     @Default(false) bool lowStock,
     required WarehouseModel warehouse,
     InventoryMaterialModel? material,

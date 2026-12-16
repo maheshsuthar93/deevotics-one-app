@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'quick_add_offcuts_dialog.dart';
+
 import 'package:qr/qr.dart';
 
 import 'package:deevotics_one/core/core.dart';
@@ -87,11 +89,27 @@ class _PhysicalSheetsPageState extends BaseState<PhysicalSheetsPage> {
                       _searchTimer?.cancel();
                       model.load(page: 1, search: '');
                     },
-                    action: ButtonWidget.primary(
-                      label: 'Receive sheets',
-                      icon: Icons.add,
-                      iconPosition: IconPosition.left,
-                      onPressed: model.isSaving ? null : () => _create(),
+                    action: Flex(
+                      direction: screenType == ScreenType.desktop
+                          ? Axis.horizontal
+                          : Axis.vertical,
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      spacing: 8,
+                      children: [
+                        ButtonWidget.secondary(
+                          label: 'Quick Add Offcuts',
+                          onPressed: model.isSaving || model.isLoading
+                              ? null
+                              : () => showQuickAddOffcuts(context, model),
+                        ),
+                        ButtonWidget.primary(
+                          label: 'Receive sheets',
+                          icon: Icons.add,
+                          iconPosition: IconPosition.left,
+                          onPressed: model.isSaving ? null : () => _create(),
+                        ),
+                      ],
                     ),
                   ),
                   const SizedBox(height: 16),

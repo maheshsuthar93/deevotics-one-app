@@ -172,9 +172,7 @@ class _InventoriesPageState extends BaseState<InventoriesPage> {
         Expanded(
           child: BoxSection(
             label: "Total Sheets",
-            value: vm.inventories
-                .fold<int>(0, (n, i) => n + i.fullSheetCount)
-                .toString(),
+            value: vm.totalSheets.toString(),
             label2: 'Full sheets on hand',
             borderColor: AppColors.primaryColor,
           ),
@@ -220,12 +218,14 @@ class _InventoriesPageState extends BaseState<InventoriesPage> {
           inventory.warehouse.name,
           inventory.warehouse.factory.name,
         ].any((value) => value.toLowerCase().contains(_searchQuery));
+    final available = inventory.available > 0 || inventory.offcutCount > 0;
     final matchesStatus =
         _statusFilter == 'All Status' ||
-        (_statusFilter == 'Available' && inventory.available > 0) ||
-        (_statusFilter == 'Reserved' && inventory.reserved > 0) ||
+        (_statusFilter == 'Available' && available) ||
+        (_statusFilter == 'Reserved' &&
+            (inventory.reserved > 0 || inventory.reservedOffcutCount > 0)) ||
         (_statusFilter == 'Low stock' && inventory.lowStock) ||
-        (_statusFilter == 'Out of Stock' && inventory.available <= 0);
+        (_statusFilter == 'Out of Stock' && !available);
     return matchesText && matchesStatus;
   }
 
@@ -288,6 +288,10 @@ class _InventoriesPageState extends BaseState<InventoriesPage> {
             _detailLine('Minimum', _stockLabel(inventory, inventory.minStock)),
             if (inventory.material != null &&
                 inventory.material?.unit != 'KG') ...[
+              _detailLine(
+                'Reserved offcuts',
+                '${inventory.reservedOffcutCount}',
+              ),
               _detailLine('Full sheets', '${inventory.fullSheetCount}'),
               _detailLine(
                 'Reusable offcuts',
@@ -670,6 +674,13 @@ class _InventoryEditDialogState extends State<_InventoryEditDialog> {
 String _stockLabel(InventoryModel i, double q) =>
     '${q == q.truncateToDouble() ? q.toInt() : q} ${i.hardware?.unit ?? i.material?.unit ?? ''}';
 
+String _stockWithOffcuts(InventoryModel line, double quantity, int pieces) {
+  final stock = _stockLabel(line, quantity);
+  if (pieces == 0) return stock;
+  final label = pieces == 1 ? 'offcut' : 'offcuts';
+  return '$stock • $pieces $label';
+}
+
 class InventoryDataSource extends DataTableSource {
   final InventoriesViewModel vm;
   final Function(InventoryModel inventory)? onView;
@@ -721,12 +732,18 @@ class InventoryDataSource extends DataTableSource {
           DataCell(TableValue(label: _stockLabel(inventory, inventory.onHand))),
         if (!isSmallScreen)
           DataCell(
-            TableValue(label: _stockLabel(inventory, inventory.reserved)),
+            TableValue(
+              label: _stockWithOffcuts(
+                inventory,
+                inventory.reserved,
+                inventory.reservedOffcutCount,
+              ),
+            ),
           ),
         DataCell(
           TableValue(
             label:
-                '${_stockLabel(inventory, inventory.available)}${inventory.lowStock ? ' • Low stock' : ''}',
+                '${_stockWithOffcuts(inventory, inventory.available, inventory.offcutCount)}${inventory.lowStock ? ' • Low stock' : ''}',
           ),
         ),
 

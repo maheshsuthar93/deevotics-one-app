@@ -20,6 +20,7 @@ _InventoryModel _$InventoryModelFromJson(Map<String, dynamic> json) =>
           : stockQuantity(json['offcutAreaSqm']),
       fullSheetCount: (json['fullSheetCount'] as num?)?.toInt() ?? 0,
       offcutCount: (json['offcutCount'] as num?)?.toInt() ?? 0,
+      reservedOffcutCount: (json['reservedOffcutCount'] as num?)?.toInt() ?? 0,
       lowStock: json['lowStock'] as bool? ?? false,
       warehouse: WarehouseModel.fromJson(
         json['warehouse'] as Map<String, dynamic>,
@@ -54,6 +55,7 @@ Map<String, dynamic> _$InventoryModelToJson(_InventoryModel instance) =>
       'offcutAreaSqm': instance.offcutAreaSqm,
       'fullSheetCount': instance.fullSheetCount,
       'offcutCount': instance.offcutCount,
+      'reservedOffcutCount': instance.reservedOffcutCount,
       'lowStock': instance.lowStock,
       'warehouse': instance.warehouse,
       'material': instance.material,

@@ -1,3 +1,4 @@
+import 'package:deevotics_one/core/util/sheet_stock_changes.dart';
 import 'package:deevotics_one/features/dashboard/domain/usecases/get_dashboard_orders.dart';
 import 'package:flutter/material.dart';
 
@@ -9,7 +10,15 @@ class DashboardViewModel extends ChangeNotifier {
   DashboardViewModel({
     required this.getDashboardAnalytics,
     required this.getDashboardOrders,
-  });
+  }) {
+    sheetStockRevision.addListener(fetchDashboardAnalytics);
+  }
+
+  @override
+  void dispose() {
+    sheetStockRevision.removeListener(fetchDashboardAnalytics);
+    super.dispose();
+  }
 
   final GetDashboardAnalytics getDashboardAnalytics;
   final GetDashboardOrders getDashboardOrders;

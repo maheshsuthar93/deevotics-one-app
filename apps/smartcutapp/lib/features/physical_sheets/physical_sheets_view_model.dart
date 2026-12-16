@@ -1,3 +1,4 @@
+import 'package:deevotics_one/core/util/sheet_stock_changes.dart';
 import 'package:flutter/foundation.dart';
 
 import 'domain/usecases/physical_sheet_usecases.dart';
@@ -64,6 +65,9 @@ class PhysicalSheetsViewModel extends ChangeNotifier {
   Future<String?> createFull(Map<String, dynamic> data) =>
       _mutate(() => useCases.createFull(data));
 
+  Future<String?> registerOffcuts(Map<String, dynamic> data) =>
+      _mutate(() => useCases.registerOffcuts(data), refresh: false);
+
   Future<String?> createOffcut(Map<String, dynamic> data) =>
       _mutate(() => useCases.createOffcut(data));
 
@@ -76,7 +80,10 @@ class PhysicalSheetsViewModel extends ChangeNotifier {
     String sourceWarehouseId,
   ) => _mutate(() => useCases.transfer(id, warehouseId, sourceWarehouseId));
 
-  Future<String?> _mutate(Future<dynamic> Function() call) async {
+  Future<String?> _mutate(
+    Future<dynamic> Function() call, {
+    bool refresh = true,
+  }) async {
     isSaving = true;
     notifyListeners();
     try {
@@ -88,7 +95,10 @@ class PhysicalSheetsViewModel extends ChangeNotifier {
         if (!response.success) failureMessage = response.message;
       });
       if (!succeeded) return failureMessage ?? 'Sheet operation failed.';
-      await load(page: page, search: search);
+      if (refresh) {
+        sheetStockRevision.value++;
+        await load(page: page, search: search);
+      }
       return null;
     } catch (e) {
       return e.toString();

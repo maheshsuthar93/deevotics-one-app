@@ -20,6 +20,8 @@ abstract class PhysicalSheetsRepository {
 
   Future<Either<Failure, ApiResponse>> createFull(Map<String, dynamic> data);
 
+  Future<Either<Failure, ApiResponse>> registerOffcuts(Map<String, dynamic> data);
+
   Future<Either<Failure, ApiResponse>> createOffcut(Map<String, dynamic> data);
 
   Future<Either<Failure, ApiResponse>> action(String id, String action);

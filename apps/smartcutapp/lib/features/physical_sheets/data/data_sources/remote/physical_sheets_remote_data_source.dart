@@ -19,6 +19,8 @@ abstract class PhysicalSheetsRemoteDataSource {
 
   Future<ApiResponse> createFull(Map<String, dynamic> data);
 
+  Future<ApiResponse> registerOffcuts(Map<String, dynamic> data);
+
   Future<ApiResponse> createOffcut(Map<String, dynamic> data);
 
   Future<ApiResponse> action(String id, String action);
