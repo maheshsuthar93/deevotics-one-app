@@ -359,9 +359,11 @@ class MaterialFormPage extends StatefulWidget {
 class _MaterialFormPageState extends State<MaterialFormPage> {
   final _viewModel = sl<MaterialsViewModel>();
   final _formKey = GlobalKey<FormState>();
+  late final Map<String, TextEditingController> _attributes;
   late final TextEditingController _nameController;
   late final TextEditingController _thicknessController;
   late String _type;
+  late String _grain;
   late String _unit;
   late bool _isActive;
   bool _isSaving = false;
@@ -371,17 +373,38 @@ class _MaterialFormPageState extends State<MaterialFormPage> {
   void initState() {
     super.initState();
     final material = widget.material;
+    _attributes = {
+      'brand': TextEditingController(text: material?.brand?.toString() ?? ''),
+      'color': TextEditingController(text: material?.color?.toString() ?? ''),
+      'finish': TextEditingController(text: material?.finish?.toString() ?? ''),
+      'designCode': TextEditingController(
+        text: material?.designCode?.toString() ?? '',
+      ),
+      'specification': TextEditingController(
+        text: material?.specification?.toString() ?? '',
+      ),
+      'defaultWidth': TextEditingController(
+        text: material?.defaultWidth?.toString() ?? '',
+      ),
+      'defaultHeight': TextEditingController(
+        text: material?.defaultHeight?.toString() ?? '',
+      ),
+    };
     _nameController = TextEditingController(text: material?.name ?? '');
     _thicknessController = TextEditingController(
       text: material?.thickness?.toString() ?? '',
     );
     _type = material?.type ?? _materialTypes.first.$1;
+    _grain = material?.grainDirection ?? 'NONE';
     _unit = material?.unit ?? _materialUnits.first.$1;
     _isActive = material?.isActive ?? true;
   }
 
   @override
   void dispose() {
+    for (final c in _attributes.values) {
+      c.dispose();
+    }
     _nameController.dispose();
     _thicknessController.dispose();
     _viewModel.dispose();
@@ -438,24 +461,53 @@ class _MaterialFormPageState extends State<MaterialFormPage> {
                                   Text('Code: ${widget.material!.code}'),
                                   const SizedBox(height: 12),
                                 ],
-                                Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Expanded(child: _nameField()),
-                                    const SizedBox(width: 16),
-                                    Expanded(child: _typeField()),
-                                  ],
+                                _twoFields(_nameField(), _typeField()),
+                                const SizedBox(height: 16),
+                                _twoFields(_thicknessField(), _unitField()),
+                                const SizedBox(height: 16),
+                                _twoFields(
+                                  _attributeField('brand', 'Brand'),
+                                  _attributeField('color', 'Color'),
                                 ),
                                 const SizedBox(height: 16),
-                                Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Expanded(child: _thicknessField()),
-                                    const SizedBox(width: 16),
-                                    Expanded(child: _unitField()),
-                                  ],
+                                _twoFields(
+                                  _attributeField('finish', 'Finish'),
+                                  _attributeField('designCode', 'Design code'),
                                 ),
-                                _statusField(),
+                                const SizedBox(height: 16),
+                                _twoFields(
+                                  _attributeField(
+                                    'defaultWidth',
+                                    'Default sheet width (mm)',
+                                    numeric: true,
+                                  ),
+                                  _attributeField(
+                                    'defaultHeight',
+                                    'Default sheet height (mm)',
+                                    numeric: true,
+                                  ),
+                                ),
+                                const SizedBox(height: 16),
+                                _twoFields(
+                                  _dropdownField(
+                                    label: 'Default grain direction',
+                                    value: _grain,
+                                    options: const [
+                                      ('NONE', 'None'),
+                                      ('LENGTH', 'Length'),
+                                      ('WIDTH', 'Width'),
+                                    ],
+                                    onChanged: (value) =>
+                                        setState(() => _grain = value),
+                                  ),
+                                  _statusField(),
+                                ),
+                                const SizedBox(height: 16),
+                                _attributeField(
+                                  'specification',
+                                  'Specification',
+                                ),
+                                const SizedBox(height: 14),
                                 if (_error != null)
                                   Align(
                                     alignment: Alignment.centerLeft,
@@ -501,6 +553,41 @@ class _MaterialFormPageState extends State<MaterialFormPage> {
     );
   }
 
+  Widget _twoFields(Widget first, Widget second) => LayoutBuilder(
+    builder: (context, constraints) => constraints.maxWidth < 480
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [first, const SizedBox(height: 16), second],
+          )
+        : Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: first),
+              const SizedBox(width: 16),
+              Expanded(child: second),
+            ],
+          ),
+  );
+
+  Widget _attributeField(String key, String label, {bool numeric = false}) =>
+      TextFormFieldWidget(
+        controller: _attributes[key]!,
+        labelText: label,
+        hintText: 'Enter ${label.toLowerCase()} (optional)',
+        keyboardType: numeric
+            ? const TextInputType.numberWithOptions(decimal: true)
+            : TextInputType.text,
+        validator: (value) {
+          if (!numeric || value == null || value.trim().isEmpty) {
+            return null;
+          }
+          final size = double.tryParse(value);
+          return size != null && size.isFinite && size > 0
+              ? null
+              : 'Enter a positive size in mm';
+        },
+      );
+
   Widget _nameField() => TextFormFieldWidget(
     controller: _nameController,
     labelText: 'Name',
@@ -524,14 +611,17 @@ class _MaterialFormPageState extends State<MaterialFormPage> {
   Widget _thicknessField() => TextFormFieldWidget(
     controller: _thicknessController,
     labelText: 'Thickness (mm)',
-    hintText: 'Optional',
+    isRequired: _unit != 'KG',
+    hintText: _unit == 'KG'
+        ? 'Enter thickness in mm (optional)'
+        : 'Enter thickness in mm',
     keyboardType: const TextInputType.numberWithOptions(decimal: true),
     validator: (value) {
       final text = value?.trim() ?? '';
-      if (text.isEmpty) return null;
+      if (text.isEmpty) return _unit == 'KG' ? null : 'Thickness is required';
       final number = double.tryParse(text);
-      if (number == null || number <= 0) {
-        return 'Enter a positive number or leave blank.';
+      if (number == null || !number.isFinite || number <= 0) {
+        return 'Enter a positive thickness in mm.';
       }
       return null;
     },
@@ -544,22 +634,19 @@ class _MaterialFormPageState extends State<MaterialFormPage> {
     onChanged: (value) => setState(() => _unit = value),
   );
 
-  Widget _statusField() => Padding(
-    padding: const EdgeInsets.only(top: 12, bottom: 14),
-    child: AutoCompleteWidget<CustomerStatus>(
-      labelText: 'Status',
-      hintText: 'Select status',
-      options: CustomerStatus.values,
-      initialValue: _isActive ? 'Active' : 'Inactive',
-      displayStringForOption: (status) =>
-          status == CustomerStatus.active ? 'Active' : 'Inactive',
-      isRequired: true,
-      validator: (value) => value == 'Active' || value == 'Inactive'
-          ? null
-          : 'Select a valid status',
-      onSelected: (status) =>
-          setState(() => _isActive = status == CustomerStatus.active),
-    ),
+  Widget _statusField() => AutoCompleteWidget<CustomerStatus>(
+    labelText: 'Status',
+    hintText: 'Select status',
+    options: CustomerStatus.values,
+    initialValue: _isActive ? 'Active' : 'Inactive',
+    displayStringForOption: (status) =>
+        status == CustomerStatus.active ? 'Active' : 'Inactive',
+    isRequired: true,
+    validator: (value) => value == 'Active' || value == 'Inactive'
+        ? null
+        : 'Select a valid status',
+    onSelected: (status) =>
+        setState(() => _isActive = status == CustomerStatus.active),
   );
 
   Widget _dropdownField({
@@ -594,8 +681,15 @@ class _MaterialFormPageState extends State<MaterialFormPage> {
     final thicknessText = _thicknessController.text.trim();
     final data = <String, dynamic>{
       'name': _nameController.text.trim(),
+      for (final field in _attributes.entries)
+        field.key: field.key.startsWith('default')
+            ? double.tryParse(field.value.text.trim())
+            : field.value.text.trim().isEmpty
+            ? null
+            : field.value.text.trim(),
       'type': _type,
       'unit': _unit,
+      'grainDirection': _grain,
       'isActive': _isActive,
       if (thicknessText.isNotEmpty)
         'thickness': double.parse(thicknessText)

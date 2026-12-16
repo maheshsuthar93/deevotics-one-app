@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PartMaterialOption {
 
- String get id; String get name;
+ String get id; String get name; String? get code; double? get thickness;
 /// Create a copy of PartMaterialOption
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $PartMaterialOptionCopyWith<PartMaterialOption> get copyWith => _$PartMaterialOp
 @override
 bool operator ==(Object other) {
   final _this = this as PartMaterialOption;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PartMaterialOption&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PartMaterialOption&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.thickness, _this.thickness) || other.thickness == _this.thickness));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as PartMaterialOption;
-  return Object.hash(runtimeType,_this.id,_this.name);
+  return Object.hash(runtimeType,_this.id,_this.name,_this.code,_this.thickness);
 }
 
 @override
 String toString() {
   final _this = this as PartMaterialOption;
-  return 'PartMaterialOption(id: ${_this.id}, name: ${_this.name})';
+  return 'PartMaterialOption(id: ${_this.id}, name: ${_this.name}, code: ${_this.code}, thickness: ${_this.thickness})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $PartMaterialOptionCopyWith<$Res>  {
   factory $PartMaterialOptionCopyWith(PartMaterialOption value, $Res Function(PartMaterialOption) _then) = _$PartMaterialOptionCopyWithImpl;
 @useResult
 $Res call({
- String id, String name
+ String id, String name, String? code, double? thickness
 });
 
 
@@ -71,11 +71,13 @@ class _$PartMaterialOptionCopyWithImpl<$Res>
 
 /// Create a copy of PartMaterialOption
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? code = freezed,Object? thickness = freezed,}) {
   return _then(PartMaterialOption(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,
+as String,code: freezed == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
+as String?,thickness: freezed == thickness ? _self.thickness : thickness // ignore: cast_nullable_to_non_nullable
+as double?,
   ));
 }
 
@@ -160,10 +162,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String? code,  double? thickness)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PartMaterialOption() when $default != null:
-return $default(_that.id,_that.name);case _:
+return $default(_that.id,_that.name,_that.code,_that.thickness);case _:
   return orElse();
 
 }
@@ -181,10 +183,10 @@ return $default(_that.id,_that.name);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String? code,  double? thickness)  $default,) {final _that = this;
 switch (_that) {
 case _PartMaterialOption():
-return $default(_that.id,_that.name);case _:
+return $default(_that.id,_that.name,_that.code,_that.thickness);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -201,10 +203,10 @@ return $default(_that.id,_that.name);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String? code,  double? thickness)?  $default,) {final _that = this;
 switch (_that) {
 case _PartMaterialOption() when $default != null:
-return $default(_that.id,_that.name);case _:
+return $default(_that.id,_that.name,_that.code,_that.thickness);case _:
   return null;
 
 }
@@ -216,11 +218,13 @@ return $default(_that.id,_that.name);case _:
 @JsonSerializable()
 
 class _PartMaterialOption implements PartMaterialOption {
-  const _PartMaterialOption({required this.id, required this.name});
+  const _PartMaterialOption({required this.id, required this.name, this.code, this.thickness});
   factory _PartMaterialOption.fromJson(Map<String, dynamic> json) => _$PartMaterialOptionFromJson(json);
 
 @override final  String id;
 @override final  String name;
+@override final  String? code;
+@override final  double? thickness;
 
 /// Create a copy of PartMaterialOption
 /// with the given fields replaced by the non-null parameter values.
@@ -235,18 +239,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PartMaterialOption&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PartMaterialOption&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.code, code) || other.code == code)&&(identical(other.thickness, thickness) || other.thickness == thickness));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name);
+    return Object.hash(runtimeType,id,name,code,thickness);
 }
 
 @override
 String toString() {
-    return 'PartMaterialOption(id: $id, name: $name)';
+    return 'PartMaterialOption(id: $id, name: $name, code: $code, thickness: $thickness)';
 }
 
 
@@ -257,7 +261,7 @@ abstract mixin class _$PartMaterialOptionCopyWith<$Res> implements $PartMaterial
   factory _$PartMaterialOptionCopyWith(_PartMaterialOption value, $Res Function(_PartMaterialOption) _then) = __$PartMaterialOptionCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String name
+ String id, String name, String? code, double? thickness
 });
 
 
@@ -274,11 +278,13 @@ class __$PartMaterialOptionCopyWithImpl<$Res>
 
 /// Create a copy of PartMaterialOption
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? code = freezed,Object? thickness = freezed,}) {
   return _then(_PartMaterialOption(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,
+as String,code: freezed == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
+as String?,thickness: freezed == thickness ? _self.thickness : thickness // ignore: cast_nullable_to_non_nullable
+as double?,
   ));
 }
 

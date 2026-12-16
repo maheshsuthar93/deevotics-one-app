@@ -19,6 +19,8 @@ abstract class PhysicalSheetModel with _$PhysicalSheetModel {
     required String status,
     required String grainDirection,
     String? parentId,
+    @Default(false) bool layoutManaged,
+    @Default([]) List<Map<String, dynamic>> remainingAreas,
     DateTime? createdAt,
     DateTime? updatedAt,
     required PhysicalSheetMaterialModel material,

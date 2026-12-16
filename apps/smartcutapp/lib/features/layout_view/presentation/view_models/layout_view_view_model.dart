@@ -4,11 +4,10 @@ import 'package:deevotics_one/features/layout_view/domain/usecases/select_optimi
 import 'package:flutter/material.dart';
 import 'package:fpdart/fpdart.dart';
 
-import '../../../../core/network/api_error_feedback.dart';
-
 import '../../data/model/optimization_material_group_model.dart';
 import '../../domain/usecases/get_material_group_by_id.dart';
 import '../../domain/usecases/cancel_optimization_layout.dart';
+import '../../domain/usecases/start_optimization_production.dart';
 import '../../domain/usecases/complete_optimization_production.dart';
 import '../../domain/usecases/classify_remaining_area.dart';
 import '../../domain/usecases/get_optimization_layout_by_id.dart';
@@ -22,6 +21,7 @@ class LayoutViewViewModel extends ChangeNotifier {
     required this.selectOptimizationLayout,
     required this.getOptimizationLayoutById,
     required this.cancelOptimizationLayout,
+    required this.startOptimizationProduction,
     required this.completeOptimizationProduction,
     required this.classifyRemainingAreaUseCase,
   });
@@ -32,6 +32,7 @@ class LayoutViewViewModel extends ChangeNotifier {
   final SelectOptimizationLayout selectOptimizationLayout;
   final GetOptimizationLayoutById getOptimizationLayoutById;
   final CancelOptimizationLayout cancelOptimizationLayout;
+  final StartOptimizationProduction startOptimizationProduction;
   final CompleteOptimizationProduction completeOptimizationProduction;
   final ClassifyRemainingArea classifyRemainingAreaUseCase;
 
@@ -203,19 +204,22 @@ class LayoutViewViewModel extends ChangeNotifier {
   Future<void> cancelOptimizationLayoutById(String layoutId) async {
     await _runLayoutAction(
       layoutId: layoutId,
-      allowedStatuses: {
-        LayoutStatus.generated,
-        LayoutStatus.selected,
-        LayoutStatus.inProduction,
-      },
+      allowedStatuses: {LayoutStatus.generated, LayoutStatus.selected},
       action: () => cancelOptimizationLayout(layoutId: layoutId),
     );
   }
 
+  Future<void> startOptimizationProductionById(String layoutId) =>
+      _runLayoutAction(
+        layoutId: layoutId,
+        allowedStatuses: {LayoutStatus.selected},
+        action: () => startOptimizationProduction(layoutId: layoutId),
+      );
+
   Future<void> completeOptimizationProductionById(String layoutId) async {
     await _runLayoutAction(
       layoutId: layoutId,
-      allowedStatuses: {LayoutStatus.selected, LayoutStatus.inProduction},
+      allowedStatuses: {LayoutStatus.inProduction},
       action: () => completeOptimizationProduction(layoutId: layoutId),
     );
   }

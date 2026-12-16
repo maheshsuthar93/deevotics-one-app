@@ -131,6 +131,20 @@ class LayoutViewRemoteDataSourceImpl implements LayoutViewRemoteDataSource {
   }
 
   @override
+  Future<ApiResponse> startOptimizationProduction({
+    required String layoutId,
+  }) async {
+    try {
+      final response = await apiClient.post(
+        '/api/optimization-layouts/$layoutId/start-production',
+      );
+      return ApiResponse.fromJson(response.data, (data) => data);
+    } on DioException {
+      rethrow;
+    }
+  }
+
+  @override
   Future<ApiResponse> completeOptimizationProduction({
     required String layoutId,
   }) async {

@@ -113,6 +113,14 @@ const _$SheetStatusEnumMap = {
 };
 
 const _$HardwareTypeEnumMap = {
+  HardwareType.drawerSystem: 'DRAWER_SYSTEM',
+  HardwareType.slidingSystem: 'SLIDING_SYSTEM',
+  HardwareType.leg: 'LEG',
+  HardwareType.bracket: 'BRACKET',
+  HardwareType.edgeBand: 'EDGE_BAND',
+  HardwareType.adhesive: 'ADHESIVE',
+  HardwareType.fastener: 'FASTENER',
+  HardwareType.accessory: 'ACCESSORY',
   HardwareType.hinge: 'HINGE',
   HardwareType.handle: 'HANDLE',
   HardwareType.channel: 'CHANNEL',

@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$InventoryAnalyticsModel {
 
- int get total; int get materialCount; int get hardwareCount; int get onHand; int get reserved; int get available;
+ int get total; int get materialCount; int get hardwareCount;@JsonKey(fromJson: stockQuantity) double get onHand;@JsonKey(fromJson: stockQuantity) double get reserved;@JsonKey(fromJson: stockQuantity) double get available;
 /// Create a copy of InventoryAnalyticsModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -54,7 +54,7 @@ abstract mixin class $InventoryAnalyticsModelCopyWith<$Res>  {
   factory $InventoryAnalyticsModelCopyWith(InventoryAnalyticsModel value, $Res Function(InventoryAnalyticsModel) _then) = _$InventoryAnalyticsModelCopyWithImpl;
 @useResult
 $Res call({
- int total, int materialCount, int hardwareCount, int onHand, int reserved, int available
+ int total, int materialCount, int hardwareCount,@JsonKey(fromJson: stockQuantity) double onHand,@JsonKey(fromJson: stockQuantity) double reserved,@JsonKey(fromJson: stockQuantity) double available
 });
 
 
@@ -77,9 +77,9 @@ total: null == total ? _self.total : total // ignore: cast_nullable_to_non_nulla
 as int,materialCount: null == materialCount ? _self.materialCount : materialCount // ignore: cast_nullable_to_non_nullable
 as int,hardwareCount: null == hardwareCount ? _self.hardwareCount : hardwareCount // ignore: cast_nullable_to_non_nullable
 as int,onHand: null == onHand ? _self.onHand : onHand // ignore: cast_nullable_to_non_nullable
-as int,reserved: null == reserved ? _self.reserved : reserved // ignore: cast_nullable_to_non_nullable
-as int,available: null == available ? _self.available : available // ignore: cast_nullable_to_non_nullable
-as int,
+as double,reserved: null == reserved ? _self.reserved : reserved // ignore: cast_nullable_to_non_nullable
+as double,available: null == available ? _self.available : available // ignore: cast_nullable_to_non_nullable
+as double,
   ));
 }
 
@@ -164,7 +164,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int total,  int materialCount,  int hardwareCount,  int onHand,  int reserved,  int available)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int total,  int materialCount,  int hardwareCount, @JsonKey(fromJson: stockQuantity)  double onHand, @JsonKey(fromJson: stockQuantity)  double reserved, @JsonKey(fromJson: stockQuantity)  double available)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _InventoryAnalyticsModel() when $default != null:
 return $default(_that.total,_that.materialCount,_that.hardwareCount,_that.onHand,_that.reserved,_that.available);case _:
@@ -185,7 +185,7 @@ return $default(_that.total,_that.materialCount,_that.hardwareCount,_that.onHand
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int total,  int materialCount,  int hardwareCount,  int onHand,  int reserved,  int available)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int total,  int materialCount,  int hardwareCount, @JsonKey(fromJson: stockQuantity)  double onHand, @JsonKey(fromJson: stockQuantity)  double reserved, @JsonKey(fromJson: stockQuantity)  double available)  $default,) {final _that = this;
 switch (_that) {
 case _InventoryAnalyticsModel():
 return $default(_that.total,_that.materialCount,_that.hardwareCount,_that.onHand,_that.reserved,_that.available);case _:
@@ -205,7 +205,7 @@ return $default(_that.total,_that.materialCount,_that.hardwareCount,_that.onHand
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int total,  int materialCount,  int hardwareCount,  int onHand,  int reserved,  int available)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int total,  int materialCount,  int hardwareCount, @JsonKey(fromJson: stockQuantity)  double onHand, @JsonKey(fromJson: stockQuantity)  double reserved, @JsonKey(fromJson: stockQuantity)  double available)?  $default,) {final _that = this;
 switch (_that) {
 case _InventoryAnalyticsModel() when $default != null:
 return $default(_that.total,_that.materialCount,_that.hardwareCount,_that.onHand,_that.reserved,_that.available);case _:
@@ -220,15 +220,15 @@ return $default(_that.total,_that.materialCount,_that.hardwareCount,_that.onHand
 @JsonSerializable()
 
 class _InventoryAnalyticsModel implements InventoryAnalyticsModel {
-  const _InventoryAnalyticsModel({required this.total, required this.materialCount, required this.hardwareCount, required this.onHand, required this.reserved, required this.available});
+  const _InventoryAnalyticsModel({required this.total, required this.materialCount, required this.hardwareCount, @JsonKey(fromJson: stockQuantity) required this.onHand, @JsonKey(fromJson: stockQuantity) required this.reserved, @JsonKey(fromJson: stockQuantity) required this.available});
   factory _InventoryAnalyticsModel.fromJson(Map<String, dynamic> json) => _$InventoryAnalyticsModelFromJson(json);
 
 @override final  int total;
 @override final  int materialCount;
 @override final  int hardwareCount;
-@override final  int onHand;
-@override final  int reserved;
-@override final  int available;
+@override@JsonKey(fromJson: stockQuantity) final  double onHand;
+@override@JsonKey(fromJson: stockQuantity) final  double reserved;
+@override@JsonKey(fromJson: stockQuantity) final  double available;
 
 /// Create a copy of InventoryAnalyticsModel
 /// with the given fields replaced by the non-null parameter values.
@@ -265,7 +265,7 @@ abstract mixin class _$InventoryAnalyticsModelCopyWith<$Res> implements $Invento
   factory _$InventoryAnalyticsModelCopyWith(_InventoryAnalyticsModel value, $Res Function(_InventoryAnalyticsModel) _then) = __$InventoryAnalyticsModelCopyWithImpl;
 @override @useResult
 $Res call({
- int total, int materialCount, int hardwareCount, int onHand, int reserved, int available
+ int total, int materialCount, int hardwareCount,@JsonKey(fromJson: stockQuantity) double onHand,@JsonKey(fromJson: stockQuantity) double reserved,@JsonKey(fromJson: stockQuantity) double available
 });
 
 
@@ -288,9 +288,9 @@ total: null == total ? _self.total : total // ignore: cast_nullable_to_non_nulla
 as int,materialCount: null == materialCount ? _self.materialCount : materialCount // ignore: cast_nullable_to_non_nullable
 as int,hardwareCount: null == hardwareCount ? _self.hardwareCount : hardwareCount // ignore: cast_nullable_to_non_nullable
 as int,onHand: null == onHand ? _self.onHand : onHand // ignore: cast_nullable_to_non_nullable
-as int,reserved: null == reserved ? _self.reserved : reserved // ignore: cast_nullable_to_non_nullable
-as int,available: null == available ? _self.available : available // ignore: cast_nullable_to_non_nullable
-as int,
+as double,reserved: null == reserved ? _self.reserved : reserved // ignore: cast_nullable_to_non_nullable
+as double,available: null == available ? _self.available : available // ignore: cast_nullable_to_non_nullable
+as double,
   ));
 }
 

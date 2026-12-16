@@ -10,6 +10,8 @@ abstract class PhysicalSheetsRepository {
     required int page,
     required int limit,
     String? search,
+    String? warehouseId,
+    String? type,
   });
 
   Future<Either<Failure, List<MaterialModel>>> getMaterials();
@@ -22,5 +24,9 @@ abstract class PhysicalSheetsRepository {
 
   Future<Either<Failure, ApiResponse>> action(String id, String action);
 
-  Future<Either<Failure, ApiResponse>> transfer(String id, String warehouseId);
+  Future<Either<Failure, ApiResponse>> transfer(
+    String id,
+    String warehouseId,
+    String sourceWarehouseId,
+  );
 }

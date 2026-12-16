@@ -19,6 +19,12 @@ _PhysicalSheetModel _$PhysicalSheetModelFromJson(Map<String, dynamic> json) =>
       status: json['status'] as String,
       grainDirection: json['grainDirection'] as String,
       parentId: json['parentId'] as String?,
+      layoutManaged: json['layoutManaged'] as bool? ?? false,
+      remainingAreas:
+          (json['remainingAreas'] as List<dynamic>?)
+              ?.map((e) => e as Map<String, dynamic>)
+              .toList() ??
+          const [],
       createdAt: json['createdAt'] == null
           ? null
           : DateTime.parse(json['createdAt'] as String),
@@ -46,6 +52,8 @@ Map<String, dynamic> _$PhysicalSheetModelToJson(_PhysicalSheetModel instance) =>
       'status': instance.status,
       'grainDirection': instance.grainDirection,
       'parentId': instance.parentId,
+      'layoutManaged': instance.layoutManaged,
+      'remainingAreas': instance.remainingAreas,
       'createdAt': instance.createdAt?.toIso8601String(),
       'updatedAt': instance.updatedAt?.toIso8601String(),
       'material': instance.material,

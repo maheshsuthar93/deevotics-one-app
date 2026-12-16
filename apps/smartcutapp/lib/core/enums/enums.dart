@@ -270,6 +270,23 @@ enum SheetStatus {
 
 @JsonEnum(alwaysCreate: true)
 enum HardwareType {
+  @JsonValue('DRAWER_SYSTEM')
+  drawerSystem,
+  @JsonValue('SLIDING_SYSTEM')
+  slidingSystem,
+  @JsonValue('LEG')
+  leg,
+  @JsonValue('BRACKET')
+  bracket,
+  @JsonValue('EDGE_BAND')
+  edgeBand,
+  @JsonValue('ADHESIVE')
+  adhesive,
+  @JsonValue('FASTENER')
+  fastener,
+  @JsonValue('ACCESSORY')
+  accessory,
+
   @JsonValue('HINGE')
   hinge,
   @JsonValue('HANDLE')

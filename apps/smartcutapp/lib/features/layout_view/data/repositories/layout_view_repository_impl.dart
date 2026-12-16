@@ -59,6 +59,13 @@ class LayoutViewRepositoryImpl implements LayoutViewRepository {
   );
 
   @override
+  Future<Either<Failure, ApiResponse>> startOptimizationProduction({
+    required String layoutId,
+  }) => safeCall(
+    () => remoteDataSource.startOptimizationProduction(layoutId: layoutId),
+  );
+
+  @override
   Future<Either<Failure, ApiResponse>> completeOptimizationProduction({
     required String layoutId,
   }) => safeCall(

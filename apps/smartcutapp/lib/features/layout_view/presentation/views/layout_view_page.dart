@@ -242,7 +242,6 @@ class _LayoutViewPageState extends BaseState<LayoutViewPage> {
     final canCancel = {
       LayoutStatus.generated,
       LayoutStatus.selected,
-      LayoutStatus.inProduction,
     }.contains(layout.status);
     final canComplete =
         layout.status == LayoutStatus.selected ||
@@ -294,7 +293,11 @@ class _LayoutViewPageState extends BaseState<LayoutViewPage> {
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
                 icon: const Icon(Icons.done_all, size: 16),
-                label: const Text('Complete'),
+                label: Text(
+                  layout.status == LayoutStatus.selected
+                      ? 'Start production'
+                      : 'Complete',
+                ),
               ),
           ],
         ],
@@ -326,6 +329,15 @@ class _LayoutViewPageState extends BaseState<LayoutViewPage> {
   }
 
   Future<void> _completeProduction(String layoutId, int index) async {
+    if (_vm.materialGroup?.layouts[index].status == LayoutStatus.selected) {
+      final start = await _confirmLayoutAction(
+        title: 'Start production?',
+        message: 'Move the reserved sheets into production? This layout cannot be cancelled once started.',
+        confirmLabel: 'Start',
+      );
+      if (start && mounted) await _vm.startOptimizationProductionById(layoutId);
+      return;
+    }
     final confirmed = await _confirmLayoutAction(
       title: 'Complete production?',
       message: 'Mark production for layout #V${index + 1} as complete?',
@@ -632,6 +644,13 @@ class _ViewerPageState extends State<ViewerPage> {
 
               // Already classified areas cannot be classified again.
               if (area.status != RemainingAreaStatus.pending) {
+                return;
+              }
+              if (widget.vm.selectedLayout?.status !=
+                  LayoutStatus.inProduction) {
+                showApiErrorFeedback(
+                  'Start production before classifying remaining areas.',
+                );
                 return;
               }
               showRemainingAreaPopup(

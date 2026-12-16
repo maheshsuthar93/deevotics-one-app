@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SelectedPieceModel {
 
- String get id; int get width; int get height; String? get pieceCode; String? get partName; String? get materialName; String? get orderCode; double? get edgeBandTop; double? get edgeBandBottom; double? get edgeBandLeft; double? get edgeBandRight; int get thickness; PieceRules get part; String get createdAt; String get updatedAt; List<PieceProcess> get processes;
+ String get id; double get width; double get height; String? get pieceCode; String? get partName; String? get materialName; String? get orderCode; double? get edgeBandTop; double? get edgeBandBottom; double? get edgeBandLeft; double? get edgeBandRight; double get thickness; PieceRules get part; String get createdAt; String get updatedAt; List<PieceProcess> get processes;
 /// Create a copy of SelectedPieceModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -54,7 +54,7 @@ abstract mixin class $SelectedPieceModelCopyWith<$Res>  {
   factory $SelectedPieceModelCopyWith(SelectedPieceModel value, $Res Function(SelectedPieceModel) _then) = _$SelectedPieceModelCopyWithImpl;
 @useResult
 $Res call({
- String id, int width, int height, String? pieceCode, String? partName, String? materialName, String? orderCode, double? edgeBandTop, double? edgeBandBottom, double? edgeBandLeft, double? edgeBandRight, int thickness, PieceRules part, String createdAt, String updatedAt, List<PieceProcess> processes
+ String id, double width, double height, String? pieceCode, String? partName, String? materialName, String? orderCode, double? edgeBandTop, double? edgeBandBottom, double? edgeBandLeft, double? edgeBandRight, double thickness, PieceRules part, String createdAt, String updatedAt, List<PieceProcess> processes
 });
 
 
@@ -75,8 +75,8 @@ class _$SelectedPieceModelCopyWithImpl<$Res>
   return _then(SelectedPieceModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,width: null == width ? _self.width : width // ignore: cast_nullable_to_non_nullable
-as int,height: null == height ? _self.height : height // ignore: cast_nullable_to_non_nullable
-as int,pieceCode: freezed == pieceCode ? _self.pieceCode : pieceCode // ignore: cast_nullable_to_non_nullable
+as double,height: null == height ? _self.height : height // ignore: cast_nullable_to_non_nullable
+as double,pieceCode: freezed == pieceCode ? _self.pieceCode : pieceCode // ignore: cast_nullable_to_non_nullable
 as String?,partName: freezed == partName ? _self.partName : partName // ignore: cast_nullable_to_non_nullable
 as String?,materialName: freezed == materialName ? _self.materialName : materialName // ignore: cast_nullable_to_non_nullable
 as String?,orderCode: freezed == orderCode ? _self.orderCode : orderCode // ignore: cast_nullable_to_non_nullable
@@ -85,7 +85,7 @@ as double?,edgeBandBottom: freezed == edgeBandBottom ? _self.edgeBandBottom : ed
 as double?,edgeBandLeft: freezed == edgeBandLeft ? _self.edgeBandLeft : edgeBandLeft // ignore: cast_nullable_to_non_nullable
 as double?,edgeBandRight: freezed == edgeBandRight ? _self.edgeBandRight : edgeBandRight // ignore: cast_nullable_to_non_nullable
 as double?,thickness: null == thickness ? _self.thickness : thickness // ignore: cast_nullable_to_non_nullable
-as int,part: null == part ? _self.part : part // ignore: cast_nullable_to_non_nullable
+as double,part: null == part ? _self.part : part // ignore: cast_nullable_to_non_nullable
 as PieceRules,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as String,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as String,processes: null == processes ? _self.processes : processes // ignore: cast_nullable_to_non_nullable
@@ -183,7 +183,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  int width,  int height,  String? pieceCode,  String? partName,  String? materialName,  String? orderCode,  double? edgeBandTop,  double? edgeBandBottom,  double? edgeBandLeft,  double? edgeBandRight,  int thickness,  PieceRules part,  String createdAt,  String updatedAt,  List<PieceProcess> processes)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  double width,  double height,  String? pieceCode,  String? partName,  String? materialName,  String? orderCode,  double? edgeBandTop,  double? edgeBandBottom,  double? edgeBandLeft,  double? edgeBandRight,  double thickness,  PieceRules part,  String createdAt,  String updatedAt,  List<PieceProcess> processes)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SelectedPieceModel() when $default != null:
 return $default(_that.id,_that.width,_that.height,_that.pieceCode,_that.partName,_that.materialName,_that.orderCode,_that.edgeBandTop,_that.edgeBandBottom,_that.edgeBandLeft,_that.edgeBandRight,_that.thickness,_that.part,_that.createdAt,_that.updatedAt,_that.processes);case _:
@@ -204,7 +204,7 @@ return $default(_that.id,_that.width,_that.height,_that.pieceCode,_that.partName
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  int width,  int height,  String? pieceCode,  String? partName,  String? materialName,  String? orderCode,  double? edgeBandTop,  double? edgeBandBottom,  double? edgeBandLeft,  double? edgeBandRight,  int thickness,  PieceRules part,  String createdAt,  String updatedAt,  List<PieceProcess> processes)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  double width,  double height,  String? pieceCode,  String? partName,  String? materialName,  String? orderCode,  double? edgeBandTop,  double? edgeBandBottom,  double? edgeBandLeft,  double? edgeBandRight,  double thickness,  PieceRules part,  String createdAt,  String updatedAt,  List<PieceProcess> processes)  $default,) {final _that = this;
 switch (_that) {
 case _SelectedPieceModel():
 return $default(_that.id,_that.width,_that.height,_that.pieceCode,_that.partName,_that.materialName,_that.orderCode,_that.edgeBandTop,_that.edgeBandBottom,_that.edgeBandLeft,_that.edgeBandRight,_that.thickness,_that.part,_that.createdAt,_that.updatedAt,_that.processes);case _:
@@ -224,7 +224,7 @@ return $default(_that.id,_that.width,_that.height,_that.pieceCode,_that.partName
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  int width,  int height,  String? pieceCode,  String? partName,  String? materialName,  String? orderCode,  double? edgeBandTop,  double? edgeBandBottom,  double? edgeBandLeft,  double? edgeBandRight,  int thickness,  PieceRules part,  String createdAt,  String updatedAt,  List<PieceProcess> processes)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  double width,  double height,  String? pieceCode,  String? partName,  String? materialName,  String? orderCode,  double? edgeBandTop,  double? edgeBandBottom,  double? edgeBandLeft,  double? edgeBandRight,  double thickness,  PieceRules part,  String createdAt,  String updatedAt,  List<PieceProcess> processes)?  $default,) {final _that = this;
 switch (_that) {
 case _SelectedPieceModel() when $default != null:
 return $default(_that.id,_that.width,_that.height,_that.pieceCode,_that.partName,_that.materialName,_that.orderCode,_that.edgeBandTop,_that.edgeBandBottom,_that.edgeBandLeft,_that.edgeBandRight,_that.thickness,_that.part,_that.createdAt,_that.updatedAt,_that.processes);case _:
@@ -243,8 +243,8 @@ class _SelectedPieceModel implements SelectedPieceModel {
   factory _SelectedPieceModel.fromJson(Map<String, dynamic> json) => _$SelectedPieceModelFromJson(json);
 
 @override final  String id;
-@override final  int width;
-@override final  int height;
+@override final  double width;
+@override final  double height;
 @override final  String? pieceCode;
 @override final  String? partName;
 @override final  String? materialName;
@@ -253,7 +253,7 @@ class _SelectedPieceModel implements SelectedPieceModel {
 @override final  double? edgeBandBottom;
 @override final  double? edgeBandLeft;
 @override final  double? edgeBandRight;
-@override final  int thickness;
+@override final  double thickness;
 @override final  PieceRules part;
 @override final  String createdAt;
 @override final  String updatedAt;
@@ -300,7 +300,7 @@ abstract mixin class _$SelectedPieceModelCopyWith<$Res> implements $SelectedPiec
   factory _$SelectedPieceModelCopyWith(_SelectedPieceModel value, $Res Function(_SelectedPieceModel) _then) = __$SelectedPieceModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, int width, int height, String? pieceCode, String? partName, String? materialName, String? orderCode, double? edgeBandTop, double? edgeBandBottom, double? edgeBandLeft, double? edgeBandRight, int thickness, PieceRules part, String createdAt, String updatedAt, List<PieceProcess> processes
+ String id, double width, double height, String? pieceCode, String? partName, String? materialName, String? orderCode, double? edgeBandTop, double? edgeBandBottom, double? edgeBandLeft, double? edgeBandRight, double thickness, PieceRules part, String createdAt, String updatedAt, List<PieceProcess> processes
 });
 
 
@@ -321,8 +321,8 @@ class __$SelectedPieceModelCopyWithImpl<$Res>
   return _then(_SelectedPieceModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,width: null == width ? _self.width : width // ignore: cast_nullable_to_non_nullable
-as int,height: null == height ? _self.height : height // ignore: cast_nullable_to_non_nullable
-as int,pieceCode: freezed == pieceCode ? _self.pieceCode : pieceCode // ignore: cast_nullable_to_non_nullable
+as double,height: null == height ? _self.height : height // ignore: cast_nullable_to_non_nullable
+as double,pieceCode: freezed == pieceCode ? _self.pieceCode : pieceCode // ignore: cast_nullable_to_non_nullable
 as String?,partName: freezed == partName ? _self.partName : partName // ignore: cast_nullable_to_non_nullable
 as String?,materialName: freezed == materialName ? _self.materialName : materialName // ignore: cast_nullable_to_non_nullable
 as String?,orderCode: freezed == orderCode ? _self.orderCode : orderCode // ignore: cast_nullable_to_non_nullable
@@ -331,7 +331,7 @@ as double?,edgeBandBottom: freezed == edgeBandBottom ? _self.edgeBandBottom : ed
 as double?,edgeBandLeft: freezed == edgeBandLeft ? _self.edgeBandLeft : edgeBandLeft // ignore: cast_nullable_to_non_nullable
 as double?,edgeBandRight: freezed == edgeBandRight ? _self.edgeBandRight : edgeBandRight // ignore: cast_nullable_to_non_nullable
 as double?,thickness: null == thickness ? _self.thickness : thickness // ignore: cast_nullable_to_non_nullable
-as int,part: null == part ? _self.part : part // ignore: cast_nullable_to_non_nullable
+as double,part: null == part ? _self.part : part // ignore: cast_nullable_to_non_nullable
 as PieceRules,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as String,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as String,processes: null == processes ? _self._processes : processes // ignore: cast_nullable_to_non_nullable

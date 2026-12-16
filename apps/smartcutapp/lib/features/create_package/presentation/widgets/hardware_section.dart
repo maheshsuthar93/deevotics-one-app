@@ -3,6 +3,7 @@ import 'package:deevotics_one/core/theme/app_size.dart';
 import 'package:deevotics_one/core/theme/app_text_style.dart';
 import 'package:deevotics_one/shared/shared.dart';
 import 'package:flutter/material.dart';
+import 'package:deevotics_one/core/util/stock_quantity.dart';
 
 import '../../../../core/theme/responsive_text_style_extension.dart';
 import '../../../../core/theme/text_style_extension.dart';
@@ -24,8 +25,8 @@ class HardwareSection extends StatefulWidget {
   final bool isLoading;
   final bool hasWarehouse;
   final String searchQuery;
-  final Map<String, int> selectedQuantities;
-  final ValueChanged<Map<String, int>> onSelectionChanged;
+  final Map<String, double> selectedQuantities;
+  final ValueChanged<Map<String, double>> onSelectionChanged;
 
   @override
   State<HardwareSection> createState() => _HardwareSectionState();
@@ -115,7 +116,7 @@ class _HardwareSectionState extends State<HardwareSection> {
                         width: cardWidth,
                         child: PackageSummaryCard(
                           icon: Icons.inventory_2_outlined,
-                          label: 'Total units',
+                          label: 'Selected by unit',
                           value: _hardwareDataSource.selectedUnitCount,
                           accent: const Color(0xFF20A36A),
                         ),
@@ -124,7 +125,7 @@ class _HardwareSectionState extends State<HardwareSection> {
                         width: cardWidth,
                         child: PackageSummaryCard(
                           icon: Icons.warehouse_outlined,
-                          label: 'Available in warehouse',
+                          label: 'Available by unit',
                           value: _hardwareDataSource.availableUnitCount,
                           accent: const Color(0xFF7155D9),
                         ),
@@ -163,15 +164,15 @@ class PackageHardwareSelectionDataSource extends DataTableSource {
     required this.hardware,
     this.searchQuery = '',
     required this.context,
-    Map<String, int> selectedQuantities = const {},
+    Map<String, double> selectedQuantities = const {},
     required this.onSelectionChanged,
   }) : _selectedQuantitiesByHardwareId = Map.of(selectedQuantities);
 
   List<AvailablePackageHardwareModel> hardware;
   String searchQuery;
-  final Map<String, int> _selectedQuantitiesByHardwareId;
+  final Map<String, double> _selectedQuantitiesByHardwareId;
   final BuildContext context;
-  final ValueChanged<Map<String, int>> onSelectionChanged;
+  final ValueChanged<Map<String, double>> onSelectionChanged;
 
   List<AvailablePackageHardwareModel> get visibleHardware {
     if (searchQuery.isEmpty) return hardware;
@@ -195,11 +196,11 @@ class PackageHardwareSelectionDataSource extends DataTableSource {
     notifyListeners();
   }
 
-  int quantityForHardware(String hardwareId) =>
+  double quantityForHardware(String hardwareId) =>
       _selectedQuantitiesByHardwareId[hardwareId] ?? 0;
 
-  void setQuantity(AvailablePackageHardwareModel item, int quantity) {
-    final clampedQuantity = quantity.clamp(0, item.availableStock).toInt();
+  void setQuantity(AvailablePackageHardwareModel item, double quantity) {
+    final clampedQuantity = quantity.clamp(0, item.availableStock).toDouble();
     if (clampedQuantity == 0) {
       _selectedQuantitiesByHardwareId.remove(item.id);
     } else {
@@ -275,6 +276,29 @@ class PackageHardwareSelectionDataSource extends DataTableSource {
     AvailablePackageHardwareModel item,
   ) {
     final quantity = quantityForHardware(item.id);
+    if (item.unit == 'METER' || item.unit == 'KG') {
+      return SizedBox(
+        width: 120,
+        child: TextFormField(
+          key: ValueKey(item.id),
+          initialValue: quantity.toString(),
+          style: AppTextStyle.bodySmall,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          decoration: InputDecoration(isDense: true, suffixText: item.unit),
+          validator: (text) =>
+              validStockQuantity(text ?? '', item.unit, allowZero: true) &&
+                  double.parse(text!) <= item.availableStock
+              ? null
+              : 'Check quantity',
+          onChanged: (text) {
+            if (validStockQuantity(text, item.unit, allowZero: true) &&
+                double.parse(text) <= item.availableStock) {
+              setQuantity(item, double.parse(text));
+            }
+          },
+        ),
+      );
+    }
     final disabled = item.availableStock <= 0;
     return Container(
       decoration: BoxDecoration(
@@ -293,7 +317,7 @@ class PackageHardwareSelectionDataSource extends DataTableSource {
           SizedBox(
             width: 30,
             child: Text(
-              '$quantity',
+              '${quantity.toInt()}',
               textAlign: TextAlign.center,
               style: const TextStyle(fontWeight: FontWeight.w600),
             ),
@@ -325,7 +349,7 @@ class PackageHardwareSelectionDataSource extends DataTableSource {
     );
   }
 
-  Widget _stockBadge(int stock) {
+  Widget _stockBadge(double stock) {
     final isLowStock = stock > 0 && stock <= 5;
     final foreground = stock == 0
         ? AppColors.errorColor
@@ -355,11 +379,23 @@ class PackageHardwareSelectionDataSource extends DataTableSource {
       .where((quantity) => quantity > 0)
       .length;
 
-  int get selectedUnitCount => _selectedQuantitiesByHardwareId.values.fold(
-    0,
-    (total, quantity) => total + quantity,
-  );
-
-  int get availableUnitCount =>
-      hardware.fold(0, (total, item) => total + item.availableStock);
+  String get selectedUnitCount => _totals(true);
+  String get availableUnitCount => _totals(false);
+  String _totals(bool selected) {
+    final totals = <String, int>{};
+    for (final item in hardware) {
+      final q = selected ? quantityForHardware(item.id) : item.availableStock;
+      if (q > 0) {
+        totals[item.unit] = (totals[item.unit] ?? 0) + (q * 1000).round();
+      }
+    }
+    return totals.isEmpty
+        ? '0'
+        : totals.entries
+              .map(
+                (e) =>
+                    '${e.value % 1000 == 0 ? e.value ~/ 1000 : e.value / 1000} ${e.key}',
+              )
+              .join(' · ');
+  }
 }

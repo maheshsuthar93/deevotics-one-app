@@ -10,10 +10,11 @@ _InventoryTransactionModel _$InventoryTransactionModelFromJson(
   Map<String, dynamic> json,
 ) => _InventoryTransactionModel(
   id: json['id'] as String,
+  sheetId: json['sheetId'] as String?,
   materialId: json['materialId'] as String?,
   hardwareId: json['hardwareId'] as String?,
   warehouseId: json['warehouseId'] as String,
-  quantityChange: (json['quantityChange'] as num).toDouble(),
+  quantityChange: stockQuantity(json['quantityChange']),
   transactionType: json['transactionType'] as String,
   notes: json['notes'] as String?,
   referenceType: json['referenceType'] as String?,
@@ -38,6 +39,7 @@ Map<String, dynamic> _$InventoryTransactionModelToJson(
   _InventoryTransactionModel instance,
 ) => <String, dynamic>{
   'id': instance.id,
+  'sheetId': instance.sheetId,
   'materialId': instance.materialId,
   'hardwareId': instance.hardwareId,
   'warehouseId': instance.warehouseId,

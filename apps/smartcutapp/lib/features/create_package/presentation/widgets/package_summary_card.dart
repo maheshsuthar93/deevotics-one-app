@@ -13,7 +13,7 @@ class PackageSummaryCard extends StatelessWidget {
 
   final IconData icon;
   final String label;
-  final int value;
+  final Object value;
   final Color accent;
 
   @override

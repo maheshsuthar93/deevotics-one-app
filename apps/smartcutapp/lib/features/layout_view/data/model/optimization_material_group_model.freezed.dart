@@ -640,7 +640,7 @@ as String,
 /// @nodoc
 mixin _$MaterialModel {
 
- String get id; String get name; String get code; MaterialType get type; int get thickness; double? get density; DateTime get createdAt; DateTime get updatedAt; double? get defaultHeight; double? get defaultLength; double? get defaultWidth; String get unit;
+ String get id; String get name; String get code; MaterialType get type; double get thickness; double? get density; DateTime get createdAt; DateTime get updatedAt; double? get defaultHeight; double? get defaultLength; double? get defaultWidth; String get unit;
 /// Create a copy of MaterialModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -678,7 +678,7 @@ abstract mixin class $MaterialModelCopyWith<$Res>  {
   factory $MaterialModelCopyWith(MaterialModel value, $Res Function(MaterialModel) _then) = _$MaterialModelCopyWithImpl;
 @useResult
 $Res call({
- String id, String name, String code, MaterialType type, int thickness, double? density, DateTime createdAt, DateTime updatedAt, double? defaultHeight, double? defaultLength, double? defaultWidth, String unit
+ String id, String name, String code, MaterialType type, double thickness, double? density, DateTime createdAt, DateTime updatedAt, double? defaultHeight, double? defaultLength, double? defaultWidth, String unit
 });
 
 
@@ -702,7 +702,7 @@ as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non
 as String,code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as MaterialType,thickness: null == thickness ? _self.thickness : thickness // ignore: cast_nullable_to_non_nullable
-as int,density: freezed == density ? _self.density : density // ignore: cast_nullable_to_non_nullable
+as double,density: freezed == density ? _self.density : density // ignore: cast_nullable_to_non_nullable
 as double?,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime,defaultHeight: freezed == defaultHeight ? _self.defaultHeight : defaultHeight // ignore: cast_nullable_to_non_nullable
@@ -794,7 +794,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String code,  MaterialType type,  int thickness,  double? density,  DateTime createdAt,  DateTime updatedAt,  double? defaultHeight,  double? defaultLength,  double? defaultWidth,  String unit)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String code,  MaterialType type,  double thickness,  double? density,  DateTime createdAt,  DateTime updatedAt,  double? defaultHeight,  double? defaultLength,  double? defaultWidth,  String unit)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _MaterialModel() when $default != null:
 return $default(_that.id,_that.name,_that.code,_that.type,_that.thickness,_that.density,_that.createdAt,_that.updatedAt,_that.defaultHeight,_that.defaultLength,_that.defaultWidth,_that.unit);case _:
@@ -815,7 +815,7 @@ return $default(_that.id,_that.name,_that.code,_that.type,_that.thickness,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String code,  MaterialType type,  int thickness,  double? density,  DateTime createdAt,  DateTime updatedAt,  double? defaultHeight,  double? defaultLength,  double? defaultWidth,  String unit)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String code,  MaterialType type,  double thickness,  double? density,  DateTime createdAt,  DateTime updatedAt,  double? defaultHeight,  double? defaultLength,  double? defaultWidth,  String unit)  $default,) {final _that = this;
 switch (_that) {
 case _MaterialModel():
 return $default(_that.id,_that.name,_that.code,_that.type,_that.thickness,_that.density,_that.createdAt,_that.updatedAt,_that.defaultHeight,_that.defaultLength,_that.defaultWidth,_that.unit);case _:
@@ -835,7 +835,7 @@ return $default(_that.id,_that.name,_that.code,_that.type,_that.thickness,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String code,  MaterialType type,  int thickness,  double? density,  DateTime createdAt,  DateTime updatedAt,  double? defaultHeight,  double? defaultLength,  double? defaultWidth,  String unit)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String code,  MaterialType type,  double thickness,  double? density,  DateTime createdAt,  DateTime updatedAt,  double? defaultHeight,  double? defaultLength,  double? defaultWidth,  String unit)?  $default,) {final _that = this;
 switch (_that) {
 case _MaterialModel() when $default != null:
 return $default(_that.id,_that.name,_that.code,_that.type,_that.thickness,_that.density,_that.createdAt,_that.updatedAt,_that.defaultHeight,_that.defaultLength,_that.defaultWidth,_that.unit);case _:
@@ -857,7 +857,7 @@ class _MaterialModel implements MaterialModel {
 @override final  String name;
 @override final  String code;
 @override final  MaterialType type;
-@override final  int thickness;
+@override final  double thickness;
 @override final  double? density;
 @override final  DateTime createdAt;
 @override final  DateTime updatedAt;
@@ -901,7 +901,7 @@ abstract mixin class _$MaterialModelCopyWith<$Res> implements $MaterialModelCopy
   factory _$MaterialModelCopyWith(_MaterialModel value, $Res Function(_MaterialModel) _then) = __$MaterialModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String name, String code, MaterialType type, int thickness, double? density, DateTime createdAt, DateTime updatedAt, double? defaultHeight, double? defaultLength, double? defaultWidth, String unit
+ String id, String name, String code, MaterialType type, double thickness, double? density, DateTime createdAt, DateTime updatedAt, double? defaultHeight, double? defaultLength, double? defaultWidth, String unit
 });
 
 
@@ -925,7 +925,7 @@ as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non
 as String,code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as MaterialType,thickness: null == thickness ? _self.thickness : thickness // ignore: cast_nullable_to_non_nullable
-as int,density: freezed == density ? _self.density : density // ignore: cast_nullable_to_non_nullable
+as double,density: freezed == density ? _self.density : density // ignore: cast_nullable_to_non_nullable
 as double?,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime,defaultHeight: freezed == defaultHeight ? _self.defaultHeight : defaultHeight // ignore: cast_nullable_to_non_nullable
@@ -1228,7 +1228,7 @@ as bool,
 /// @nodoc
 mixin _$Piece2 {
 
- String get id; String get pieceCode; String? get serialNo; int get width; int get height; int get thickness; bool get isDeleted; DateTime get createdAt; DateTime get updatedAt; String get partId; String? get barcode; String? get qrCode; int? get edgeBandTop; int? get edgeBandBottom; int? get edgeBandLeft; int? get edgeBandRight; List<OptimizationPieceProcess> get pieceProcesses; Part? get part;
+ String get id; String get pieceCode; String? get serialNo; double get width; double get height; double get thickness; bool get isDeleted; DateTime get createdAt; DateTime get updatedAt; String get partId; String? get barcode; String? get qrCode; int? get edgeBandTop; int? get edgeBandBottom; int? get edgeBandLeft; int? get edgeBandRight; List<OptimizationPieceProcess> get pieceProcesses; Part? get part;
 /// Create a copy of Piece2
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1266,7 +1266,7 @@ abstract mixin class $Piece2CopyWith<$Res>  {
   factory $Piece2CopyWith(Piece2 value, $Res Function(Piece2) _then) = _$Piece2CopyWithImpl;
 @useResult
 $Res call({
- String id, String pieceCode, String? serialNo, int width, int height, int thickness, bool isDeleted, DateTime createdAt, DateTime updatedAt, String partId, String? barcode, String? qrCode, int? edgeBandTop, int? edgeBandBottom, int? edgeBandLeft, int? edgeBandRight, List<OptimizationPieceProcess> pieceProcesses, Part? part
+ String id, String pieceCode, String? serialNo, double width, double height, double thickness, bool isDeleted, DateTime createdAt, DateTime updatedAt, String partId, String? barcode, String? qrCode, int? edgeBandTop, int? edgeBandBottom, int? edgeBandLeft, int? edgeBandRight, List<OptimizationPieceProcess> pieceProcesses, Part? part
 });
 
 
@@ -1289,9 +1289,9 @@ id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,pieceCode: null == pieceCode ? _self.pieceCode : pieceCode // ignore: cast_nullable_to_non_nullable
 as String,serialNo: freezed == serialNo ? _self.serialNo : serialNo // ignore: cast_nullable_to_non_nullable
 as String?,width: null == width ? _self.width : width // ignore: cast_nullable_to_non_nullable
-as int,height: null == height ? _self.height : height // ignore: cast_nullable_to_non_nullable
-as int,thickness: null == thickness ? _self.thickness : thickness // ignore: cast_nullable_to_non_nullable
-as int,isDeleted: null == isDeleted ? _self.isDeleted : isDeleted // ignore: cast_nullable_to_non_nullable
+as double,height: null == height ? _self.height : height // ignore: cast_nullable_to_non_nullable
+as double,thickness: null == thickness ? _self.thickness : thickness // ignore: cast_nullable_to_non_nullable
+as double,isDeleted: null == isDeleted ? _self.isDeleted : isDeleted // ignore: cast_nullable_to_non_nullable
 as bool,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime,partId: null == partId ? _self.partId : partId // ignore: cast_nullable_to_non_nullable
@@ -1400,7 +1400,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String pieceCode,  String? serialNo,  int width,  int height,  int thickness,  bool isDeleted,  DateTime createdAt,  DateTime updatedAt,  String partId,  String? barcode,  String? qrCode,  int? edgeBandTop,  int? edgeBandBottom,  int? edgeBandLeft,  int? edgeBandRight,  List<OptimizationPieceProcess> pieceProcesses,  Part? part)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String pieceCode,  String? serialNo,  double width,  double height,  double thickness,  bool isDeleted,  DateTime createdAt,  DateTime updatedAt,  String partId,  String? barcode,  String? qrCode,  int? edgeBandTop,  int? edgeBandBottom,  int? edgeBandLeft,  int? edgeBandRight,  List<OptimizationPieceProcess> pieceProcesses,  Part? part)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Piece2() when $default != null:
 return $default(_that.id,_that.pieceCode,_that.serialNo,_that.width,_that.height,_that.thickness,_that.isDeleted,_that.createdAt,_that.updatedAt,_that.partId,_that.barcode,_that.qrCode,_that.edgeBandTop,_that.edgeBandBottom,_that.edgeBandLeft,_that.edgeBandRight,_that.pieceProcesses,_that.part);case _:
@@ -1421,7 +1421,7 @@ return $default(_that.id,_that.pieceCode,_that.serialNo,_that.width,_that.height
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String pieceCode,  String? serialNo,  int width,  int height,  int thickness,  bool isDeleted,  DateTime createdAt,  DateTime updatedAt,  String partId,  String? barcode,  String? qrCode,  int? edgeBandTop,  int? edgeBandBottom,  int? edgeBandLeft,  int? edgeBandRight,  List<OptimizationPieceProcess> pieceProcesses,  Part? part)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String pieceCode,  String? serialNo,  double width,  double height,  double thickness,  bool isDeleted,  DateTime createdAt,  DateTime updatedAt,  String partId,  String? barcode,  String? qrCode,  int? edgeBandTop,  int? edgeBandBottom,  int? edgeBandLeft,  int? edgeBandRight,  List<OptimizationPieceProcess> pieceProcesses,  Part? part)  $default,) {final _that = this;
 switch (_that) {
 case _Piece2():
 return $default(_that.id,_that.pieceCode,_that.serialNo,_that.width,_that.height,_that.thickness,_that.isDeleted,_that.createdAt,_that.updatedAt,_that.partId,_that.barcode,_that.qrCode,_that.edgeBandTop,_that.edgeBandBottom,_that.edgeBandLeft,_that.edgeBandRight,_that.pieceProcesses,_that.part);case _:
@@ -1441,7 +1441,7 @@ return $default(_that.id,_that.pieceCode,_that.serialNo,_that.width,_that.height
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String pieceCode,  String? serialNo,  int width,  int height,  int thickness,  bool isDeleted,  DateTime createdAt,  DateTime updatedAt,  String partId,  String? barcode,  String? qrCode,  int? edgeBandTop,  int? edgeBandBottom,  int? edgeBandLeft,  int? edgeBandRight,  List<OptimizationPieceProcess> pieceProcesses,  Part? part)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String pieceCode,  String? serialNo,  double width,  double height,  double thickness,  bool isDeleted,  DateTime createdAt,  DateTime updatedAt,  String partId,  String? barcode,  String? qrCode,  int? edgeBandTop,  int? edgeBandBottom,  int? edgeBandLeft,  int? edgeBandRight,  List<OptimizationPieceProcess> pieceProcesses,  Part? part)?  $default,) {final _that = this;
 switch (_that) {
 case _Piece2() when $default != null:
 return $default(_that.id,_that.pieceCode,_that.serialNo,_that.width,_that.height,_that.thickness,_that.isDeleted,_that.createdAt,_that.updatedAt,_that.partId,_that.barcode,_that.qrCode,_that.edgeBandTop,_that.edgeBandBottom,_that.edgeBandLeft,_that.edgeBandRight,_that.pieceProcesses,_that.part);case _:
@@ -1462,9 +1462,9 @@ class _Piece2 implements Piece2 {
 @override final  String id;
 @override final  String pieceCode;
 @override final  String? serialNo;
-@override final  int width;
-@override final  int height;
-@override final  int thickness;
+@override final  double width;
+@override final  double height;
+@override final  double thickness;
 @override final  bool isDeleted;
 @override final  DateTime createdAt;
 @override final  DateTime updatedAt;
@@ -1519,7 +1519,7 @@ abstract mixin class _$Piece2CopyWith<$Res> implements $Piece2CopyWith<$Res> {
   factory _$Piece2CopyWith(_Piece2 value, $Res Function(_Piece2) _then) = __$Piece2CopyWithImpl;
 @override @useResult
 $Res call({
- String id, String pieceCode, String? serialNo, int width, int height, int thickness, bool isDeleted, DateTime createdAt, DateTime updatedAt, String partId, String? barcode, String? qrCode, int? edgeBandTop, int? edgeBandBottom, int? edgeBandLeft, int? edgeBandRight, List<OptimizationPieceProcess> pieceProcesses, Part? part
+ String id, String pieceCode, String? serialNo, double width, double height, double thickness, bool isDeleted, DateTime createdAt, DateTime updatedAt, String partId, String? barcode, String? qrCode, int? edgeBandTop, int? edgeBandBottom, int? edgeBandLeft, int? edgeBandRight, List<OptimizationPieceProcess> pieceProcesses, Part? part
 });
 
 
@@ -1542,9 +1542,9 @@ id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,pieceCode: null == pieceCode ? _self.pieceCode : pieceCode // ignore: cast_nullable_to_non_nullable
 as String,serialNo: freezed == serialNo ? _self.serialNo : serialNo // ignore: cast_nullable_to_non_nullable
 as String?,width: null == width ? _self.width : width // ignore: cast_nullable_to_non_nullable
-as int,height: null == height ? _self.height : height // ignore: cast_nullable_to_non_nullable
-as int,thickness: null == thickness ? _self.thickness : thickness // ignore: cast_nullable_to_non_nullable
-as int,isDeleted: null == isDeleted ? _self.isDeleted : isDeleted // ignore: cast_nullable_to_non_nullable
+as double,height: null == height ? _self.height : height // ignore: cast_nullable_to_non_nullable
+as double,thickness: null == thickness ? _self.thickness : thickness // ignore: cast_nullable_to_non_nullable
+as double,isDeleted: null == isDeleted ? _self.isDeleted : isDeleted // ignore: cast_nullable_to_non_nullable
 as bool,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime,partId: null == partId ? _self.partId : partId // ignore: cast_nullable_to_non_nullable

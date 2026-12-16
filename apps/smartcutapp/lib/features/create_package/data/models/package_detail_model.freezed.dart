@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PackageDetailModel {
 
-@JsonKey(readValue: _readId) String get id;@JsonKey(readValue: _readName) String get name; String get status; String? get shipmentId;
+@JsonKey(readValue: _readId) String get id;@JsonKey(readValue: _readName) String get name; String get status; String? get shipmentId; List<Map<String, dynamic>> get packageHardware;
 /// Create a copy of PackageDetailModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $PackageDetailModelCopyWith<PackageDetailModel> get copyWith => _$PackageDetailM
 @override
 bool operator ==(Object other) {
   final _this = this as PackageDetailModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PackageDetailModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.shipmentId, _this.shipmentId) || other.shipmentId == _this.shipmentId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PackageDetailModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.shipmentId, _this.shipmentId) || other.shipmentId == _this.shipmentId)&&const DeepCollectionEquality().equals(other.packageHardware, _this.packageHardware));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as PackageDetailModel;
-  return Object.hash(runtimeType,_this.id,_this.name,_this.status,_this.shipmentId);
+  return Object.hash(runtimeType,_this.id,_this.name,_this.status,_this.shipmentId,const DeepCollectionEquality().hash(_this.packageHardware));
 }
 
 @override
 String toString() {
   final _this = this as PackageDetailModel;
-  return 'PackageDetailModel(id: ${_this.id}, name: ${_this.name}, status: ${_this.status}, shipmentId: ${_this.shipmentId})';
+  return 'PackageDetailModel(id: ${_this.id}, name: ${_this.name}, status: ${_this.status}, shipmentId: ${_this.shipmentId}, packageHardware: ${_this.packageHardware})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $PackageDetailModelCopyWith<$Res>  {
   factory $PackageDetailModelCopyWith(PackageDetailModel value, $Res Function(PackageDetailModel) _then) = _$PackageDetailModelCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(readValue: _readId) String id,@JsonKey(readValue: _readName) String name, String status, String? shipmentId
+@JsonKey(readValue: _readId) String id,@JsonKey(readValue: _readName) String name, String status, String? shipmentId, List<Map<String, dynamic>> packageHardware
 });
 
 
@@ -71,13 +71,14 @@ class _$PackageDetailModelCopyWithImpl<$Res>
 
 /// Create a copy of PackageDetailModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? status = null,Object? shipmentId = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? status = null,Object? shipmentId = freezed,Object? packageHardware = null,}) {
   return _then(PackageDetailModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,shipmentId: freezed == shipmentId ? _self.shipmentId : shipmentId // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,packageHardware: null == packageHardware ? _self.packageHardware : packageHardware // ignore: cast_nullable_to_non_nullable
+as List<Map<String, dynamic>>,
   ));
 }
 
@@ -162,10 +163,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(readValue: _readId)  String id, @JsonKey(readValue: _readName)  String name,  String status,  String? shipmentId)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(readValue: _readId)  String id, @JsonKey(readValue: _readName)  String name,  String status,  String? shipmentId,  List<Map<String, dynamic>> packageHardware)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PackageDetailModel() when $default != null:
-return $default(_that.id,_that.name,_that.status,_that.shipmentId);case _:
+return $default(_that.id,_that.name,_that.status,_that.shipmentId,_that.packageHardware);case _:
   return orElse();
 
 }
@@ -183,10 +184,10 @@ return $default(_that.id,_that.name,_that.status,_that.shipmentId);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(readValue: _readId)  String id, @JsonKey(readValue: _readName)  String name,  String status,  String? shipmentId)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(readValue: _readId)  String id, @JsonKey(readValue: _readName)  String name,  String status,  String? shipmentId,  List<Map<String, dynamic>> packageHardware)  $default,) {final _that = this;
 switch (_that) {
 case _PackageDetailModel():
-return $default(_that.id,_that.name,_that.status,_that.shipmentId);case _:
+return $default(_that.id,_that.name,_that.status,_that.shipmentId,_that.packageHardware);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -203,10 +204,10 @@ return $default(_that.id,_that.name,_that.status,_that.shipmentId);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(readValue: _readId)  String id, @JsonKey(readValue: _readName)  String name,  String status,  String? shipmentId)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(readValue: _readId)  String id, @JsonKey(readValue: _readName)  String name,  String status,  String? shipmentId,  List<Map<String, dynamic>> packageHardware)?  $default,) {final _that = this;
 switch (_that) {
 case _PackageDetailModel() when $default != null:
-return $default(_that.id,_that.name,_that.status,_that.shipmentId);case _:
+return $default(_that.id,_that.name,_that.status,_that.shipmentId,_that.packageHardware);case _:
   return null;
 
 }
@@ -218,13 +219,20 @@ return $default(_that.id,_that.name,_that.status,_that.shipmentId);case _:
 @JsonSerializable()
 
 class _PackageDetailModel implements PackageDetailModel {
-  const _PackageDetailModel({@JsonKey(readValue: _readId) required this.id, @JsonKey(readValue: _readName) required this.name, this.status = 'PACKING', this.shipmentId});
+  const _PackageDetailModel({@JsonKey(readValue: _readId) required this.id, @JsonKey(readValue: _readName) required this.name, this.status = 'PACKING', this.shipmentId,  List<Map<String, dynamic>> packageHardware = const []}): _packageHardware = packageHardware;
   factory _PackageDetailModel.fromJson(Map<String, dynamic> json) => _$PackageDetailModelFromJson(json);
 
 @override@JsonKey(readValue: _readId) final  String id;
 @override@JsonKey(readValue: _readName) final  String name;
 @override@JsonKey() final  String status;
 @override final  String? shipmentId;
+ final  List<Map<String, dynamic>> _packageHardware;
+@override@JsonKey() List<Map<String, dynamic>> get packageHardware {
+  if (_packageHardware is EqualUnmodifiableListView) return _packageHardware;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_packageHardware);
+}
+
 
 /// Create a copy of PackageDetailModel
 /// with the given fields replaced by the non-null parameter values.
@@ -239,18 +247,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PackageDetailModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.status, status) || other.status == status)&&(identical(other.shipmentId, shipmentId) || other.shipmentId == shipmentId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PackageDetailModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.status, status) || other.status == status)&&(identical(other.shipmentId, shipmentId) || other.shipmentId == shipmentId)&&const DeepCollectionEquality().equals(other.packageHardware, _packageHardware));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name,status,shipmentId);
+    return Object.hash(runtimeType,id,name,status,shipmentId,const DeepCollectionEquality().hash(_packageHardware));
 }
 
 @override
 String toString() {
-    return 'PackageDetailModel(id: $id, name: $name, status: $status, shipmentId: $shipmentId)';
+    return 'PackageDetailModel(id: $id, name: $name, status: $status, shipmentId: $shipmentId, packageHardware: $packageHardware)';
 }
 
 
@@ -261,7 +269,7 @@ abstract mixin class _$PackageDetailModelCopyWith<$Res> implements $PackageDetai
   factory _$PackageDetailModelCopyWith(_PackageDetailModel value, $Res Function(_PackageDetailModel) _then) = __$PackageDetailModelCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(readValue: _readId) String id,@JsonKey(readValue: _readName) String name, String status, String? shipmentId
+@JsonKey(readValue: _readId) String id,@JsonKey(readValue: _readName) String name, String status, String? shipmentId, List<Map<String, dynamic>> packageHardware
 });
 
 
@@ -278,13 +286,14 @@ class __$PackageDetailModelCopyWithImpl<$Res>
 
 /// Create a copy of PackageDetailModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? status = null,Object? shipmentId = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? status = null,Object? shipmentId = freezed,Object? packageHardware = null,}) {
   return _then(_PackageDetailModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,shipmentId: freezed == shipmentId ? _self.shipmentId : shipmentId // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,packageHardware: null == packageHardware ? _self._packageHardware : packageHardware // ignore: cast_nullable_to_non_nullable
+as List<Map<String, dynamic>>,
   ));
 }
 

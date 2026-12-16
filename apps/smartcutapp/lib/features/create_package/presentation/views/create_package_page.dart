@@ -1,3 +1,4 @@
+import 'package:deevotics_one/core/util/stock_quantity.dart';
 import 'package:deevotics_one/core/core.dart';
 import 'package:deevotics_one/shared/shared.dart';
 import 'package:flutter/material.dart';
@@ -35,7 +36,36 @@ class _CreatePackagePageState extends BaseState<CreatePackagePage> {
   final _contentSearchController = TextEditingController();
   WarehouseModel? _selectedWarehouse;
   String _contentSearchQuery = '';
-  final Map<String, int> _selectedHardwareQuantities = {};
+  final _allocations = <String, Map<String, double>>{};
+  Map<String, double> get _selectedHardwareQuantities =>
+      _allocations.putIfAbsent(_selectedWarehouse?.id ?? '', () => {});
+  bool _loadingPackage = false;
+  Future<void> _restorePackage() async {
+    _loadingPackage = true;
+    await Future.wait([
+      _viewModel.fetchWarehouses(),
+      _viewModel.fetchPackage(widget.packageId!),
+    ]);
+    if (!mounted) return;
+    for (final line
+        in _viewModel.package?.packageHardware ??
+            const <Map<String, dynamic>>[]) {
+      _allocations.putIfAbsent(
+        line['warehouseId'] as String,
+        () => {},
+      )[line['hardwareId'] as String] = double.parse(
+        line['quantity'].toString(),
+      );
+    }
+    setState(() {
+      _loadingPackage = false;
+      if (_allocations.isNotEmpty) _selectedTab = PackageTab.hardware;
+    });
+    final warehouse = _viewModel.warehouses
+        .where((w) => _allocations.containsKey(w.id))
+        .firstOrNull;
+    if (warehouse != null) _onWarehouseSelected(warehouse);
+  }
 
   late final PackagePieceDataSource _pieceDataSource;
 
@@ -48,12 +78,12 @@ class _CreatePackagePageState extends BaseState<CreatePackagePage> {
     super.initState();
     _viewModel = sl<PackageViewModel>();
     _viewModel.orderId = widget.orderId;
-    _viewModel.fetchWarehouses();
+    if (widget.packageId == null) _viewModel.fetchWarehouses();
     _pieceDataSource = PackagePieceDataSource(pieces: []);
     _viewModel.fetchAvailablePieces(widget.orderId).then((_) {
       if (mounted) _pieceDataSource.updatePieces(_viewModel.pieces);
     });
-    if (widget.packageId != null) _viewModel.fetchPackage(widget.packageId!);
+    if (widget.packageId != null) _restorePackage();
   }
 
   final _deliveryDateController = TextEditingController();
@@ -190,6 +220,7 @@ class _CreatePackagePageState extends BaseState<CreatePackagePage> {
                         )
                       : _piecesSection)
                 : HardwareSection(
+                    key: ValueKey(_selectedWarehouse?.id),
                     hardware: _viewModel.hardware,
                     isLoading: _viewModel.isHardwareLoading,
                     hasWarehouse: _selectedWarehouse != null,
@@ -227,7 +258,10 @@ class _CreatePackagePageState extends BaseState<CreatePackagePage> {
 
   Widget get _buildCreateButton => ButtonWidget(
     label: widget.packageId == null ? 'Create Package' : 'Update Package',
-    onPressed: _viewModel.isSaving ? null : _savePackage,
+    onPressed:
+        _viewModel.isSaving || _loadingPackage || _viewModel.isHardwareLoading
+        ? null
+        : _savePackage,
   );
 
   Future<void> _savePackage() async {
@@ -235,23 +269,26 @@ class _CreatePackagePageState extends BaseState<CreatePackagePage> {
     final pieceIds = _selectedTab == PackageTab.pieces
         ? _pieceDataSource.selectedPieceIds.toList()
         : <String>[];
-    final hardwareItems = _selectedTab == PackageTab.hardware
-        ? _selectedHardwareQuantities.entries
-              .where((entry) => entry.value > 0)
-              .map(
-                (entry) => {'hardwareId': entry.key, 'quantity': entry.value},
-              )
-              .toList()
-        : <Map<String, dynamic>>[];
+    final hardwareItems = <Map<String, dynamic>>[
+      if (_selectedTab == PackageTab.hardware)
+        for (final warehouse in _allocations.entries)
+          for (final entry in warehouse.value.entries)
+            if (entry.value > 0)
+              {
+                'hardwareId': entry.key,
+                'quantity': entry.value,
+                'warehouseId': warehouse.key,
+              },
+    ];
     final isSaved = await _viewModel.save(
       packageId: widget.packageId,
       data: {
         'orderId': widget.orderId,
         'shipmentId': widget.shipmentId,
-        if (widget.packageId == null) ...{
-          'pieceIds': pieceIds,
+        if (widget.packageId == null) 'pieceIds': pieceIds,
+        if (widget.packageId == null) 'referenceId': stockReference(),
+        if (widget.packageId == null || _selectedTab == PackageTab.hardware)
           'hardwareItems': hardwareItems,
-        },
       },
     );
     if (!mounted) return;
@@ -297,7 +334,6 @@ class _CreatePackagePageState extends BaseState<CreatePackagePage> {
     if (!mounted) return;
     setState(() {
       _selectedWarehouse = warehouse;
-      _selectedHardwareQuantities.clear();
     });
     _viewModel.fetchAvailableHardware(warehouse.id);
   }

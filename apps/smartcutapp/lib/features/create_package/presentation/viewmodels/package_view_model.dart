@@ -98,7 +98,10 @@ class PackageViewModel extends ChangeNotifier {
     }
   }
 
+  String? _warehouseId;
   Future<void> fetchAvailableHardware(String warehouseId) async {
+    _warehouseId = warehouseId;
+    hardware = [];
     isHardwareLoading = true;
     error = null;
     notifyListeners();
@@ -106,14 +109,31 @@ class PackageViewModel extends ChangeNotifier {
       final result = await getAvailablePackageHardware(
         warehouseId: warehouseId,
       );
-      result.match(
-        (failure) => error = failure.message,
-        (value) => hardware = value,
-      );
+      result.match((failure) => error = failure.message, (value) {
+        if (_warehouseId != warehouseId) return;
+        final byId = {for (final item in value) item.id: item};
+        for (final line
+            in package?.packageHardware ?? const <Map<String, dynamic>>[]) {
+          if (line['warehouseId'] != warehouseId) continue;
+          final id = line['hardwareId'] as String;
+          final item =
+              byId[id] ??
+              AvailablePackageHardwareModel.fromJson(
+                line['hardware'] as Map<String, dynamic>,
+              );
+          final held = double.parse(line['quantity'].toString());
+          byId[id] = item.copyWith(
+            availableStock:
+                ((held * 1000).round() + (item.availableStock * 1000).round()) /
+                1000,
+          );
+        }
+        hardware = byId.values.toList();
+      });
     } catch (e) {
       error = e.toString();
     } finally {
-      isHardwareLoading = false;
+      if (_warehouseId == warehouseId) isHardwareLoading = false;
       notifyListeners();
     }
   }

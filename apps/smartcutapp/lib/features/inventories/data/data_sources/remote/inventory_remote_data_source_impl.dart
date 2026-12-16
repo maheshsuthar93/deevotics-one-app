@@ -1,3 +1,4 @@
+import 'package:deevotics_one/core/util/stock_quantity.dart';
 import 'package:deevotics_one/core/core.dart';
 import 'package:deevotics_one/features/inventories/data/models/inventory_analytics_model.dart';
 import 'package:dio/dio.dart';
@@ -70,6 +71,7 @@ class InventoryRemoteDataSourceImpl implements InventoryRemoteDataSource {
     required String? materialId,
     required String? hardwareId,
     required String warehouseId,
+    String? destinationWarehouseId,
     required num quantityChange,
     required String transactionType,
     String? notes,
@@ -78,8 +80,10 @@ class InventoryRemoteDataSourceImpl implements InventoryRemoteDataSource {
       '/api/inventory-transactions',
       data: {
         'materialId': ?materialId,
+        'referenceId': stockReference(),
         'hardwareId': ?hardwareId,
         'warehouseId': warehouseId,
+        'destinationWarehouseId': ?destinationWarehouseId,
         'quantityChange': quantityChange,
         'transactionType': transactionType,
         if (notes != null && notes.trim().isNotEmpty) 'notes': notes.trim(),

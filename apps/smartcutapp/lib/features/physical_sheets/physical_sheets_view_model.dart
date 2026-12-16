@@ -14,6 +14,7 @@ class PhysicalSheetsViewModel extends ChangeNotifier {
   List<MaterialModel> materials = [];
   List<WarehouseModel> warehouses = [];
   int page = 1, limit = 10, total = 0, totalPages = 0;
+  String? warehouseId, type;
   String search = '';
   bool isLoading = false, isSaving = false;
   String? error;
@@ -28,6 +29,8 @@ class PhysicalSheetsViewModel extends ChangeNotifier {
       final result = await useCases.getSheets(
         page: this.page,
         limit: limit,
+        warehouseId: warehouseId,
+        type: type,
         search: this.search.isEmpty ? null : this.search,
       );
       result.match((failure) => error = failure.message, (data) {
@@ -67,8 +70,11 @@ class PhysicalSheetsViewModel extends ChangeNotifier {
   Future<String?> action(String id, String action) =>
       _mutate(() => useCases.action(id, action));
 
-  Future<String?> transfer(String id, String warehouseId) =>
-      _mutate(() => useCases.transfer(id, warehouseId));
+  Future<String?> transfer(
+    String id,
+    String warehouseId,
+    String sourceWarehouseId,
+  ) => _mutate(() => useCases.transfer(id, warehouseId, sourceWarehouseId));
 
   Future<String?> _mutate(Future<dynamic> Function() call) async {
     isSaving = true;

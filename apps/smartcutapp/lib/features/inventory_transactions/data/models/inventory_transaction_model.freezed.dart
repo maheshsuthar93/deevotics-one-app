@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$InventoryTransactionModel {
 
- String get id; String? get materialId; String? get hardwareId; String get warehouseId; double get quantityChange; String get transactionType; String? get notes; String? get referenceType; String? get referenceId; DateTime? get createdAt; TransactionItemModel? get material; TransactionItemModel? get hardware; TransactionWarehouseModel? get warehouse;
+ String get id; String? get sheetId; String? get materialId; String? get hardwareId; String get warehouseId;@JsonKey(fromJson: stockQuantity) double get quantityChange; String get transactionType; String? get notes; String? get referenceType; String? get referenceId; DateTime? get createdAt; TransactionItemModel? get material; TransactionItemModel? get hardware; TransactionWarehouseModel? get warehouse;
 /// Create a copy of InventoryTransactionModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $InventoryTransactionModelCopyWith<InventoryTransactionModel> get copyWith => _$
 @override
 bool operator ==(Object other) {
   final _this = this as InventoryTransactionModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryTransactionModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.materialId, _this.materialId) || other.materialId == _this.materialId)&&(identical(other.hardwareId, _this.hardwareId) || other.hardwareId == _this.hardwareId)&&(identical(other.warehouseId, _this.warehouseId) || other.warehouseId == _this.warehouseId)&&(identical(other.quantityChange, _this.quantityChange) || other.quantityChange == _this.quantityChange)&&(identical(other.transactionType, _this.transactionType) || other.transactionType == _this.transactionType)&&(identical(other.notes, _this.notes) || other.notes == _this.notes)&&(identical(other.referenceType, _this.referenceType) || other.referenceType == _this.referenceType)&&(identical(other.referenceId, _this.referenceId) || other.referenceId == _this.referenceId)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.material, _this.material) || other.material == _this.material)&&(identical(other.hardware, _this.hardware) || other.hardware == _this.hardware)&&(identical(other.warehouse, _this.warehouse) || other.warehouse == _this.warehouse));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryTransactionModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.sheetId, _this.sheetId) || other.sheetId == _this.sheetId)&&(identical(other.materialId, _this.materialId) || other.materialId == _this.materialId)&&(identical(other.hardwareId, _this.hardwareId) || other.hardwareId == _this.hardwareId)&&(identical(other.warehouseId, _this.warehouseId) || other.warehouseId == _this.warehouseId)&&(identical(other.quantityChange, _this.quantityChange) || other.quantityChange == _this.quantityChange)&&(identical(other.transactionType, _this.transactionType) || other.transactionType == _this.transactionType)&&(identical(other.notes, _this.notes) || other.notes == _this.notes)&&(identical(other.referenceType, _this.referenceType) || other.referenceType == _this.referenceType)&&(identical(other.referenceId, _this.referenceId) || other.referenceId == _this.referenceId)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.material, _this.material) || other.material == _this.material)&&(identical(other.hardware, _this.hardware) || other.hardware == _this.hardware)&&(identical(other.warehouse, _this.warehouse) || other.warehouse == _this.warehouse));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as InventoryTransactionModel;
-  return Object.hash(runtimeType,_this.id,_this.materialId,_this.hardwareId,_this.warehouseId,_this.quantityChange,_this.transactionType,_this.notes,_this.referenceType,_this.referenceId,_this.createdAt,_this.material,_this.hardware,_this.warehouse);
+  return Object.hash(runtimeType,_this.id,_this.sheetId,_this.materialId,_this.hardwareId,_this.warehouseId,_this.quantityChange,_this.transactionType,_this.notes,_this.referenceType,_this.referenceId,_this.createdAt,_this.material,_this.hardware,_this.warehouse);
 }
 
 @override
 String toString() {
   final _this = this as InventoryTransactionModel;
-  return 'InventoryTransactionModel(id: ${_this.id}, materialId: ${_this.materialId}, hardwareId: ${_this.hardwareId}, warehouseId: ${_this.warehouseId}, quantityChange: ${_this.quantityChange}, transactionType: ${_this.transactionType}, notes: ${_this.notes}, referenceType: ${_this.referenceType}, referenceId: ${_this.referenceId}, createdAt: ${_this.createdAt}, material: ${_this.material}, hardware: ${_this.hardware}, warehouse: ${_this.warehouse})';
+  return 'InventoryTransactionModel(id: ${_this.id}, sheetId: ${_this.sheetId}, materialId: ${_this.materialId}, hardwareId: ${_this.hardwareId}, warehouseId: ${_this.warehouseId}, quantityChange: ${_this.quantityChange}, transactionType: ${_this.transactionType}, notes: ${_this.notes}, referenceType: ${_this.referenceType}, referenceId: ${_this.referenceId}, createdAt: ${_this.createdAt}, material: ${_this.material}, hardware: ${_this.hardware}, warehouse: ${_this.warehouse})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $InventoryTransactionModelCopyWith<$Res>  {
   factory $InventoryTransactionModelCopyWith(InventoryTransactionModel value, $Res Function(InventoryTransactionModel) _then) = _$InventoryTransactionModelCopyWithImpl;
 @useResult
 $Res call({
- String id, String? materialId, String? hardwareId, String warehouseId, double quantityChange, String transactionType, String? notes, String? referenceType, String? referenceId, DateTime? createdAt, TransactionItemModel? material, TransactionItemModel? hardware, TransactionWarehouseModel? warehouse
+ String id, String? sheetId, String? materialId, String? hardwareId, String warehouseId,@JsonKey(fromJson: stockQuantity) double quantityChange, String transactionType, String? notes, String? referenceType, String? referenceId, DateTime? createdAt, TransactionItemModel? material, TransactionItemModel? hardware, TransactionWarehouseModel? warehouse
 });
 
 
@@ -71,10 +71,11 @@ class _$InventoryTransactionModelCopyWithImpl<$Res>
 
 /// Create a copy of InventoryTransactionModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? materialId = freezed,Object? hardwareId = freezed,Object? warehouseId = null,Object? quantityChange = null,Object? transactionType = null,Object? notes = freezed,Object? referenceType = freezed,Object? referenceId = freezed,Object? createdAt = freezed,Object? material = freezed,Object? hardware = freezed,Object? warehouse = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? sheetId = freezed,Object? materialId = freezed,Object? hardwareId = freezed,Object? warehouseId = null,Object? quantityChange = null,Object? transactionType = null,Object? notes = freezed,Object? referenceType = freezed,Object? referenceId = freezed,Object? createdAt = freezed,Object? material = freezed,Object? hardware = freezed,Object? warehouse = freezed,}) {
   return _then(InventoryTransactionModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,materialId: freezed == materialId ? _self.materialId : materialId // ignore: cast_nullable_to_non_nullable
+as String,sheetId: freezed == sheetId ? _self.sheetId : sheetId // ignore: cast_nullable_to_non_nullable
+as String?,materialId: freezed == materialId ? _self.materialId : materialId // ignore: cast_nullable_to_non_nullable
 as String?,hardwareId: freezed == hardwareId ? _self.hardwareId : hardwareId // ignore: cast_nullable_to_non_nullable
 as String?,warehouseId: null == warehouseId ? _self.warehouseId : warehouseId // ignore: cast_nullable_to_non_nullable
 as String,quantityChange: null == quantityChange ? _self.quantityChange : quantityChange // ignore: cast_nullable_to_non_nullable
@@ -207,10 +208,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String? materialId,  String? hardwareId,  String warehouseId,  double quantityChange,  String transactionType,  String? notes,  String? referenceType,  String? referenceId,  DateTime? createdAt,  TransactionItemModel? material,  TransactionItemModel? hardware,  TransactionWarehouseModel? warehouse)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String? sheetId,  String? materialId,  String? hardwareId,  String warehouseId, @JsonKey(fromJson: stockQuantity)  double quantityChange,  String transactionType,  String? notes,  String? referenceType,  String? referenceId,  DateTime? createdAt,  TransactionItemModel? material,  TransactionItemModel? hardware,  TransactionWarehouseModel? warehouse)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _InventoryTransactionModel() when $default != null:
-return $default(_that.id,_that.materialId,_that.hardwareId,_that.warehouseId,_that.quantityChange,_that.transactionType,_that.notes,_that.referenceType,_that.referenceId,_that.createdAt,_that.material,_that.hardware,_that.warehouse);case _:
+return $default(_that.id,_that.sheetId,_that.materialId,_that.hardwareId,_that.warehouseId,_that.quantityChange,_that.transactionType,_that.notes,_that.referenceType,_that.referenceId,_that.createdAt,_that.material,_that.hardware,_that.warehouse);case _:
   return orElse();
 
 }
@@ -228,10 +229,10 @@ return $default(_that.id,_that.materialId,_that.hardwareId,_that.warehouseId,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String? materialId,  String? hardwareId,  String warehouseId,  double quantityChange,  String transactionType,  String? notes,  String? referenceType,  String? referenceId,  DateTime? createdAt,  TransactionItemModel? material,  TransactionItemModel? hardware,  TransactionWarehouseModel? warehouse)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String? sheetId,  String? materialId,  String? hardwareId,  String warehouseId, @JsonKey(fromJson: stockQuantity)  double quantityChange,  String transactionType,  String? notes,  String? referenceType,  String? referenceId,  DateTime? createdAt,  TransactionItemModel? material,  TransactionItemModel? hardware,  TransactionWarehouseModel? warehouse)  $default,) {final _that = this;
 switch (_that) {
 case _InventoryTransactionModel():
-return $default(_that.id,_that.materialId,_that.hardwareId,_that.warehouseId,_that.quantityChange,_that.transactionType,_that.notes,_that.referenceType,_that.referenceId,_that.createdAt,_that.material,_that.hardware,_that.warehouse);case _:
+return $default(_that.id,_that.sheetId,_that.materialId,_that.hardwareId,_that.warehouseId,_that.quantityChange,_that.transactionType,_that.notes,_that.referenceType,_that.referenceId,_that.createdAt,_that.material,_that.hardware,_that.warehouse);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -248,10 +249,10 @@ return $default(_that.id,_that.materialId,_that.hardwareId,_that.warehouseId,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String? materialId,  String? hardwareId,  String warehouseId,  double quantityChange,  String transactionType,  String? notes,  String? referenceType,  String? referenceId,  DateTime? createdAt,  TransactionItemModel? material,  TransactionItemModel? hardware,  TransactionWarehouseModel? warehouse)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String? sheetId,  String? materialId,  String? hardwareId,  String warehouseId, @JsonKey(fromJson: stockQuantity)  double quantityChange,  String transactionType,  String? notes,  String? referenceType,  String? referenceId,  DateTime? createdAt,  TransactionItemModel? material,  TransactionItemModel? hardware,  TransactionWarehouseModel? warehouse)?  $default,) {final _that = this;
 switch (_that) {
 case _InventoryTransactionModel() when $default != null:
-return $default(_that.id,_that.materialId,_that.hardwareId,_that.warehouseId,_that.quantityChange,_that.transactionType,_that.notes,_that.referenceType,_that.referenceId,_that.createdAt,_that.material,_that.hardware,_that.warehouse);case _:
+return $default(_that.id,_that.sheetId,_that.materialId,_that.hardwareId,_that.warehouseId,_that.quantityChange,_that.transactionType,_that.notes,_that.referenceType,_that.referenceId,_that.createdAt,_that.material,_that.hardware,_that.warehouse);case _:
   return null;
 
 }
@@ -263,14 +264,15 @@ return $default(_that.id,_that.materialId,_that.hardwareId,_that.warehouseId,_th
 @JsonSerializable()
 
 class _InventoryTransactionModel implements InventoryTransactionModel {
-  const _InventoryTransactionModel({required this.id, this.materialId, this.hardwareId, required this.warehouseId, required this.quantityChange, required this.transactionType, this.notes, this.referenceType, this.referenceId, this.createdAt, this.material, this.hardware, this.warehouse});
+  const _InventoryTransactionModel({required this.id, this.sheetId, this.materialId, this.hardwareId, required this.warehouseId, @JsonKey(fromJson: stockQuantity) required this.quantityChange, required this.transactionType, this.notes, this.referenceType, this.referenceId, this.createdAt, this.material, this.hardware, this.warehouse});
   factory _InventoryTransactionModel.fromJson(Map<String, dynamic> json) => _$InventoryTransactionModelFromJson(json);
 
 @override final  String id;
+@override final  String? sheetId;
 @override final  String? materialId;
 @override final  String? hardwareId;
 @override final  String warehouseId;
-@override final  double quantityChange;
+@override@JsonKey(fromJson: stockQuantity) final  double quantityChange;
 @override final  String transactionType;
 @override final  String? notes;
 @override final  String? referenceType;
@@ -293,18 +295,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryTransactionModel&&(identical(other.id, id) || other.id == id)&&(identical(other.materialId, materialId) || other.materialId == materialId)&&(identical(other.hardwareId, hardwareId) || other.hardwareId == hardwareId)&&(identical(other.warehouseId, warehouseId) || other.warehouseId == warehouseId)&&(identical(other.quantityChange, quantityChange) || other.quantityChange == quantityChange)&&(identical(other.transactionType, transactionType) || other.transactionType == transactionType)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.referenceType, referenceType) || other.referenceType == referenceType)&&(identical(other.referenceId, referenceId) || other.referenceId == referenceId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.material, material) || other.material == material)&&(identical(other.hardware, hardware) || other.hardware == hardware)&&(identical(other.warehouse, warehouse) || other.warehouse == warehouse));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryTransactionModel&&(identical(other.id, id) || other.id == id)&&(identical(other.sheetId, sheetId) || other.sheetId == sheetId)&&(identical(other.materialId, materialId) || other.materialId == materialId)&&(identical(other.hardwareId, hardwareId) || other.hardwareId == hardwareId)&&(identical(other.warehouseId, warehouseId) || other.warehouseId == warehouseId)&&(identical(other.quantityChange, quantityChange) || other.quantityChange == quantityChange)&&(identical(other.transactionType, transactionType) || other.transactionType == transactionType)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.referenceType, referenceType) || other.referenceType == referenceType)&&(identical(other.referenceId, referenceId) || other.referenceId == referenceId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.material, material) || other.material == material)&&(identical(other.hardware, hardware) || other.hardware == hardware)&&(identical(other.warehouse, warehouse) || other.warehouse == warehouse));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,materialId,hardwareId,warehouseId,quantityChange,transactionType,notes,referenceType,referenceId,createdAt,material,hardware,warehouse);
+    return Object.hash(runtimeType,id,sheetId,materialId,hardwareId,warehouseId,quantityChange,transactionType,notes,referenceType,referenceId,createdAt,material,hardware,warehouse);
 }
 
 @override
 String toString() {
-    return 'InventoryTransactionModel(id: $id, materialId: $materialId, hardwareId: $hardwareId, warehouseId: $warehouseId, quantityChange: $quantityChange, transactionType: $transactionType, notes: $notes, referenceType: $referenceType, referenceId: $referenceId, createdAt: $createdAt, material: $material, hardware: $hardware, warehouse: $warehouse)';
+    return 'InventoryTransactionModel(id: $id, sheetId: $sheetId, materialId: $materialId, hardwareId: $hardwareId, warehouseId: $warehouseId, quantityChange: $quantityChange, transactionType: $transactionType, notes: $notes, referenceType: $referenceType, referenceId: $referenceId, createdAt: $createdAt, material: $material, hardware: $hardware, warehouse: $warehouse)';
 }
 
 
@@ -315,7 +317,7 @@ abstract mixin class _$InventoryTransactionModelCopyWith<$Res> implements $Inven
   factory _$InventoryTransactionModelCopyWith(_InventoryTransactionModel value, $Res Function(_InventoryTransactionModel) _then) = __$InventoryTransactionModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String? materialId, String? hardwareId, String warehouseId, double quantityChange, String transactionType, String? notes, String? referenceType, String? referenceId, DateTime? createdAt, TransactionItemModel? material, TransactionItemModel? hardware, TransactionWarehouseModel? warehouse
+ String id, String? sheetId, String? materialId, String? hardwareId, String warehouseId,@JsonKey(fromJson: stockQuantity) double quantityChange, String transactionType, String? notes, String? referenceType, String? referenceId, DateTime? createdAt, TransactionItemModel? material, TransactionItemModel? hardware, TransactionWarehouseModel? warehouse
 });
 
 
@@ -332,10 +334,11 @@ class __$InventoryTransactionModelCopyWithImpl<$Res>
 
 /// Create a copy of InventoryTransactionModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? materialId = freezed,Object? hardwareId = freezed,Object? warehouseId = null,Object? quantityChange = null,Object? transactionType = null,Object? notes = freezed,Object? referenceType = freezed,Object? referenceId = freezed,Object? createdAt = freezed,Object? material = freezed,Object? hardware = freezed,Object? warehouse = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? sheetId = freezed,Object? materialId = freezed,Object? hardwareId = freezed,Object? warehouseId = null,Object? quantityChange = null,Object? transactionType = null,Object? notes = freezed,Object? referenceType = freezed,Object? referenceId = freezed,Object? createdAt = freezed,Object? material = freezed,Object? hardware = freezed,Object? warehouse = freezed,}) {
   return _then(_InventoryTransactionModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,materialId: freezed == materialId ? _self.materialId : materialId // ignore: cast_nullable_to_non_nullable
+as String,sheetId: freezed == sheetId ? _self.sheetId : sheetId // ignore: cast_nullable_to_non_nullable
+as String?,materialId: freezed == materialId ? _self.materialId : materialId // ignore: cast_nullable_to_non_nullable
 as String?,hardwareId: freezed == hardwareId ? _self.hardwareId : hardwareId // ignore: cast_nullable_to_non_nullable
 as String?,warehouseId: null == warehouseId ? _self.warehouseId : warehouseId // ignore: cast_nullable_to_non_nullable
 as String,quantityChange: null == quantityChange ? _self.quantityChange : quantityChange // ignore: cast_nullable_to_non_nullable

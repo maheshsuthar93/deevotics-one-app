@@ -9,6 +9,8 @@ abstract class PhysicalSheetsRemoteDataSource {
     required int page,
     required int limit,
     String? search,
+    String? warehouseId,
+    String? type,
   });
 
   Future<List<MaterialModel>> getMaterials();
@@ -21,5 +23,9 @@ abstract class PhysicalSheetsRemoteDataSource {
 
   Future<ApiResponse> action(String id, String action);
 
-  Future<ApiResponse> transfer(String id, String warehouseId);
+  Future<ApiResponse> transfer(
+    String id,
+    String warehouseId,
+    String sourceWarehouseId,
+  );
 }

@@ -108,17 +108,22 @@ class InventoriesViewModel extends ChangeNotifier {
 
   Future<bool> setOnHand(
     InventoryModel inventory,
-    int targetOnHand, {
+    double targetOnHand, {
+    String? operation,
+    String? destinationWarehouseId,
     String? notes,
   }) async {
     if (_isUpdating) return false;
-    if (targetOnHand < inventory.reserved) {
+    if (operation == null && targetOnHand < inventory.reserved) {
       _error = 'On-hand stock cannot be lower than reserved stock.';
       notifyListeners();
       return false;
     }
 
-    final delta = targetOnHand - inventory.onHand;
+    final delta = operation != null
+        ? targetOnHand
+        : ((targetOnHand * 1000).round() - (inventory.onHand * 1000).round()) /
+              1000;
     if (delta == 0) return true;
 
     _isUpdating = true;
@@ -130,7 +135,9 @@ class InventoriesViewModel extends ChangeNotifier {
         hardwareId: inventory.hardwareId,
         warehouseId: inventory.warehouse.id,
         quantityChange: delta.abs(),
-        transactionType: delta > 0 ? 'ADJUSTMENT_IN' : 'ADJUSTMENT_OUT',
+        destinationWarehouseId: destinationWarehouseId,
+        transactionType:
+            operation ?? (delta > 0 ? 'ADJUSTMENT_IN' : 'ADJUSTMENT_OUT'),
         notes: notes,
       );
       final succeeded = result.match((failure) {

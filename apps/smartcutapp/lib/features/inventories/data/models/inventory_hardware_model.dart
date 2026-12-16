@@ -9,6 +9,7 @@ abstract class InventoryHardwareModel with _$InventoryHardwareModel {
   const factory InventoryHardwareModel({
     required String id,
     required String name,
+    String? unit,
   }) = _InventoryHardwareModel;
 
   factory InventoryHardwareModel.fromJson(Map<String, dynamic> json) =>

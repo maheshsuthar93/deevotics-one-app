@@ -25,6 +25,10 @@ abstract class LayoutViewRepository {
     required String layoutId,
   });
 
+  Future<Either<Failure, ApiResponse>> startOptimizationProduction({
+    required String layoutId,
+  });
+
   Future<Either<Failure, ApiResponse>> completeOptimizationProduction({
     required String layoutId,
   });

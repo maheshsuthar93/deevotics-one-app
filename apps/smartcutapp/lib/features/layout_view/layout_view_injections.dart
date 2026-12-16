@@ -1,6 +1,7 @@
 import 'package:deevotics_one/core/core_injection.dart';
 import 'package:deevotics_one/features/layout_view/domain/usecases/select_optimization_layout.dart';
 import 'package:deevotics_one/features/layout_view/domain/usecases/cancel_optimization_layout.dart';
+import 'package:deevotics_one/features/layout_view/domain/usecases/start_optimization_production.dart';
 import 'package:deevotics_one/features/layout_view/domain/usecases/complete_optimization_production.dart';
 import 'package:deevotics_one/features/layout_view/domain/usecases/classify_remaining_area.dart';
 
@@ -31,6 +32,7 @@ Future<void> initLayoutView() async {
   sl.registerLazySingleton(() => SelectOptimizationLayout(sl()));
   sl.registerLazySingleton(() => GetOptimizationLayoutById(sl()));
   sl.registerLazySingleton(() => CancelOptimizationLayout(sl()));
+  sl.registerLazySingleton(() => StartOptimizationProduction(sl()));
   sl.registerLazySingleton(() => CompleteOptimizationProduction(sl()));
   sl.registerLazySingleton(() => ClassifyRemainingArea(sl()));
 
@@ -43,6 +45,7 @@ Future<void> initLayoutView() async {
       selectOptimizationLayout: sl(),
       getOptimizationLayoutById: sl(),
       cancelOptimizationLayout: sl(),
+      startOptimizationProduction: sl(),
       completeOptimizationProduction: sl(),
       classifyRemainingAreaUseCase: sl(),
     ),

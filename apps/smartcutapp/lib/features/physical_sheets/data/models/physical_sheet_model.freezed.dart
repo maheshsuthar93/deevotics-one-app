@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PhysicalSheetModel {
 
- String get id; String get sheetCode; String get companyId; String get materialId; String get warehouseId; double get width; double get height; String get type; String get status; String get grainDirection; String? get parentId; DateTime? get createdAt; DateTime? get updatedAt; PhysicalSheetMaterialModel get material; WarehouseModel get warehouse;
+ String get id; String get sheetCode; String get companyId; String get materialId; String get warehouseId; double get width; double get height; String get type; String get status; String get grainDirection; String? get parentId; bool get layoutManaged; List<Map<String, dynamic>> get remainingAreas; DateTime? get createdAt; DateTime? get updatedAt; PhysicalSheetMaterialModel get material; WarehouseModel get warehouse;
 /// Create a copy of PhysicalSheetModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $PhysicalSheetModelCopyWith<PhysicalSheetModel> get copyWith => _$PhysicalSheetM
 @override
 bool operator ==(Object other) {
   final _this = this as PhysicalSheetModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PhysicalSheetModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.sheetCode, _this.sheetCode) || other.sheetCode == _this.sheetCode)&&(identical(other.companyId, _this.companyId) || other.companyId == _this.companyId)&&(identical(other.materialId, _this.materialId) || other.materialId == _this.materialId)&&(identical(other.warehouseId, _this.warehouseId) || other.warehouseId == _this.warehouseId)&&(identical(other.width, _this.width) || other.width == _this.width)&&(identical(other.height, _this.height) || other.height == _this.height)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.grainDirection, _this.grainDirection) || other.grainDirection == _this.grainDirection)&&(identical(other.parentId, _this.parentId) || other.parentId == _this.parentId)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.material, _this.material) || other.material == _this.material)&&(identical(other.warehouse, _this.warehouse) || other.warehouse == _this.warehouse));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PhysicalSheetModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.sheetCode, _this.sheetCode) || other.sheetCode == _this.sheetCode)&&(identical(other.companyId, _this.companyId) || other.companyId == _this.companyId)&&(identical(other.materialId, _this.materialId) || other.materialId == _this.materialId)&&(identical(other.warehouseId, _this.warehouseId) || other.warehouseId == _this.warehouseId)&&(identical(other.width, _this.width) || other.width == _this.width)&&(identical(other.height, _this.height) || other.height == _this.height)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.grainDirection, _this.grainDirection) || other.grainDirection == _this.grainDirection)&&(identical(other.parentId, _this.parentId) || other.parentId == _this.parentId)&&(identical(other.layoutManaged, _this.layoutManaged) || other.layoutManaged == _this.layoutManaged)&&const DeepCollectionEquality().equals(other.remainingAreas, _this.remainingAreas)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.material, _this.material) || other.material == _this.material)&&(identical(other.warehouse, _this.warehouse) || other.warehouse == _this.warehouse));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as PhysicalSheetModel;
-  return Object.hash(runtimeType,_this.id,_this.sheetCode,_this.companyId,_this.materialId,_this.warehouseId,_this.width,_this.height,_this.type,_this.status,_this.grainDirection,_this.parentId,_this.createdAt,_this.updatedAt,_this.material,_this.warehouse);
+  return Object.hash(runtimeType,_this.id,_this.sheetCode,_this.companyId,_this.materialId,_this.warehouseId,_this.width,_this.height,_this.type,_this.status,_this.grainDirection,_this.parentId,_this.layoutManaged,const DeepCollectionEquality().hash(_this.remainingAreas),_this.createdAt,_this.updatedAt,_this.material,_this.warehouse);
 }
 
 @override
 String toString() {
   final _this = this as PhysicalSheetModel;
-  return 'PhysicalSheetModel(id: ${_this.id}, sheetCode: ${_this.sheetCode}, companyId: ${_this.companyId}, materialId: ${_this.materialId}, warehouseId: ${_this.warehouseId}, width: ${_this.width}, height: ${_this.height}, type: ${_this.type}, status: ${_this.status}, grainDirection: ${_this.grainDirection}, parentId: ${_this.parentId}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, material: ${_this.material}, warehouse: ${_this.warehouse})';
+  return 'PhysicalSheetModel(id: ${_this.id}, sheetCode: ${_this.sheetCode}, companyId: ${_this.companyId}, materialId: ${_this.materialId}, warehouseId: ${_this.warehouseId}, width: ${_this.width}, height: ${_this.height}, type: ${_this.type}, status: ${_this.status}, grainDirection: ${_this.grainDirection}, parentId: ${_this.parentId}, layoutManaged: ${_this.layoutManaged}, remainingAreas: ${_this.remainingAreas}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, material: ${_this.material}, warehouse: ${_this.warehouse})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $PhysicalSheetModelCopyWith<$Res>  {
   factory $PhysicalSheetModelCopyWith(PhysicalSheetModel value, $Res Function(PhysicalSheetModel) _then) = _$PhysicalSheetModelCopyWithImpl;
 @useResult
 $Res call({
- String id, String sheetCode, String companyId, String materialId, String warehouseId, double width, double height, String type, String status, String grainDirection, String? parentId, DateTime? createdAt, DateTime? updatedAt, PhysicalSheetMaterialModel material, WarehouseModel warehouse
+ String id, String sheetCode, String companyId, String materialId, String warehouseId, double width, double height, String type, String status, String grainDirection, String? parentId, bool layoutManaged, List<Map<String, dynamic>> remainingAreas, DateTime? createdAt, DateTime? updatedAt, PhysicalSheetMaterialModel material, WarehouseModel warehouse
 });
 
 
@@ -71,7 +71,7 @@ class _$PhysicalSheetModelCopyWithImpl<$Res>
 
 /// Create a copy of PhysicalSheetModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? sheetCode = null,Object? companyId = null,Object? materialId = null,Object? warehouseId = null,Object? width = null,Object? height = null,Object? type = null,Object? status = null,Object? grainDirection = null,Object? parentId = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,Object? material = null,Object? warehouse = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? sheetCode = null,Object? companyId = null,Object? materialId = null,Object? warehouseId = null,Object? width = null,Object? height = null,Object? type = null,Object? status = null,Object? grainDirection = null,Object? parentId = freezed,Object? layoutManaged = null,Object? remainingAreas = null,Object? createdAt = freezed,Object? updatedAt = freezed,Object? material = null,Object? warehouse = null,}) {
   return _then(PhysicalSheetModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,sheetCode: null == sheetCode ? _self.sheetCode : sheetCode // ignore: cast_nullable_to_non_nullable
@@ -84,7 +84,9 @@ as double,type: null == type ? _self.type : type // ignore: cast_nullable_to_non
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,grainDirection: null == grainDirection ? _self.grainDirection : grainDirection // ignore: cast_nullable_to_non_nullable
 as String,parentId: freezed == parentId ? _self.parentId : parentId // ignore: cast_nullable_to_non_nullable
-as String?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as String?,layoutManaged: null == layoutManaged ? _self.layoutManaged : layoutManaged // ignore: cast_nullable_to_non_nullable
+as bool,remainingAreas: null == remainingAreas ? _self.remainingAreas : remainingAreas // ignore: cast_nullable_to_non_nullable
+as List<Map<String, dynamic>>,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,material: null == material ? _self.material : material // ignore: cast_nullable_to_non_nullable
 as PhysicalSheetMaterialModel,warehouse: null == warehouse ? _self.warehouse : warehouse // ignore: cast_nullable_to_non_nullable
@@ -191,10 +193,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String sheetCode,  String companyId,  String materialId,  String warehouseId,  double width,  double height,  String type,  String status,  String grainDirection,  String? parentId,  DateTime? createdAt,  DateTime? updatedAt,  PhysicalSheetMaterialModel material,  WarehouseModel warehouse)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String sheetCode,  String companyId,  String materialId,  String warehouseId,  double width,  double height,  String type,  String status,  String grainDirection,  String? parentId,  bool layoutManaged,  List<Map<String, dynamic>> remainingAreas,  DateTime? createdAt,  DateTime? updatedAt,  PhysicalSheetMaterialModel material,  WarehouseModel warehouse)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PhysicalSheetModel() when $default != null:
-return $default(_that.id,_that.sheetCode,_that.companyId,_that.materialId,_that.warehouseId,_that.width,_that.height,_that.type,_that.status,_that.grainDirection,_that.parentId,_that.createdAt,_that.updatedAt,_that.material,_that.warehouse);case _:
+return $default(_that.id,_that.sheetCode,_that.companyId,_that.materialId,_that.warehouseId,_that.width,_that.height,_that.type,_that.status,_that.grainDirection,_that.parentId,_that.layoutManaged,_that.remainingAreas,_that.createdAt,_that.updatedAt,_that.material,_that.warehouse);case _:
   return orElse();
 
 }
@@ -212,10 +214,10 @@ return $default(_that.id,_that.sheetCode,_that.companyId,_that.materialId,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String sheetCode,  String companyId,  String materialId,  String warehouseId,  double width,  double height,  String type,  String status,  String grainDirection,  String? parentId,  DateTime? createdAt,  DateTime? updatedAt,  PhysicalSheetMaterialModel material,  WarehouseModel warehouse)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String sheetCode,  String companyId,  String materialId,  String warehouseId,  double width,  double height,  String type,  String status,  String grainDirection,  String? parentId,  bool layoutManaged,  List<Map<String, dynamic>> remainingAreas,  DateTime? createdAt,  DateTime? updatedAt,  PhysicalSheetMaterialModel material,  WarehouseModel warehouse)  $default,) {final _that = this;
 switch (_that) {
 case _PhysicalSheetModel():
-return $default(_that.id,_that.sheetCode,_that.companyId,_that.materialId,_that.warehouseId,_that.width,_that.height,_that.type,_that.status,_that.grainDirection,_that.parentId,_that.createdAt,_that.updatedAt,_that.material,_that.warehouse);case _:
+return $default(_that.id,_that.sheetCode,_that.companyId,_that.materialId,_that.warehouseId,_that.width,_that.height,_that.type,_that.status,_that.grainDirection,_that.parentId,_that.layoutManaged,_that.remainingAreas,_that.createdAt,_that.updatedAt,_that.material,_that.warehouse);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -232,10 +234,10 @@ return $default(_that.id,_that.sheetCode,_that.companyId,_that.materialId,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String sheetCode,  String companyId,  String materialId,  String warehouseId,  double width,  double height,  String type,  String status,  String grainDirection,  String? parentId,  DateTime? createdAt,  DateTime? updatedAt,  PhysicalSheetMaterialModel material,  WarehouseModel warehouse)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String sheetCode,  String companyId,  String materialId,  String warehouseId,  double width,  double height,  String type,  String status,  String grainDirection,  String? parentId,  bool layoutManaged,  List<Map<String, dynamic>> remainingAreas,  DateTime? createdAt,  DateTime? updatedAt,  PhysicalSheetMaterialModel material,  WarehouseModel warehouse)?  $default,) {final _that = this;
 switch (_that) {
 case _PhysicalSheetModel() when $default != null:
-return $default(_that.id,_that.sheetCode,_that.companyId,_that.materialId,_that.warehouseId,_that.width,_that.height,_that.type,_that.status,_that.grainDirection,_that.parentId,_that.createdAt,_that.updatedAt,_that.material,_that.warehouse);case _:
+return $default(_that.id,_that.sheetCode,_that.companyId,_that.materialId,_that.warehouseId,_that.width,_that.height,_that.type,_that.status,_that.grainDirection,_that.parentId,_that.layoutManaged,_that.remainingAreas,_that.createdAt,_that.updatedAt,_that.material,_that.warehouse);case _:
   return null;
 
 }
@@ -247,7 +249,7 @@ return $default(_that.id,_that.sheetCode,_that.companyId,_that.materialId,_that.
 @JsonSerializable()
 
 class _PhysicalSheetModel implements PhysicalSheetModel {
-  const _PhysicalSheetModel({required this.id, required this.sheetCode, required this.companyId, required this.materialId, required this.warehouseId, required this.width, required this.height, required this.type, required this.status, required this.grainDirection, this.parentId, this.createdAt, this.updatedAt, required this.material, required this.warehouse});
+  const _PhysicalSheetModel({required this.id, required this.sheetCode, required this.companyId, required this.materialId, required this.warehouseId, required this.width, required this.height, required this.type, required this.status, required this.grainDirection, this.parentId, this.layoutManaged = false,  List<Map<String, dynamic>> remainingAreas = const [], this.createdAt, this.updatedAt, required this.material, required this.warehouse}): _remainingAreas = remainingAreas;
   factory _PhysicalSheetModel.fromJson(Map<String, dynamic> json) => _$PhysicalSheetModelFromJson(json);
 
 @override final  String id;
@@ -261,6 +263,14 @@ class _PhysicalSheetModel implements PhysicalSheetModel {
 @override final  String status;
 @override final  String grainDirection;
 @override final  String? parentId;
+@override@JsonKey() final  bool layoutManaged;
+ final  List<Map<String, dynamic>> _remainingAreas;
+@override@JsonKey() List<Map<String, dynamic>> get remainingAreas {
+  if (_remainingAreas is EqualUnmodifiableListView) return _remainingAreas;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_remainingAreas);
+}
+
 @override final  DateTime? createdAt;
 @override final  DateTime? updatedAt;
 @override final  PhysicalSheetMaterialModel material;
@@ -279,18 +289,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PhysicalSheetModel&&(identical(other.id, id) || other.id == id)&&(identical(other.sheetCode, sheetCode) || other.sheetCode == sheetCode)&&(identical(other.companyId, companyId) || other.companyId == companyId)&&(identical(other.materialId, materialId) || other.materialId == materialId)&&(identical(other.warehouseId, warehouseId) || other.warehouseId == warehouseId)&&(identical(other.width, width) || other.width == width)&&(identical(other.height, height) || other.height == height)&&(identical(other.type, type) || other.type == type)&&(identical(other.status, status) || other.status == status)&&(identical(other.grainDirection, grainDirection) || other.grainDirection == grainDirection)&&(identical(other.parentId, parentId) || other.parentId == parentId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.material, material) || other.material == material)&&(identical(other.warehouse, warehouse) || other.warehouse == warehouse));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PhysicalSheetModel&&(identical(other.id, id) || other.id == id)&&(identical(other.sheetCode, sheetCode) || other.sheetCode == sheetCode)&&(identical(other.companyId, companyId) || other.companyId == companyId)&&(identical(other.materialId, materialId) || other.materialId == materialId)&&(identical(other.warehouseId, warehouseId) || other.warehouseId == warehouseId)&&(identical(other.width, width) || other.width == width)&&(identical(other.height, height) || other.height == height)&&(identical(other.type, type) || other.type == type)&&(identical(other.status, status) || other.status == status)&&(identical(other.grainDirection, grainDirection) || other.grainDirection == grainDirection)&&(identical(other.parentId, parentId) || other.parentId == parentId)&&(identical(other.layoutManaged, layoutManaged) || other.layoutManaged == layoutManaged)&&const DeepCollectionEquality().equals(other.remainingAreas, _remainingAreas)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.material, material) || other.material == material)&&(identical(other.warehouse, warehouse) || other.warehouse == warehouse));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,sheetCode,companyId,materialId,warehouseId,width,height,type,status,grainDirection,parentId,createdAt,updatedAt,material,warehouse);
+    return Object.hash(runtimeType,id,sheetCode,companyId,materialId,warehouseId,width,height,type,status,grainDirection,parentId,layoutManaged,const DeepCollectionEquality().hash(_remainingAreas),createdAt,updatedAt,material,warehouse);
 }
 
 @override
 String toString() {
-    return 'PhysicalSheetModel(id: $id, sheetCode: $sheetCode, companyId: $companyId, materialId: $materialId, warehouseId: $warehouseId, width: $width, height: $height, type: $type, status: $status, grainDirection: $grainDirection, parentId: $parentId, createdAt: $createdAt, updatedAt: $updatedAt, material: $material, warehouse: $warehouse)';
+    return 'PhysicalSheetModel(id: $id, sheetCode: $sheetCode, companyId: $companyId, materialId: $materialId, warehouseId: $warehouseId, width: $width, height: $height, type: $type, status: $status, grainDirection: $grainDirection, parentId: $parentId, layoutManaged: $layoutManaged, remainingAreas: $remainingAreas, createdAt: $createdAt, updatedAt: $updatedAt, material: $material, warehouse: $warehouse)';
 }
 
 
@@ -301,7 +311,7 @@ abstract mixin class _$PhysicalSheetModelCopyWith<$Res> implements $PhysicalShee
   factory _$PhysicalSheetModelCopyWith(_PhysicalSheetModel value, $Res Function(_PhysicalSheetModel) _then) = __$PhysicalSheetModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String sheetCode, String companyId, String materialId, String warehouseId, double width, double height, String type, String status, String grainDirection, String? parentId, DateTime? createdAt, DateTime? updatedAt, PhysicalSheetMaterialModel material, WarehouseModel warehouse
+ String id, String sheetCode, String companyId, String materialId, String warehouseId, double width, double height, String type, String status, String grainDirection, String? parentId, bool layoutManaged, List<Map<String, dynamic>> remainingAreas, DateTime? createdAt, DateTime? updatedAt, PhysicalSheetMaterialModel material, WarehouseModel warehouse
 });
 
 
@@ -318,7 +328,7 @@ class __$PhysicalSheetModelCopyWithImpl<$Res>
 
 /// Create a copy of PhysicalSheetModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? sheetCode = null,Object? companyId = null,Object? materialId = null,Object? warehouseId = null,Object? width = null,Object? height = null,Object? type = null,Object? status = null,Object? grainDirection = null,Object? parentId = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,Object? material = null,Object? warehouse = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? sheetCode = null,Object? companyId = null,Object? materialId = null,Object? warehouseId = null,Object? width = null,Object? height = null,Object? type = null,Object? status = null,Object? grainDirection = null,Object? parentId = freezed,Object? layoutManaged = null,Object? remainingAreas = null,Object? createdAt = freezed,Object? updatedAt = freezed,Object? material = null,Object? warehouse = null,}) {
   return _then(_PhysicalSheetModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,sheetCode: null == sheetCode ? _self.sheetCode : sheetCode // ignore: cast_nullable_to_non_nullable
@@ -331,7 +341,9 @@ as double,type: null == type ? _self.type : type // ignore: cast_nullable_to_non
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,grainDirection: null == grainDirection ? _self.grainDirection : grainDirection // ignore: cast_nullable_to_non_nullable
 as String,parentId: freezed == parentId ? _self.parentId : parentId // ignore: cast_nullable_to_non_nullable
-as String?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as String?,layoutManaged: null == layoutManaged ? _self.layoutManaged : layoutManaged // ignore: cast_nullable_to_non_nullable
+as bool,remainingAreas: null == remainingAreas ? _self._remainingAreas : remainingAreas // ignore: cast_nullable_to_non_nullable
+as List<Map<String, dynamic>>,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,material: null == material ? _self.material : material // ignore: cast_nullable_to_non_nullable
 as PhysicalSheetMaterialModel,warehouse: null == warehouse ? _self.warehouse : warehouse // ignore: cast_nullable_to_non_nullable

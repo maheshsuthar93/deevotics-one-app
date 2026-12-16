@@ -140,7 +140,10 @@ class _InventoryTransactionsPageState
                                 TableValue(label: t.warehouse?.name ?? ''),
                               ),
                               DataCell(
-                                TableValue(label: t.quantityChange.toString()),
+                                TableValue(
+                                  label:
+                                      '${t.quantityChange} ${t.hardware?.unit ?? t.material?.unit ?? ''}',
+                                ),
                               ),
                               DataCell(
                                 SizedBox(

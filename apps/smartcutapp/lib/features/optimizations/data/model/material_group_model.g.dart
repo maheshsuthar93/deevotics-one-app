@@ -38,7 +38,7 @@ _MaterialModel _$MaterialModelFromJson(Map<String, dynamic> json) =>
       name: json['name'] as String,
       code: json['code'] as String,
       type: json['type'] as String,
-      thickness: (json['thickness'] as num).toInt(),
+      thickness: (json['thickness'] as num).toDouble(),
       unit: json['unit'] as String,
     );
 

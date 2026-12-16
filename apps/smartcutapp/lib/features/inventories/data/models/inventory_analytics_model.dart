@@ -1,3 +1,4 @@
+import 'package:deevotics_one/core/util/stock_quantity.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'inventory_analytics_model.freezed.dart';
@@ -10,9 +11,9 @@ abstract class InventoryAnalyticsModel with _$InventoryAnalyticsModel {
     required int total,
     required int materialCount,
     required int hardwareCount,
-    required int onHand,
-    required int reserved,
-    required int available,
+    @JsonKey(fromJson: stockQuantity) required double onHand,
+    @JsonKey(fromJson: stockQuantity) required double reserved,
+    @JsonKey(fromJson: stockQuantity) required double available,
   }) = _InventoryAnalyticsModel;
 
   factory InventoryAnalyticsModel.fromJson(Map<String, dynamic> json) =>

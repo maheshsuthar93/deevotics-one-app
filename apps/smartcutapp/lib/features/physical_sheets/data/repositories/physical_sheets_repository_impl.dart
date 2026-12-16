@@ -18,8 +18,16 @@ class PhysicalSheetsRepositoryImpl implements PhysicalSheetsRepository {
     required int page,
     required int limit,
     String? search,
+    String? warehouseId,
+    String? type,
   }) => safeCall(
-    () => remote.getSheets(page: page, limit: limit, search: search),
+    () => remote.getSheets(
+      page: page,
+      limit: limit,
+      warehouseId: warehouseId,
+      type: type,
+      search: search,
+    ),
   );
 
   @override
@@ -47,5 +55,6 @@ class PhysicalSheetsRepositoryImpl implements PhysicalSheetsRepository {
   Future<Either<Failure, ApiResponse>> transfer(
     String id,
     String warehouseId,
-  ) => safeCall(() => remote.transfer(id, warehouseId));
+    String sourceWarehouseId,
+  ) => safeCall(() => remote.transfer(id, warehouseId, sourceWarehouseId));
 }

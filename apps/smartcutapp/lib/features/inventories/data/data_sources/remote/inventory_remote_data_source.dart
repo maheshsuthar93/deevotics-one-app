@@ -15,6 +15,7 @@ abstract class InventoryRemoteDataSource {
     required String? materialId,
     required String? hardwareId,
     required String warehouseId,
+    String? destinationWarehouseId,
     required num quantityChange,
     required String transactionType,
     String? notes,

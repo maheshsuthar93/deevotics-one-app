@@ -20,6 +20,8 @@ abstract class LayoutViewRemoteDataSource {
 
   Future<ApiResponse> cancelOptimizationLayout({required String layoutId});
 
+  Future<ApiResponse> startOptimizationProduction({required String layoutId});
+
   Future<ApiResponse> completeOptimizationProduction({
     required String layoutId,
   });

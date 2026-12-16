@@ -15,6 +15,7 @@ abstract class InventoryRepository {
     required String? materialId,
     required String? hardwareId,
     required String warehouseId,
+    String? destinationWarehouseId,
     required num quantityChange,
     required String transactionType,
     String? notes,

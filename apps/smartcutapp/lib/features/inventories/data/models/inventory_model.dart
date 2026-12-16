@@ -1,3 +1,4 @@
+import 'package:deevotics_one/core/util/stock_quantity.dart';
 import 'package:deevotics_one/features/inventories/data/models/inventory_material_model.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -13,9 +14,14 @@ abstract class InventoryModel with _$InventoryModel {
     required String id,
     String? materialId,
     String? hardwareId,
-    required int available,
-    required int onHand,
-    required int reserved,
+    @JsonKey(fromJson: stockQuantity) required double available,
+    @JsonKey(fromJson: stockQuantity) required double onHand,
+    @JsonKey(fromJson: stockQuantity) required double reserved,
+    @JsonKey(fromJson: stockQuantity) @Default(0) double minStock,
+    @JsonKey(fromJson: stockQuantity) @Default(0) double offcutAreaSqm,
+    @Default(0) int fullSheetCount,
+    @Default(0) int offcutCount,
+    @Default(false) bool lowStock,
     required WarehouseModel warehouse,
     InventoryMaterialModel? material,
     InventoryHardwareModel? hardware,

@@ -313,7 +313,7 @@ $MaterialModelCopyWith<$Res> get material {
 /// @nodoc
 mixin _$MaterialModel {
 
- String get id; String get name; String get code; String get type; int get thickness; String get unit;
+ String get id; String get name; String get code; String get type; double get thickness; String get unit;
 /// Create a copy of MaterialModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -351,7 +351,7 @@ abstract mixin class $MaterialModelCopyWith<$Res>  {
   factory $MaterialModelCopyWith(MaterialModel value, $Res Function(MaterialModel) _then) = _$MaterialModelCopyWithImpl;
 @useResult
 $Res call({
- String id, String name, String code, String type, int thickness, String unit
+ String id, String name, String code, String type, double thickness, String unit
 });
 
 
@@ -375,7 +375,7 @@ as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non
 as String,code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as String,thickness: null == thickness ? _self.thickness : thickness // ignore: cast_nullable_to_non_nullable
-as int,unit: null == unit ? _self.unit : unit // ignore: cast_nullable_to_non_nullable
+as double,unit: null == unit ? _self.unit : unit // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -461,7 +461,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String code,  String type,  int thickness,  String unit)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String code,  String type,  double thickness,  String unit)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _MaterialModel() when $default != null:
 return $default(_that.id,_that.name,_that.code,_that.type,_that.thickness,_that.unit);case _:
@@ -482,7 +482,7 @@ return $default(_that.id,_that.name,_that.code,_that.type,_that.thickness,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String code,  String type,  int thickness,  String unit)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String code,  String type,  double thickness,  String unit)  $default,) {final _that = this;
 switch (_that) {
 case _MaterialModel():
 return $default(_that.id,_that.name,_that.code,_that.type,_that.thickness,_that.unit);case _:
@@ -502,7 +502,7 @@ return $default(_that.id,_that.name,_that.code,_that.type,_that.thickness,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String code,  String type,  int thickness,  String unit)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String code,  String type,  double thickness,  String unit)?  $default,) {final _that = this;
 switch (_that) {
 case _MaterialModel() when $default != null:
 return $default(_that.id,_that.name,_that.code,_that.type,_that.thickness,_that.unit);case _:
@@ -524,7 +524,7 @@ class _MaterialModel implements MaterialModel {
 @override final  String name;
 @override final  String code;
 @override final  String type;
-@override final  int thickness;
+@override final  double thickness;
 @override final  String unit;
 
 /// Create a copy of MaterialModel
@@ -562,7 +562,7 @@ abstract mixin class _$MaterialModelCopyWith<$Res> implements $MaterialModelCopy
   factory _$MaterialModelCopyWith(_MaterialModel value, $Res Function(_MaterialModel) _then) = __$MaterialModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String name, String code, String type, int thickness, String unit
+ String id, String name, String code, String type, double thickness, String unit
 });
 
 
@@ -586,7 +586,7 @@ as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non
 as String,code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as String,thickness: null == thickness ? _self.thickness : thickness // ignore: cast_nullable_to_non_nullable
-as int,unit: null == unit ? _self.unit : unit // ignore: cast_nullable_to_non_nullable
+as double,unit: null == unit ? _self.unit : unit // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }

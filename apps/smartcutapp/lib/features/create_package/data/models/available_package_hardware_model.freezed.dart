@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AvailablePackageHardwareModel {
 
- String get id; String get code; String get name; String get type; String get unit; int get availableStock; String? get brand; String? get finish; String? get specification;
+ String get id; String get code; String get name; String get type; String get unit;@JsonKey(fromJson: stockQuantity) double get availableStock; String? get brand; String? get finish; String? get specification;
 /// Create a copy of AvailablePackageHardwareModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -54,7 +54,7 @@ abstract mixin class $AvailablePackageHardwareModelCopyWith<$Res>  {
   factory $AvailablePackageHardwareModelCopyWith(AvailablePackageHardwareModel value, $Res Function(AvailablePackageHardwareModel) _then) = _$AvailablePackageHardwareModelCopyWithImpl;
 @useResult
 $Res call({
- String id, String code, String name, String type, String unit, int availableStock, String? brand, String? finish, String? specification
+ String id, String code, String name, String type, String unit,@JsonKey(fromJson: stockQuantity) double availableStock, String? brand, String? finish, String? specification
 });
 
 
@@ -79,7 +79,7 @@ as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as String,unit: null == unit ? _self.unit : unit // ignore: cast_nullable_to_non_nullable
 as String,availableStock: null == availableStock ? _self.availableStock : availableStock // ignore: cast_nullable_to_non_nullable
-as int,brand: freezed == brand ? _self.brand : brand // ignore: cast_nullable_to_non_nullable
+as double,brand: freezed == brand ? _self.brand : brand // ignore: cast_nullable_to_non_nullable
 as String?,finish: freezed == finish ? _self.finish : finish // ignore: cast_nullable_to_non_nullable
 as String?,specification: freezed == specification ? _self.specification : specification // ignore: cast_nullable_to_non_nullable
 as String?,
@@ -167,7 +167,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String code,  String name,  String type,  String unit,  int availableStock,  String? brand,  String? finish,  String? specification)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String code,  String name,  String type,  String unit, @JsonKey(fromJson: stockQuantity)  double availableStock,  String? brand,  String? finish,  String? specification)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AvailablePackageHardwareModel() when $default != null:
 return $default(_that.id,_that.code,_that.name,_that.type,_that.unit,_that.availableStock,_that.brand,_that.finish,_that.specification);case _:
@@ -188,7 +188,7 @@ return $default(_that.id,_that.code,_that.name,_that.type,_that.unit,_that.avail
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String code,  String name,  String type,  String unit,  int availableStock,  String? brand,  String? finish,  String? specification)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String code,  String name,  String type,  String unit, @JsonKey(fromJson: stockQuantity)  double availableStock,  String? brand,  String? finish,  String? specification)  $default,) {final _that = this;
 switch (_that) {
 case _AvailablePackageHardwareModel():
 return $default(_that.id,_that.code,_that.name,_that.type,_that.unit,_that.availableStock,_that.brand,_that.finish,_that.specification);case _:
@@ -208,7 +208,7 @@ return $default(_that.id,_that.code,_that.name,_that.type,_that.unit,_that.avail
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String code,  String name,  String type,  String unit,  int availableStock,  String? brand,  String? finish,  String? specification)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String code,  String name,  String type,  String unit, @JsonKey(fromJson: stockQuantity)  double availableStock,  String? brand,  String? finish,  String? specification)?  $default,) {final _that = this;
 switch (_that) {
 case _AvailablePackageHardwareModel() when $default != null:
 return $default(_that.id,_that.code,_that.name,_that.type,_that.unit,_that.availableStock,_that.brand,_that.finish,_that.specification);case _:
@@ -223,7 +223,7 @@ return $default(_that.id,_that.code,_that.name,_that.type,_that.unit,_that.avail
 @JsonSerializable()
 
 class _AvailablePackageHardwareModel implements AvailablePackageHardwareModel {
-  const _AvailablePackageHardwareModel({required this.id, required this.code, required this.name, required this.type, required this.unit, this.availableStock = 0, this.brand, this.finish, this.specification});
+  const _AvailablePackageHardwareModel({required this.id, required this.code, required this.name, required this.type, required this.unit, @JsonKey(fromJson: stockQuantity) this.availableStock = 0, this.brand, this.finish, this.specification});
   factory _AvailablePackageHardwareModel.fromJson(Map<String, dynamic> json) => _$AvailablePackageHardwareModelFromJson(json);
 
 @override final  String id;
@@ -231,7 +231,7 @@ class _AvailablePackageHardwareModel implements AvailablePackageHardwareModel {
 @override final  String name;
 @override final  String type;
 @override final  String unit;
-@override@JsonKey() final  int availableStock;
+@override@JsonKey(fromJson: stockQuantity) final  double availableStock;
 @override final  String? brand;
 @override final  String? finish;
 @override final  String? specification;
@@ -271,7 +271,7 @@ abstract mixin class _$AvailablePackageHardwareModelCopyWith<$Res> implements $A
   factory _$AvailablePackageHardwareModelCopyWith(_AvailablePackageHardwareModel value, $Res Function(_AvailablePackageHardwareModel) _then) = __$AvailablePackageHardwareModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String code, String name, String type, String unit, int availableStock, String? brand, String? finish, String? specification
+ String id, String code, String name, String type, String unit,@JsonKey(fromJson: stockQuantity) double availableStock, String? brand, String? finish, String? specification
 });
 
 
@@ -296,7 +296,7 @@ as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as String,unit: null == unit ? _self.unit : unit // ignore: cast_nullable_to_non_nullable
 as String,availableStock: null == availableStock ? _self.availableStock : availableStock // ignore: cast_nullable_to_non_nullable
-as int,brand: freezed == brand ? _self.brand : brand // ignore: cast_nullable_to_non_nullable
+as double,brand: freezed == brand ? _self.brand : brand // ignore: cast_nullable_to_non_nullable
 as String?,finish: freezed == finish ? _self.finish : finish // ignore: cast_nullable_to_non_nullable
 as String?,specification: freezed == specification ? _self.specification : specification // ignore: cast_nullable_to_non_nullable
 as String?,

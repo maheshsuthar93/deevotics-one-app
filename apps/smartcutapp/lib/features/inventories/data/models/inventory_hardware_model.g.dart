@@ -11,8 +11,13 @@ _InventoryHardwareModel _$InventoryHardwareModelFromJson(
 ) => _InventoryHardwareModel(
   id: json['id'] as String,
   name: json['name'] as String,
+  unit: json['unit'] as String?,
 );
 
 Map<String, dynamic> _$InventoryHardwareModelToJson(
   _InventoryHardwareModel instance,
-) => <String, dynamic>{'id': instance.id, 'name': instance.name};
+) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+  'unit': instance.unit,
+};

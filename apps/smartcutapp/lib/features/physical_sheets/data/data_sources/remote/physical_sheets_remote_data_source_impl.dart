@@ -40,6 +40,8 @@ class PhysicalSheetsRemoteDataSourceImpl
     required int page,
     required int limit,
     String? search,
+    String? warehouseId,
+    String? type,
   }) async {
     try {
       final response = await api.get(
@@ -47,6 +49,8 @@ class PhysicalSheetsRemoteDataSourceImpl
         queryParameters: {
           'page': page,
           'limit': limit,
+          'warehouseId': ?warehouseId,
+          'type': ?type,
           if (search?.isNotEmpty == true) 'search': search,
         },
       );
@@ -113,10 +117,17 @@ class PhysicalSheetsRemoteDataSourceImpl
       _mutate(() => api.post('/api/sheets/$id/$action', data: const {}));
 
   @override
-  Future<ApiResponse> transfer(String id, String warehouseId) => _mutate(
+  Future<ApiResponse> transfer(
+    String id,
+    String warehouseId,
+    String sourceWarehouseId,
+  ) => _mutate(
     () => api.post(
       '/api/sheets/$id/transfer',
-      data: {'warehouseId': warehouseId},
+      data: {
+        'warehouseId': warehouseId,
+        'sourceWarehouseId': sourceWarehouseId,
+      },
     ),
   );
 }

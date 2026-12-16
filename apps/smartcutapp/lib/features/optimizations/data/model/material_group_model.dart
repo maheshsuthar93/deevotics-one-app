@@ -25,7 +25,7 @@ abstract class MaterialModel with _$MaterialModel {
     required String name,
     required String code,
     required String type,
-    required int thickness,
+    required double thickness,
     required String unit,
   }) = _MaterialModel;
 

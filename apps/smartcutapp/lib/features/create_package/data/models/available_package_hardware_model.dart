@@ -1,3 +1,4 @@
+import 'package:deevotics_one/core/util/stock_quantity.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'available_package_hardware_model.freezed.dart';
@@ -12,7 +13,7 @@ abstract class AvailablePackageHardwareModel
     required String name,
     required String type,
     required String unit,
-    @Default(0) int availableStock,
+    @JsonKey(fromJson: stockQuantity) @Default(0) double availableStock,
     String? brand,
     String? finish,
     String? specification,

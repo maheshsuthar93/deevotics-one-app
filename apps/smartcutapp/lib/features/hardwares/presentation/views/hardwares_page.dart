@@ -9,7 +9,7 @@ import 'package:deevotics_one/features/hardwares/presentation/viewmodels/hardwar
 import 'package:deevotics_one/features/warehouses/data/models/warehouse_model.dart';
 import 'package:deevotics_one/shared/shared.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:deevotics_one/core/util/stock_quantity.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:provider/provider.dart';
 
@@ -21,6 +21,14 @@ const _hardwareTypes = <(String, String)>[
   ('SCREW', 'Screw'),
   ('CONNECTOR', 'Connector'),
   ('GAS_SPRING', 'Gas spring'),
+  ('DRAWER_SYSTEM', 'Drawer system'),
+  ('SLIDING_SYSTEM', 'Sliding system'),
+  ('LEG', 'Leg'),
+  ('BRACKET', 'Bracket'),
+  ('EDGE_BAND', 'Edge band'),
+  ('ADHESIVE', 'Adhesive'),
+  ('FASTENER', 'Fastener'),
+  ('ACCESSORY', 'Accessory'),
   ('OTHER', 'Other'),
 ];
 
@@ -385,6 +393,7 @@ class _HardwareFormDialog extends StatefulWidget {
 
 class _HardwareFormDialogState extends State<_HardwareFormDialog> {
   final _formKey = GlobalKey<FormState>();
+  late final Map<String, TextEditingController> _attributes;
   late final TextEditingController _nameController;
   late final TextEditingController _brandController;
   late final TextEditingController _finishController;
@@ -404,6 +413,12 @@ class _HardwareFormDialogState extends State<_HardwareFormDialog> {
   void initState() {
     super.initState();
     final hardware = widget.hardware;
+    _attributes = {
+      'modelNumber': TextEditingController(
+        text: hardware?.modelNumber?.toString() ?? '',
+      ),
+      'size': TextEditingController(text: hardware?.size?.toString() ?? ''),
+    };
     _nameController = TextEditingController(text: hardware?.name ?? '');
     _brandController = TextEditingController(text: hardware?.brand ?? '');
     _finishController = TextEditingController(text: hardware?.finish ?? '');
@@ -424,6 +439,9 @@ class _HardwareFormDialogState extends State<_HardwareFormDialog> {
 
   @override
   void dispose() {
+    for (final c in _attributes.values) {
+      c.dispose();
+    }
     _nameController.dispose();
     _brandController.dispose();
     _finishController.dispose();
@@ -491,6 +509,19 @@ class _HardwareFormDialogState extends State<_HardwareFormDialog> {
                               ],
                               const SizedBox(height: 16),
                               _statusField(),
+                              _twoFields(
+                                TextFormFieldWidget(
+                                  controller: _attributes['modelNumber']!,
+                                  labelText: 'Model number',
+                                  hintText: 'Optional',
+                                ),
+                                TextFormFieldWidget(
+                                  controller: _attributes['size']!,
+                                  labelText: 'Size',
+                                  hintText: 'Optional',
+                                ),
+                              ),
+                              const SizedBox(height: 16),
                               _specificationField(),
                               if (!_isEditing && widget.warehouses.isEmpty)
                                 Align(
@@ -610,10 +641,10 @@ class _HardwareFormDialogState extends State<_HardwareFormDialog> {
     controller: _minimumStockController,
     labelText: 'Minimum stock',
     hintText: '0',
-    keyboardType: TextInputType.number,
-    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-    validator: (value) => int.tryParse(value ?? '') == null
-        ? 'Enter a non-negative whole number.'
+    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+    validator: (value) =>
+        !validStockQuantity(value ?? '', _unit, allowZero: true)
+        ? 'Enter a valid minimum for this unit.'
         : null,
   );
 
@@ -621,13 +652,11 @@ class _HardwareFormDialogState extends State<_HardwareFormDialog> {
     controller: _quantityController,
     labelText: 'Starting quantity',
     hintText: '1',
-    keyboardType: TextInputType.number,
-    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+    keyboardType: const TextInputType.numberWithOptions(decimal: true),
     isRequired: true,
     validator: (value) {
-      final quantity = int.tryParse(value ?? '');
-      return quantity == null || quantity < 1
-          ? 'Enter a positive whole number.'
+      return !validStockQuantity(value ?? '', _unit)
+          ? 'Enter a positive quantity for this unit.'
           : null;
     },
   );
@@ -718,16 +747,23 @@ class _HardwareFormDialogState extends State<_HardwareFormDialog> {
     });
     final data = <String, dynamic>{
       'name': _nameController.text.trim(),
+      for (final field in _attributes.entries)
+        field.key: field.key.startsWith('default')
+            ? double.tryParse(field.value.text.trim())
+            : field.value.text.trim().isEmpty
+            ? null
+            : field.value.text.trim(),
       'type': _type,
       'unit': _unit,
       'brand': _brandController.text.trim(),
       'finish': _finishController.text.trim(),
       'specification': _specificationController.text.trim(),
-      'minStock': int.parse(_minimumStockController.text),
+      'minStock': double.parse(_minimumStockController.text),
       'isActive': _isActive,
       if (!_isEditing) ...{
         'warehouseId': _warehouseId,
-        'quantity': int.parse(_quantityController.text),
+        'quantity': double.parse(_quantityController.text),
+        'referenceId': stockReference(),
       },
     };
     final error = await widget.onSave(data);
@@ -752,4 +788,4 @@ String _labelFor(List<(String, String)> options, String value) {
 
 String _formatQuantity(double quantity) => quantity == quantity.roundToDouble()
     ? quantity.toStringAsFixed(0)
-    : quantity.toStringAsFixed(2);
+    : quantity.toStringAsFixed(3);

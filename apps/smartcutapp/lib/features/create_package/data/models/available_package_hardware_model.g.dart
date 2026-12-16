@@ -14,7 +14,9 @@ _AvailablePackageHardwareModel _$AvailablePackageHardwareModelFromJson(
   name: json['name'] as String,
   type: json['type'] as String,
   unit: json['unit'] as String,
-  availableStock: (json['availableStock'] as num?)?.toInt() ?? 0,
+  availableStock: json['availableStock'] == null
+      ? 0
+      : stockQuantity(json['availableStock']),
   brand: json['brand'] as String?,
   finish: json['finish'] as String?,
   specification: json['specification'] as String?,

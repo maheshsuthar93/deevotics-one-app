@@ -9,8 +9,8 @@ part of 'selected_piece_model.dart';
 _SelectedPieceModel _$SelectedPieceModelFromJson(Map<String, dynamic> json) =>
     _SelectedPieceModel(
       id: json['id'] as String,
-      width: (json['width'] as num).toInt(),
-      height: (json['height'] as num).toInt(),
+      width: (json['width'] as num).toDouble(),
+      height: (json['height'] as num).toDouble(),
       pieceCode: json['pieceCode'] as String?,
       partName: json['partName'] as String?,
       materialName: json['materialName'] as String?,
@@ -19,7 +19,7 @@ _SelectedPieceModel _$SelectedPieceModelFromJson(Map<String, dynamic> json) =>
       edgeBandBottom: (json['edgeBandBottom'] as num?)?.toDouble(),
       edgeBandLeft: (json['edgeBandLeft'] as num?)?.toDouble(),
       edgeBandRight: (json['edgeBandRight'] as num?)?.toDouble(),
-      thickness: (json['thickness'] as num).toInt(),
+      thickness: (json['thickness'] as num).toDouble(),
       part: PieceRules.fromJson(json['part'] as Map<String, dynamic>),
       createdAt: json['createdAt'] as String,
       updatedAt: json['updatedAt'] as String,

@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$InventoryModel {
 
- String get id; String? get materialId; String? get hardwareId; int get available; int get onHand; int get reserved; WarehouseModel get warehouse; InventoryMaterialModel? get material; InventoryHardwareModel? get hardware; DateTime? get createdAt; DateTime? get updatedAt;
+ String get id; String? get materialId; String? get hardwareId;@JsonKey(fromJson: stockQuantity) double get available;@JsonKey(fromJson: stockQuantity) double get onHand;@JsonKey(fromJson: stockQuantity) double get reserved;@JsonKey(fromJson: stockQuantity) double get minStock;@JsonKey(fromJson: stockQuantity) double get offcutAreaSqm; int get fullSheetCount; int get offcutCount; bool get lowStock; WarehouseModel get warehouse; InventoryMaterialModel? get material; InventoryHardwareModel? get hardware; DateTime? get createdAt; DateTime? get updatedAt;
 /// Create a copy of InventoryModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $InventoryModelCopyWith<InventoryModel> get copyWith => _$InventoryModelCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as InventoryModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.materialId, _this.materialId) || other.materialId == _this.materialId)&&(identical(other.hardwareId, _this.hardwareId) || other.hardwareId == _this.hardwareId)&&(identical(other.available, _this.available) || other.available == _this.available)&&(identical(other.onHand, _this.onHand) || other.onHand == _this.onHand)&&(identical(other.reserved, _this.reserved) || other.reserved == _this.reserved)&&(identical(other.warehouse, _this.warehouse) || other.warehouse == _this.warehouse)&&(identical(other.material, _this.material) || other.material == _this.material)&&(identical(other.hardware, _this.hardware) || other.hardware == _this.hardware)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.materialId, _this.materialId) || other.materialId == _this.materialId)&&(identical(other.hardwareId, _this.hardwareId) || other.hardwareId == _this.hardwareId)&&(identical(other.available, _this.available) || other.available == _this.available)&&(identical(other.onHand, _this.onHand) || other.onHand == _this.onHand)&&(identical(other.reserved, _this.reserved) || other.reserved == _this.reserved)&&(identical(other.minStock, _this.minStock) || other.minStock == _this.minStock)&&(identical(other.offcutAreaSqm, _this.offcutAreaSqm) || other.offcutAreaSqm == _this.offcutAreaSqm)&&(identical(other.fullSheetCount, _this.fullSheetCount) || other.fullSheetCount == _this.fullSheetCount)&&(identical(other.offcutCount, _this.offcutCount) || other.offcutCount == _this.offcutCount)&&(identical(other.lowStock, _this.lowStock) || other.lowStock == _this.lowStock)&&(identical(other.warehouse, _this.warehouse) || other.warehouse == _this.warehouse)&&(identical(other.material, _this.material) || other.material == _this.material)&&(identical(other.hardware, _this.hardware) || other.hardware == _this.hardware)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as InventoryModel;
-  return Object.hash(runtimeType,_this.id,_this.materialId,_this.hardwareId,_this.available,_this.onHand,_this.reserved,_this.warehouse,_this.material,_this.hardware,_this.createdAt,_this.updatedAt);
+  return Object.hash(runtimeType,_this.id,_this.materialId,_this.hardwareId,_this.available,_this.onHand,_this.reserved,_this.minStock,_this.offcutAreaSqm,_this.fullSheetCount,_this.offcutCount,_this.lowStock,_this.warehouse,_this.material,_this.hardware,_this.createdAt,_this.updatedAt);
 }
 
 @override
 String toString() {
   final _this = this as InventoryModel;
-  return 'InventoryModel(id: ${_this.id}, materialId: ${_this.materialId}, hardwareId: ${_this.hardwareId}, available: ${_this.available}, onHand: ${_this.onHand}, reserved: ${_this.reserved}, warehouse: ${_this.warehouse}, material: ${_this.material}, hardware: ${_this.hardware}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt})';
+  return 'InventoryModel(id: ${_this.id}, materialId: ${_this.materialId}, hardwareId: ${_this.hardwareId}, available: ${_this.available}, onHand: ${_this.onHand}, reserved: ${_this.reserved}, minStock: ${_this.minStock}, offcutAreaSqm: ${_this.offcutAreaSqm}, fullSheetCount: ${_this.fullSheetCount}, offcutCount: ${_this.offcutCount}, lowStock: ${_this.lowStock}, warehouse: ${_this.warehouse}, material: ${_this.material}, hardware: ${_this.hardware}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $InventoryModelCopyWith<$Res>  {
   factory $InventoryModelCopyWith(InventoryModel value, $Res Function(InventoryModel) _then) = _$InventoryModelCopyWithImpl;
 @useResult
 $Res call({
- String id, String? materialId, String? hardwareId, int available, int onHand, int reserved, WarehouseModel warehouse, InventoryMaterialModel? material, InventoryHardwareModel? hardware, DateTime? createdAt, DateTime? updatedAt
+ String id, String? materialId, String? hardwareId,@JsonKey(fromJson: stockQuantity) double available,@JsonKey(fromJson: stockQuantity) double onHand,@JsonKey(fromJson: stockQuantity) double reserved,@JsonKey(fromJson: stockQuantity) double minStock,@JsonKey(fromJson: stockQuantity) double offcutAreaSqm, int fullSheetCount, int offcutCount, bool lowStock, WarehouseModel warehouse, InventoryMaterialModel? material, InventoryHardwareModel? hardware, DateTime? createdAt, DateTime? updatedAt
 });
 
 
@@ -71,15 +71,20 @@ class _$InventoryModelCopyWithImpl<$Res>
 
 /// Create a copy of InventoryModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? materialId = freezed,Object? hardwareId = freezed,Object? available = null,Object? onHand = null,Object? reserved = null,Object? warehouse = null,Object? material = freezed,Object? hardware = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? materialId = freezed,Object? hardwareId = freezed,Object? available = null,Object? onHand = null,Object? reserved = null,Object? minStock = null,Object? offcutAreaSqm = null,Object? fullSheetCount = null,Object? offcutCount = null,Object? lowStock = null,Object? warehouse = null,Object? material = freezed,Object? hardware = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
   return _then(InventoryModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,materialId: freezed == materialId ? _self.materialId : materialId // ignore: cast_nullable_to_non_nullable
 as String?,hardwareId: freezed == hardwareId ? _self.hardwareId : hardwareId // ignore: cast_nullable_to_non_nullable
 as String?,available: null == available ? _self.available : available // ignore: cast_nullable_to_non_nullable
-as int,onHand: null == onHand ? _self.onHand : onHand // ignore: cast_nullable_to_non_nullable
-as int,reserved: null == reserved ? _self.reserved : reserved // ignore: cast_nullable_to_non_nullable
-as int,warehouse: null == warehouse ? _self.warehouse : warehouse // ignore: cast_nullable_to_non_nullable
+as double,onHand: null == onHand ? _self.onHand : onHand // ignore: cast_nullable_to_non_nullable
+as double,reserved: null == reserved ? _self.reserved : reserved // ignore: cast_nullable_to_non_nullable
+as double,minStock: null == minStock ? _self.minStock : minStock // ignore: cast_nullable_to_non_nullable
+as double,offcutAreaSqm: null == offcutAreaSqm ? _self.offcutAreaSqm : offcutAreaSqm // ignore: cast_nullable_to_non_nullable
+as double,fullSheetCount: null == fullSheetCount ? _self.fullSheetCount : fullSheetCount // ignore: cast_nullable_to_non_nullable
+as int,offcutCount: null == offcutCount ? _self.offcutCount : offcutCount // ignore: cast_nullable_to_non_nullable
+as int,lowStock: null == lowStock ? _self.lowStock : lowStock // ignore: cast_nullable_to_non_nullable
+as bool,warehouse: null == warehouse ? _self.warehouse : warehouse // ignore: cast_nullable_to_non_nullable
 as WarehouseModel,material: freezed == material ? _self.material : material // ignore: cast_nullable_to_non_nullable
 as InventoryMaterialModel?,hardware: freezed == hardware ? _self.hardware : hardware // ignore: cast_nullable_to_non_nullable
 as InventoryHardwareModel?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
@@ -202,10 +207,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String? materialId,  String? hardwareId,  int available,  int onHand,  int reserved,  WarehouseModel warehouse,  InventoryMaterialModel? material,  InventoryHardwareModel? hardware,  DateTime? createdAt,  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String? materialId,  String? hardwareId, @JsonKey(fromJson: stockQuantity)  double available, @JsonKey(fromJson: stockQuantity)  double onHand, @JsonKey(fromJson: stockQuantity)  double reserved, @JsonKey(fromJson: stockQuantity)  double minStock, @JsonKey(fromJson: stockQuantity)  double offcutAreaSqm,  int fullSheetCount,  int offcutCount,  bool lowStock,  WarehouseModel warehouse,  InventoryMaterialModel? material,  InventoryHardwareModel? hardware,  DateTime? createdAt,  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _InventoryModel() when $default != null:
-return $default(_that.id,_that.materialId,_that.hardwareId,_that.available,_that.onHand,_that.reserved,_that.warehouse,_that.material,_that.hardware,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.materialId,_that.hardwareId,_that.available,_that.onHand,_that.reserved,_that.minStock,_that.offcutAreaSqm,_that.fullSheetCount,_that.offcutCount,_that.lowStock,_that.warehouse,_that.material,_that.hardware,_that.createdAt,_that.updatedAt);case _:
   return orElse();
 
 }
@@ -223,10 +228,10 @@ return $default(_that.id,_that.materialId,_that.hardwareId,_that.available,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String? materialId,  String? hardwareId,  int available,  int onHand,  int reserved,  WarehouseModel warehouse,  InventoryMaterialModel? material,  InventoryHardwareModel? hardware,  DateTime? createdAt,  DateTime? updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String? materialId,  String? hardwareId, @JsonKey(fromJson: stockQuantity)  double available, @JsonKey(fromJson: stockQuantity)  double onHand, @JsonKey(fromJson: stockQuantity)  double reserved, @JsonKey(fromJson: stockQuantity)  double minStock, @JsonKey(fromJson: stockQuantity)  double offcutAreaSqm,  int fullSheetCount,  int offcutCount,  bool lowStock,  WarehouseModel warehouse,  InventoryMaterialModel? material,  InventoryHardwareModel? hardware,  DateTime? createdAt,  DateTime? updatedAt)  $default,) {final _that = this;
 switch (_that) {
 case _InventoryModel():
-return $default(_that.id,_that.materialId,_that.hardwareId,_that.available,_that.onHand,_that.reserved,_that.warehouse,_that.material,_that.hardware,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.materialId,_that.hardwareId,_that.available,_that.onHand,_that.reserved,_that.minStock,_that.offcutAreaSqm,_that.fullSheetCount,_that.offcutCount,_that.lowStock,_that.warehouse,_that.material,_that.hardware,_that.createdAt,_that.updatedAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -243,10 +248,10 @@ return $default(_that.id,_that.materialId,_that.hardwareId,_that.available,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String? materialId,  String? hardwareId,  int available,  int onHand,  int reserved,  WarehouseModel warehouse,  InventoryMaterialModel? material,  InventoryHardwareModel? hardware,  DateTime? createdAt,  DateTime? updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String? materialId,  String? hardwareId, @JsonKey(fromJson: stockQuantity)  double available, @JsonKey(fromJson: stockQuantity)  double onHand, @JsonKey(fromJson: stockQuantity)  double reserved, @JsonKey(fromJson: stockQuantity)  double minStock, @JsonKey(fromJson: stockQuantity)  double offcutAreaSqm,  int fullSheetCount,  int offcutCount,  bool lowStock,  WarehouseModel warehouse,  InventoryMaterialModel? material,  InventoryHardwareModel? hardware,  DateTime? createdAt,  DateTime? updatedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _InventoryModel() when $default != null:
-return $default(_that.id,_that.materialId,_that.hardwareId,_that.available,_that.onHand,_that.reserved,_that.warehouse,_that.material,_that.hardware,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.materialId,_that.hardwareId,_that.available,_that.onHand,_that.reserved,_that.minStock,_that.offcutAreaSqm,_that.fullSheetCount,_that.offcutCount,_that.lowStock,_that.warehouse,_that.material,_that.hardware,_that.createdAt,_that.updatedAt);case _:
   return null;
 
 }
@@ -258,15 +263,20 @@ return $default(_that.id,_that.materialId,_that.hardwareId,_that.available,_that
 @JsonSerializable()
 
 class _InventoryModel implements InventoryModel {
-  const _InventoryModel({required this.id, this.materialId, this.hardwareId, required this.available, required this.onHand, required this.reserved, required this.warehouse, this.material, this.hardware, this.createdAt, this.updatedAt});
+  const _InventoryModel({required this.id, this.materialId, this.hardwareId, @JsonKey(fromJson: stockQuantity) required this.available, @JsonKey(fromJson: stockQuantity) required this.onHand, @JsonKey(fromJson: stockQuantity) required this.reserved, @JsonKey(fromJson: stockQuantity) this.minStock = 0, @JsonKey(fromJson: stockQuantity) this.offcutAreaSqm = 0, this.fullSheetCount = 0, this.offcutCount = 0, this.lowStock = false, required this.warehouse, this.material, this.hardware, this.createdAt, this.updatedAt});
   factory _InventoryModel.fromJson(Map<String, dynamic> json) => _$InventoryModelFromJson(json);
 
 @override final  String id;
 @override final  String? materialId;
 @override final  String? hardwareId;
-@override final  int available;
-@override final  int onHand;
-@override final  int reserved;
+@override@JsonKey(fromJson: stockQuantity) final  double available;
+@override@JsonKey(fromJson: stockQuantity) final  double onHand;
+@override@JsonKey(fromJson: stockQuantity) final  double reserved;
+@override@JsonKey(fromJson: stockQuantity) final  double minStock;
+@override@JsonKey(fromJson: stockQuantity) final  double offcutAreaSqm;
+@override@JsonKey() final  int fullSheetCount;
+@override@JsonKey() final  int offcutCount;
+@override@JsonKey() final  bool lowStock;
 @override final  WarehouseModel warehouse;
 @override final  InventoryMaterialModel? material;
 @override final  InventoryHardwareModel? hardware;
@@ -286,18 +296,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryModel&&(identical(other.id, id) || other.id == id)&&(identical(other.materialId, materialId) || other.materialId == materialId)&&(identical(other.hardwareId, hardwareId) || other.hardwareId == hardwareId)&&(identical(other.available, available) || other.available == available)&&(identical(other.onHand, onHand) || other.onHand == onHand)&&(identical(other.reserved, reserved) || other.reserved == reserved)&&(identical(other.warehouse, warehouse) || other.warehouse == warehouse)&&(identical(other.material, material) || other.material == material)&&(identical(other.hardware, hardware) || other.hardware == hardware)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryModel&&(identical(other.id, id) || other.id == id)&&(identical(other.materialId, materialId) || other.materialId == materialId)&&(identical(other.hardwareId, hardwareId) || other.hardwareId == hardwareId)&&(identical(other.available, available) || other.available == available)&&(identical(other.onHand, onHand) || other.onHand == onHand)&&(identical(other.reserved, reserved) || other.reserved == reserved)&&(identical(other.minStock, minStock) || other.minStock == minStock)&&(identical(other.offcutAreaSqm, offcutAreaSqm) || other.offcutAreaSqm == offcutAreaSqm)&&(identical(other.fullSheetCount, fullSheetCount) || other.fullSheetCount == fullSheetCount)&&(identical(other.offcutCount, offcutCount) || other.offcutCount == offcutCount)&&(identical(other.lowStock, lowStock) || other.lowStock == lowStock)&&(identical(other.warehouse, warehouse) || other.warehouse == warehouse)&&(identical(other.material, material) || other.material == material)&&(identical(other.hardware, hardware) || other.hardware == hardware)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,materialId,hardwareId,available,onHand,reserved,warehouse,material,hardware,createdAt,updatedAt);
+    return Object.hash(runtimeType,id,materialId,hardwareId,available,onHand,reserved,minStock,offcutAreaSqm,fullSheetCount,offcutCount,lowStock,warehouse,material,hardware,createdAt,updatedAt);
 }
 
 @override
 String toString() {
-    return 'InventoryModel(id: $id, materialId: $materialId, hardwareId: $hardwareId, available: $available, onHand: $onHand, reserved: $reserved, warehouse: $warehouse, material: $material, hardware: $hardware, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'InventoryModel(id: $id, materialId: $materialId, hardwareId: $hardwareId, available: $available, onHand: $onHand, reserved: $reserved, minStock: $minStock, offcutAreaSqm: $offcutAreaSqm, fullSheetCount: $fullSheetCount, offcutCount: $offcutCount, lowStock: $lowStock, warehouse: $warehouse, material: $material, hardware: $hardware, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -308,7 +318,7 @@ abstract mixin class _$InventoryModelCopyWith<$Res> implements $InventoryModelCo
   factory _$InventoryModelCopyWith(_InventoryModel value, $Res Function(_InventoryModel) _then) = __$InventoryModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String? materialId, String? hardwareId, int available, int onHand, int reserved, WarehouseModel warehouse, InventoryMaterialModel? material, InventoryHardwareModel? hardware, DateTime? createdAt, DateTime? updatedAt
+ String id, String? materialId, String? hardwareId,@JsonKey(fromJson: stockQuantity) double available,@JsonKey(fromJson: stockQuantity) double onHand,@JsonKey(fromJson: stockQuantity) double reserved,@JsonKey(fromJson: stockQuantity) double minStock,@JsonKey(fromJson: stockQuantity) double offcutAreaSqm, int fullSheetCount, int offcutCount, bool lowStock, WarehouseModel warehouse, InventoryMaterialModel? material, InventoryHardwareModel? hardware, DateTime? createdAt, DateTime? updatedAt
 });
 
 
@@ -325,15 +335,20 @@ class __$InventoryModelCopyWithImpl<$Res>
 
 /// Create a copy of InventoryModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? materialId = freezed,Object? hardwareId = freezed,Object? available = null,Object? onHand = null,Object? reserved = null,Object? warehouse = null,Object? material = freezed,Object? hardware = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? materialId = freezed,Object? hardwareId = freezed,Object? available = null,Object? onHand = null,Object? reserved = null,Object? minStock = null,Object? offcutAreaSqm = null,Object? fullSheetCount = null,Object? offcutCount = null,Object? lowStock = null,Object? warehouse = null,Object? material = freezed,Object? hardware = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
   return _then(_InventoryModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,materialId: freezed == materialId ? _self.materialId : materialId // ignore: cast_nullable_to_non_nullable
 as String?,hardwareId: freezed == hardwareId ? _self.hardwareId : hardwareId // ignore: cast_nullable_to_non_nullable
 as String?,available: null == available ? _self.available : available // ignore: cast_nullable_to_non_nullable
-as int,onHand: null == onHand ? _self.onHand : onHand // ignore: cast_nullable_to_non_nullable
-as int,reserved: null == reserved ? _self.reserved : reserved // ignore: cast_nullable_to_non_nullable
-as int,warehouse: null == warehouse ? _self.warehouse : warehouse // ignore: cast_nullable_to_non_nullable
+as double,onHand: null == onHand ? _self.onHand : onHand // ignore: cast_nullable_to_non_nullable
+as double,reserved: null == reserved ? _self.reserved : reserved // ignore: cast_nullable_to_non_nullable
+as double,minStock: null == minStock ? _self.minStock : minStock // ignore: cast_nullable_to_non_nullable
+as double,offcutAreaSqm: null == offcutAreaSqm ? _self.offcutAreaSqm : offcutAreaSqm // ignore: cast_nullable_to_non_nullable
+as double,fullSheetCount: null == fullSheetCount ? _self.fullSheetCount : fullSheetCount // ignore: cast_nullable_to_non_nullable
+as int,offcutCount: null == offcutCount ? _self.offcutCount : offcutCount // ignore: cast_nullable_to_non_nullable
+as int,lowStock: null == lowStock ? _self.lowStock : lowStock // ignore: cast_nullable_to_non_nullable
+as bool,warehouse: null == warehouse ? _self.warehouse : warehouse // ignore: cast_nullable_to_non_nullable
 as WarehouseModel,material: freezed == material ? _self.material : material // ignore: cast_nullable_to_non_nullable
 as InventoryMaterialModel?,hardware: freezed == hardware ? _self.hardware : hardware // ignore: cast_nullable_to_non_nullable
 as InventoryHardwareModel?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable

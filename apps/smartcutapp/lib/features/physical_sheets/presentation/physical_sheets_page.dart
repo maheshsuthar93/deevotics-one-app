@@ -1,5 +1,6 @@
 import 'dart:async';
-import 'dart:math' as math;
+
+import 'package:qr/qr.dart';
 
 import 'package:deevotics_one/core/core.dart';
 import 'package:deevotics_one/core/core_injection.dart';
@@ -61,10 +62,27 @@ class _PhysicalSheetsPageState extends BaseState<PhysicalSheetsPage> {
                     searchController: search,
                     searchHint: 'Search sheets...',
                     onSearchChanged: _onSearchChanged,
-                    statusOptions: const [],
-                    selectedStatus: '',
-                    onStatusChanged: (_) {},
+                    statusOptions: const [
+                      'All sheets',
+                      'Full sheets',
+                      'Offcuts',
+                    ],
+                    selectedStatus: model.type == 'FULL'
+                        ? 'Full sheets'
+                        : model.type == 'OFFCUT'
+                        ? 'Offcuts'
+                        : 'All sheets',
+                    onStatusChanged: (v) {
+                      model.type = v == 'Full sheets'
+                          ? 'FULL'
+                          : v == 'Offcuts'
+                          ? 'OFFCUT'
+                          : null;
+                      model.load();
+                    },
                     onClear: () {
+                      model.type = null;
+                      model.warehouseId = null;
                       search.clear();
                       _searchTimer?.cancel();
                       model.load(page: 1, search: '');
@@ -77,6 +95,42 @@ class _PhysicalSheetsPageState extends BaseState<PhysicalSheetsPage> {
                     ),
                   ),
                   const SizedBox(height: 16),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: SizedBox(
+                      width: 280,
+                      child: AutoCompleteWidget<(String?, String)>(
+                        key: ValueKey(model.warehouseId),
+                        labelText: 'Warehouse',
+                        hintText: 'All warehouses',
+                        options: [
+                          (null, 'All warehouses'),
+                          for (final w in model.warehouses) (w.id, w.name),
+                        ],
+                        initialValue: model.warehouses
+                            .where((w) => w.id == model.warehouseId)
+                            .firstOrNull
+                            ?.name,
+                        displayStringForOption: (option) => option.$2,
+                        prefixIcon: const Icon(
+                          Icons.warehouse_outlined,
+                          color: AppColors.textFieldIcon,
+                          size: 20,
+                        ),
+                        onSelected: (option) {
+                          model.warehouseId = option.$1;
+                          model.load();
+                        },
+                        onChanged: (text) {
+                          if (text.isEmpty && model.warehouseId != null) {
+                            model.warehouseId = null;
+                            model.load();
+                          }
+                        },
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
                   if (model.error != null)
                     BorderedPanel(
                       child: Padding(
@@ -137,27 +191,34 @@ class _PhysicalSheetsPageState extends BaseState<PhysicalSheetsPage> {
                                 PopupMenuButton<String>(
                                   onSelected: (action) => _runAction(s, action),
                                   itemBuilder: (_) => [
+                                    const PopupMenuItem(
+                                      value: 'qr',
+                                      child: Text('Show sheet QR code'),
+                                    ),
                                     if (status == 'AVAILABLE')
                                       const PopupMenuItem(
                                         value: 'reserve',
                                         child: Text('Reserve'),
                                       ),
-                                    if (status == 'RESERVED')
+                                    if (!s.layoutManaged &&
+                                        status == 'RESERVED')
                                       const PopupMenuItem(
                                         value: 'release',
                                         child: Text('Release reservation'),
                                       ),
-                                    if (status == 'RESERVED')
+                                    if (!s.layoutManaged &&
+                                        status == 'RESERVED')
                                       const PopupMenuItem(
                                         value: 'start-production',
                                         child: Text('Start production'),
                                       ),
-                                    if (status == 'IN_PRODUCTION')
+                                    if (!s.layoutManaged &&
+                                        status == 'IN_PRODUCTION')
                                       const PopupMenuItem(
                                         value: 'consume',
                                         child: Text('Complete production'),
                                       ),
-                                    if (status == 'IN_PRODUCTION')
+                                    if (s.remainingAreas.isNotEmpty)
                                       const PopupMenuItem(
                                         value: 'offcut',
                                         child: Text('Record offcut'),
@@ -167,8 +228,7 @@ class _PhysicalSheetsPageState extends BaseState<PhysicalSheetsPage> {
                                         value: 'transfer',
                                         child: Text('Transfer warehouse'),
                                       ),
-                                    if (status != 'USED' &&
-                                        status != 'SCRAPPED')
+                                    if (status == 'AVAILABLE')
                                       const PopupMenuItem(
                                         value: 'scrap',
                                         child: Text('Scrap'),
@@ -200,139 +260,110 @@ class _PhysicalSheetsPageState extends BaseState<PhysicalSheetsPage> {
     await showReceiveSheetsPopup(context, vm);
   }
 
-  Widget _number(TextEditingController c, String label) => TextFormFieldWidget(
-    controller: c,
-    labelText: label,
-    hintText: '0',
-    keyboardType: TextInputType.number,
-    isRequired: true,
-    validator: (v) {
-      final n = num.tryParse(v ?? '');
-      return n == null || n <= 0 ? 'Enter a value greater than zero.' : null;
-    },
-  );
-
-  double _dialogHeight(BuildContext context, ScreenType screenType) {
-    final size = MediaQuery.sizeOf(context);
-    final available =
-        (size.height - MediaQuery.viewInsetsOf(context).vertical - 32).clamp(
-          320.0,
-          size.height,
-        );
-    return math.min(
-      ResponsiveHelper.determineDialogHeight(screenType),
-      available,
-    );
-  }
-
   Future<void> _runAction(PhysicalSheetModel sheet, String action) async {
     String? error;
-    if (action == 'offcut') {
-      error = await _createOffcut(sheet);
+    if (action == 'qr') {
+      await showDialog<void>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(sheet.sheetCode),
+          content: Center(
+            heightFactor: 1,
+            child: CustomPaint(
+              size: const Size.square(224),
+              painter: _SheetQr(sheet.sheetCode),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Close'),
+            ),
+          ],
+        ),
+      );
+      return;
+    } else if (action == 'offcut') {
+      final area = await showDialog<Map<String, dynamic>>(
+        context: context,
+        builder: (ctx) => SimpleDialog(
+          title: const Text('Select remaining area'),
+          children: [
+            for (final a in sheet.remainingAreas)
+              SimpleDialogOption(
+                onPressed: () => Navigator.pop(ctx, a),
+                child: Text(
+                  '${a['width']} × ${a['height']} mm at (${a['x']}, ${a['y']})',
+                ),
+              ),
+          ],
+        ),
+      );
+      if (area == null || !mounted) return;
+      error = await vm.createOffcut({
+        'parentId': sheet.id,
+        'remainingAreaId': area['id'],
+        'width': area['width'],
+        'height': area['height'],
+      });
     } else if (action == 'transfer') {
-      String? warehouseId = vm.warehouses
-          .where((w) => w.id != sheet.warehouseId)
-          .firstOrNull
-          ?.id;
-      if (warehouseId == null) {
+      final destinations = vm.warehouses.where(
+        (w) => w.id != sheet.warehouseId && w.status == WarehouseStatus.active,
+      );
+      if (destinations.isEmpty) {
         showApiErrorFeedback('No destination warehouse available.');
         return;
       }
-      error = await vm.transfer(sheet.id, warehouseId);
+      final id = await showDialog<String>(
+        context: context,
+        builder: (ctx) => SimpleDialog(
+          title: Text('Transfer ${sheet.sheetCode} to'),
+          children: [
+            for (final w in destinations)
+              SimpleDialogOption(
+                onPressed: () => Navigator.pop(ctx, w.id),
+                child: Text(w.name),
+              ),
+          ],
+        ),
+      );
+      if (id == null || !mounted) return;
+      error = await vm.transfer(sheet.id, id, sheet.warehouseId);
     } else {
       error = await vm.action(sheet.id, action);
     }
-    if (mounted && error != null) {
-      showApiErrorFeedback(error);
+    if (mounted && error != null) showApiErrorFeedback(error);
+  }
+}
+
+class _SheetQr extends CustomPainter {
+  _SheetQr(this.code);
+  final String code;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final image = QrImage(
+      QrCode.fromData(data: code, errorCorrectLevel: QrErrorCorrectLevel.M),
+    );
+    final step = size.shortestSide / (image.moduleCount + 8);
+    final paint = Paint()
+      ..isAntiAlias = false
+      ..color = Colors.white;
+    canvas.drawRect(Offset.zero & size, paint);
+    paint.color = Colors.black;
+    for (var y = 0; y < image.moduleCount; y++) {
+      for (var x = 0; x < image.moduleCount; x++) {
+        if (image.isDark(y, x)) {
+          canvas.drawRect(
+            Rect.fromLTWH((x + 4) * step, (y + 4) * step, step, step),
+            paint,
+          );
+        }
+      }
     }
   }
 
-  Future<String?> _createOffcut(PhysicalSheetModel sheet) async {
-    final width = TextEditingController();
-    final height = TextEditingController();
-    final form = GlobalKey<FormState>();
-    final screenType = ResponsiveHelper.getScreenType(context);
-    final isSmall = screenType != ScreenType.desktop;
-    final submitted = await PhysicalSheetFormPageRoute(
-      (ctx) => Scaffold(
-        backgroundColor: AppColors.transparent,
-        body: Center(
-          child: Container(
-            width: isSmall ? double.maxFinite : AppSize.dialogWidth,
-            height: _dialogHeight(ctx, screenType),
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: AppColors.surface,
-              borderRadius: BorderRadius.circular(AppSize.borderRadius),
-            ),
-            child: Form(
-              key: form,
-              child: Column(
-                children: [
-                  const DialogHeaderWidget(title: 'Record Offcut'),
-                  const SizedBox(height: 12),
-                  Expanded(
-                    child: SingleChildScrollView(
-                      child: isSmall
-                          ? Column(
-                              children: [
-                                _number(width, 'Offcut width (mm)'),
-                                const SizedBox(height: 12),
-                                _number(height, 'Offcut height (mm)'),
-                              ],
-                            )
-                          : Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Expanded(
-                                  child: _number(width, 'Offcut width (mm)'),
-                                ),
-                                const SizedBox(width: 16),
-                                Expanded(
-                                  child: _number(height, 'Offcut height (mm)'),
-                                ),
-                              ],
-                            ),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      ButtonWidget.secondary(
-                        label: 'Cancel',
-                        onPressed: () => Navigator.pop(ctx, false),
-                      ),
-                      const SizedBox(width: 10),
-                      ButtonWidget.primary(
-                        label: 'Save offcut',
-                        onPressed: () {
-                          if (form.currentState!.validate()) {
-                            Navigator.pop(ctx, true);
-                          }
-                        },
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    ).push<bool>(context);
-    String? error;
-    if (submitted == true) {
-      error = await vm.createOffcut({
-        'parentId': sheet.id,
-        'width': double.parse(width.text),
-        'height': double.parse(height.text),
-      });
-    }
-    width.dispose();
-    height.dispose();
-    return error;
-  }
+  @override
+  bool shouldRepaint(_SheetQr old) => old.code != code;
 }
 
 class _SheetTableSource extends DataTableSource {

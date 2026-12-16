@@ -12,9 +12,9 @@ _InventoryAnalyticsModel _$InventoryAnalyticsModelFromJson(
   total: (json['total'] as num).toInt(),
   materialCount: (json['materialCount'] as num).toInt(),
   hardwareCount: (json['hardwareCount'] as num).toInt(),
-  onHand: (json['onHand'] as num).toInt(),
-  reserved: (json['reserved'] as num).toInt(),
-  available: (json['available'] as num).toInt(),
+  onHand: stockQuantity(json['onHand']),
+  reserved: stockQuantity(json['reserved']),
+  available: stockQuantity(json['available']),
 );
 
 Map<String, dynamic> _$InventoryAnalyticsModelToJson(

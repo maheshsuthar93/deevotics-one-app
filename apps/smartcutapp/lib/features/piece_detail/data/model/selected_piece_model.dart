@@ -13,8 +13,8 @@ part 'selected_piece_model.g.dart';
 abstract class SelectedPieceModel with _$SelectedPieceModel {
   const factory SelectedPieceModel({
     required String id,
-    required int width,
-    required int height,
+    required double width,
+    required double height,
     String? pieceCode,
     String? partName,
     String? materialName,
@@ -23,7 +23,7 @@ abstract class SelectedPieceModel with _$SelectedPieceModel {
     double? edgeBandBottom,
     double? edgeBandLeft,
     double? edgeBandRight,
-    required int thickness,
+    required double thickness,
     required PieceRules part,
     required String createdAt,
     required String updatedAt,

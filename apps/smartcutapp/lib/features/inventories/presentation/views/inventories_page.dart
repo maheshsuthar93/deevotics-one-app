@@ -1,12 +1,17 @@
 import 'dart:math' as math;
 
+import '../../../warehouses/domain/usecases/get_warehouses.dart';
+import '../../../warehouses/data/models/warehouse_model.dart' as warehouses;
+import '../../../physical_sheets/physical_sheets_view_model.dart';
+import '../../../receive_sheets/presentation/receive_sheets_popup.dart';
+
 import 'package:deevotics_one/core/core.dart';
 import 'package:deevotics_one/core/core_injection.dart';
 import 'package:deevotics_one/features/inventories/data/models/inventory_model.dart';
 import 'package:deevotics_one/features/inventories/presentation/viewmodels/inventories_view_model.dart';
 import 'package:deevotics_one/shared/shared.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:deevotics_one/core/util/stock_quantity.dart';
 import 'package:provider/provider.dart';
 
 class InventoriesPage extends BaseStatefulScreen {
@@ -77,7 +82,38 @@ class _InventoriesPageState extends BaseState<InventoriesPage> {
               description:
                   'Review stock levels across factories and warehouses.',
               action: ButtonWidget.primary(
-                onPressed: () => CreateInventoryPageRoute().push(context),
+                onPressed: () async {
+                  final choice = await showDialog<String>(
+                    context: context,
+                    builder: (ctx) => SimpleDialog(
+                      title: const Text('Create inventory'),
+                      children: [
+                        SimpleDialogOption(
+                          onPressed: () => Navigator.pop(ctx, 'sheet'),
+                          child: const Text('Receive physical sheets'),
+                        ),
+                        SimpleDialogOption(
+                          onPressed: () => Navigator.pop(ctx, 'hardware'),
+                          child: const Text(
+                            'Manage hardware and opening stock',
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                  if (!mounted || choice == null) return;
+                  if (choice == 'sheet') {
+                    final sheets = sl<PhysicalSheetsViewModel>();
+                    try {
+                      await showReceiveSheetsPopup(context, sheets);
+                    } finally {
+                      sheets.dispose();
+                    }
+                  } else {
+                    await const HardwaresPageRoute().push(context);
+                  }
+                  if (mounted) await vm.refreshInventory();
+                },
                 label: 'Create Inventory',
                 icon: Icons.add,
                 iconPosition: IconPosition.left,
@@ -90,6 +126,7 @@ class _InventoriesPageState extends BaseState<InventoriesPage> {
                 'All Status',
                 'Available',
                 'Reserved',
+                'Low stock',
                 'Out of Stock',
               ],
               selectedStatus: _statusFilter,
@@ -135,8 +172,10 @@ class _InventoriesPageState extends BaseState<InventoriesPage> {
         Expanded(
           child: BoxSection(
             label: "Total Sheets",
-            value: "${vm.totalSheets}".toString(),
-            label2: '05 New, this month',
+            value: vm.inventories
+                .fold<int>(0, (n, i) => n + i.fullSheetCount)
+                .toString(),
+            label2: 'Full sheets on hand',
             borderColor: AppColors.primaryColor,
           ),
         ),
@@ -144,15 +183,18 @@ class _InventoriesPageState extends BaseState<InventoriesPage> {
           child: BoxSection(
             label: "Hardware Items",
             value: "${vm.totalHardwares}".toString(),
-            label2: '2 shipped, this month',
+            label2: 'Warehouse balances',
             borderColor: AppColors.infoColor,
           ),
         ),
         Expanded(
           child: BoxSection(
-            label: "Consumables",
-            value: "0",
-            label2: '10 order, this month',
+            label: 'Reusable offcuts',
+            value: vm.inventories
+                .fold<int>(0, (n, i) => n + i.offcutCount)
+                .toString(),
+            label2:
+                '${vm.inventories.fold<double>(0, (n, i) => n + i.offcutAreaSqm).toStringAsFixed(3)} m² available',
             borderColor: AppColors.warningColor,
           ),
         ),
@@ -182,6 +224,7 @@ class _InventoriesPageState extends BaseState<InventoriesPage> {
         _statusFilter == 'All Status' ||
         (_statusFilter == 'Available' && inventory.available > 0) ||
         (_statusFilter == 'Reserved' && inventory.reserved > 0) ||
+        (_statusFilter == 'Low stock' && inventory.lowStock) ||
         (_statusFilter == 'Out of Stock' && inventory.available <= 0);
     return matchesText && matchesStatus;
   }
@@ -236,9 +279,21 @@ class _InventoriesPageState extends BaseState<InventoriesPage> {
             ),
             _detailLine('Factory', inventory.warehouse.factory.name),
             _detailLine('Warehouse', inventory.warehouse.name),
-            _detailLine('On hand', inventory.onHand.toString()),
-            _detailLine('Reserved', inventory.reserved.toString()),
-            _detailLine('Available', inventory.available.toString()),
+            _detailLine('On hand', _stockLabel(inventory, inventory.onHand)),
+            _detailLine('Reserved', _stockLabel(inventory, inventory.reserved)),
+            _detailLine(
+              'Available',
+              _stockLabel(inventory, inventory.available),
+            ),
+            _detailLine('Minimum', _stockLabel(inventory, inventory.minStock)),
+            if (inventory.material != null &&
+                inventory.material?.unit != 'KG') ...[
+              _detailLine('Full sheets', '${inventory.fullSheetCount}'),
+              _detailLine(
+                'Reusable offcuts',
+                '${inventory.offcutCount} • ${inventory.offcutAreaSqm.toStringAsFixed(3)} m²',
+              ),
+            ],
           ],
         ),
         actions: [
@@ -263,12 +318,31 @@ class _InventoriesPageState extends BaseState<InventoriesPage> {
     InventoriesViewModel vm,
     InventoryModel inventory,
   ) async {
+    final result = await sl<GetWarehouses>()(page: 1, limit: 100);
+    if (!mounted) return;
+    final destinations = result.match(
+      (_) => <warehouses.WarehouseModel>[],
+      (data) => data.items
+          .where(
+            (w) =>
+                w.id != inventory.warehouse.id &&
+                w.status == WarehouseStatus.active,
+          )
+          .toList(),
+    );
     final saved = await showDialog<bool>(
       context: context,
       builder: (context) => _InventoryEditDialog(
         inventory: inventory,
-        onSave: (target, notes) async {
-          final success = await vm.setOnHand(inventory, target, notes: notes);
+        destinations: destinations,
+        onSave: (target, notes, operation, destination) async {
+          final success = await vm.setOnHand(
+            inventory,
+            target,
+            notes: notes,
+            operation: operation,
+            destinationWarehouseId: destination,
+          );
           return success ? null : vm.error ?? 'Unable to update inventory';
         },
       ),
@@ -280,16 +354,27 @@ class _InventoriesPageState extends BaseState<InventoriesPage> {
 }
 
 class _InventoryEditDialog extends StatefulWidget {
-  const _InventoryEditDialog({required this.inventory, required this.onSave});
+  const _InventoryEditDialog({
+    required this.inventory,
+    required this.destinations,
+    required this.onSave,
+  });
 
   final InventoryModel inventory;
-  final Future<String?> Function(int onHand, String? notes) onSave;
+  final List<warehouses.WarehouseModel> destinations;
+  final Future<String?> Function(
+    double onHand,
+    String? notes,
+    String? operation,
+    String? destination,
+  )
+  onSave;
 
   String get itemName =>
       inventory.material?.name ?? inventory.hardware?.name ?? 'Inventory';
-  int get onHand => inventory.onHand;
-  int get reserved => inventory.reserved;
-  int get available => inventory.available;
+  double get onHand => inventory.onHand;
+  double get reserved => inventory.reserved;
+  double get available => inventory.available;
   String get itemId => inventory.materialId ?? inventory.hardwareId ?? '—';
   String get itemType => inventory.material != null ? 'Material' : 'Hardware';
 
@@ -299,6 +384,14 @@ class _InventoryEditDialog extends StatefulWidget {
 
 class _InventoryEditDialogState extends State<_InventoryEditDialog> {
   final _formKey = GlobalKey<FormState>();
+  static const _operations = {
+    'SET': 'Adjust on hand',
+    'PURCHASE_IN': 'Receive stock',
+    'PRODUCTION_OUT': 'Consume in production',
+    'TRANSFER_OUT': 'Transfer to warehouse',
+  };
+  String _operation = 'SET';
+  String? _destination;
   late final TextEditingController _quantityController;
   final _notesController = TextEditingController();
   String? _error;
@@ -319,7 +412,7 @@ class _InventoryEditDialogState extends State<_InventoryEditDialog> {
 
   Future<void> _save() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
-    final target = int.tryParse(_quantityController.text.trim());
+    final target = double.tryParse(_quantityController.text.trim());
     if (target == null) return;
     setState(() {
       _isSaving = true;
@@ -330,6 +423,8 @@ class _InventoryEditDialogState extends State<_InventoryEditDialog> {
       _notesController.text.trim().isEmpty
           ? null
           : _notesController.text.trim(),
+      _operation == 'SET' ? null : _operation,
+      _operation == 'TRANSFER_OUT' ? _destination : null,
     );
     if (!mounted) return;
     if (error == null) {
@@ -381,6 +476,48 @@ class _InventoryEditDialogState extends State<_InventoryEditDialog> {
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             _inventoryInfoCard(),
+                            const SizedBox(height: 14),
+                            AutoCompleteWidget<String>(
+                              labelText: 'Operation',
+                              hintText: 'Select operation',
+                              isRequired: true,
+                              options: _operations.keys.toList(),
+                              initialValue: _operations[_operation],
+                              displayStringForOption: (key) =>
+                                  _operations[key]!,
+                              validator: (text) =>
+                                  text == _operations[_operation]
+                                  ? null
+                                  : 'Select an operation',
+                              onSelected: (value) => setState(() {
+                                if (value == _operation) return;
+                                _operation = value;
+                                _destination = null;
+                                _quantityController.text = value == 'SET'
+                                    ? widget.onHand.toString()
+                                    : '';
+                              }),
+                            ),
+                            if (_operation == 'TRANSFER_OUT') ...[
+                              const SizedBox(height: 14),
+                              AutoCompleteWidget<warehouses.WarehouseModel>(
+                                labelText: 'Destination warehouse',
+                                hintText: 'Select a warehouse',
+                                isRequired: true,
+                                prefixIcon: const Icon(
+                                  Icons.warehouse_outlined,
+                                  color: AppColors.textFieldIcon,
+                                  size: 20,
+                                ),
+                                options: widget.destinations,
+                                displayStringForOption: (w) => w.name,
+                                validator: (_) => _destination == null
+                                    ? 'Choose a warehouse'
+                                    : null,
+                                onChanged: (_) => _destination = null,
+                                onSelected: (w) => _destination = w.id,
+                              ),
+                            ],
                             const SizedBox(height: 14),
                             _twoFields(
                               isSmall,
@@ -492,15 +629,28 @@ class _InventoryEditDialogState extends State<_InventoryEditDialog> {
 
   Widget _quantityField() => TextFormFieldWidget(
     controller: _quantityController,
-    labelText: 'New on-hand quantity',
-    hintText: 'Enter total on-hand quantity',
-    keyboardType: TextInputType.number,
-    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+    labelText:
+        '${_operation == 'SET' ? 'New on-hand quantity' : 'Quantity'} (${widget.inventory.hardware?.unit ?? widget.inventory.material?.unit})',
+    hintText: 'Enter quantity',
+    keyboardType: const TextInputType.numberWithOptions(decimal: true),
     isRequired: true,
     validator: (value) {
-      final target = int.tryParse(value?.trim() ?? '');
-      if (target == null || target < 0) {
+      final target = double.tryParse(value?.trim() ?? '');
+      if (target == null ||
+          !validStockQuantity(
+            value ?? '',
+            widget.inventory.hardware?.unit ??
+                widget.inventory.material?.unit ??
+                '',
+            allowZero: true,
+          )) {
         return 'Enter a valid on-hand quantity.';
+      }
+      if (_operation != 'SET') {
+        return target <= 0 ||
+                (_operation != 'PURCHASE_IN' && target > widget.available)
+            ? 'Check available stock and quantity'
+            : null;
       }
       if (target < widget.reserved) {
         return 'Quantity cannot be below reserved stock.';
@@ -516,6 +666,9 @@ class _InventoryEditDialogState extends State<_InventoryEditDialog> {
     maxLines: 2,
   );
 }
+
+String _stockLabel(InventoryModel i, double q) =>
+    '${q == q.truncateToDouble() ? q.toInt() : q} ${i.hardware?.unit ?? i.material?.unit ?? ''}';
 
 class InventoryDataSource extends DataTableSource {
   final InventoriesViewModel vm;
@@ -565,10 +718,17 @@ class InventoryDataSource extends DataTableSource {
         DataCell(TableValue(label: _materialName(inventory))),
         DataCell(TableValue(label: _materialType(inventory))),
         if (!isSmallScreen)
-          DataCell(TableValue(label: inventory.onHand.toString())),
+          DataCell(TableValue(label: _stockLabel(inventory, inventory.onHand))),
         if (!isSmallScreen)
-          DataCell(TableValue(label: inventory.reserved.toString())),
-        DataCell(TableValue(label: inventory.available.toString())),
+          DataCell(
+            TableValue(label: _stockLabel(inventory, inventory.reserved)),
+          ),
+        DataCell(
+          TableValue(
+            label:
+                '${_stockLabel(inventory, inventory.available)}${inventory.lowStock ? ' • Low stock' : ''}',
+          ),
+        ),
 
         DataCell(
           Row(
@@ -587,7 +747,12 @@ class InventoryDataSource extends DataTableSource {
                   size: 20,
                   color: AppColors.textSecondary,
                 ),
-                onPressed: onEdit == null ? null : () => onEdit!(inventory),
+                onPressed:
+                    onEdit == null ||
+                        (inventory.material != null &&
+                            inventory.material?.unit != 'KG')
+                    ? null
+                    : () => onEdit!(inventory),
               ),
               IconButton(
                 icon: Icon(

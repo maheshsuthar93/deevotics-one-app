@@ -298,6 +298,14 @@ class _CreatePartPageState extends BaseState<CreatePartPage> {
       return;
     }
 
+    final selected =
+        vm.materials.where((m) => m.id == material.id).firstOrNull ?? material;
+    if (selected.thickness == null ||
+        selected.thickness !=
+            double.tryParse(_thicknessController.text.trim())) {
+      showApiErrorFeedback('Thickness must match the selected material in mm.');
+      return;
+    }
     final request = PartRequestModel(
       orderItemId: widget.itemId,
       name: _nameController.text.trim(),
@@ -353,7 +361,11 @@ class _CreatePartPageState extends BaseState<CreatePartPage> {
   }
 
   Widget _materialField(CreatePartViewModel vm) {
-    final materials = [...vm.materials];
+    String display(PartMaterialOption m) =>
+        m.code == null ? m.name : '${m.code} · ${m.name} (${m.thickness} mm)';
+    final materials = vm.materials
+        .where((m) => (m.thickness ?? 0) > 0)
+        .toList();
     if (_selectedMaterial != null &&
         !materials.any((material) => material.id == _selectedMaterial!.id)) {
       materials.insert(0, _selectedMaterial!);
@@ -365,21 +377,28 @@ class _CreatePartPageState extends BaseState<CreatePartPage> {
           ? 'No materials available'
           : 'Select material',
       options: materials,
-      initialValue: _selectedMaterial?.name,
+      initialValue: _selectedMaterial == null
+          ? null
+          : display(_selectedMaterial!),
       prefixIcon: const Icon(
         Icons.layers_outlined,
         color: AppColors.textFieldIcon,
         size: 20,
       ),
-      displayStringForOption: (material) => material.name,
-      onSelected: (material) => setState(() => _selectedMaterial = material),
+      displayStringForOption: display,
+      onSelected: (material) => setState(() {
+        _selectedMaterial = material;
+        _thicknessController.text = material.thickness?.toString() ?? '';
+      }),
       filterFn: (material, query) =>
-          material.name.toLowerCase().contains(query),
+          display(material).toLowerCase().contains(query.toLowerCase()),
       isRequired: true,
       validator: (_) =>
           _selectedMaterial == null ? 'Material is required' : null,
       onChanged: (value) {
-        if (_selectedMaterial?.name != value) _selectedMaterial = null;
+        if (_selectedMaterial != null && display(_selectedMaterial!) != value) {
+          _selectedMaterial = null;
+        }
       },
     );
   }

@@ -3,6 +3,15 @@ class MaterialModel {
     required this.id,
     required this.companyId,
     required this.name,
+    this.brand,
+    this.color,
+    this.finish,
+    this.designCode,
+    this.specification,
+    this.defaultWidth,
+    this.defaultHeight,
+    this.grainDirection,
+
     required this.code,
     required this.type,
     required this.unit,
@@ -15,6 +24,15 @@ class MaterialModel {
   final String id;
   final String companyId;
   final String name;
+  final String? brand;
+  final String? color;
+  final String? finish;
+  final String? designCode;
+  final String? specification;
+  final double? defaultWidth;
+  final double? defaultHeight;
+  final String? grainDirection;
+
   final String code;
   final String type;
   final String unit;
@@ -27,6 +45,15 @@ class MaterialModel {
     id: json['id'] as String,
     companyId: json['companyId'] as String,
     name: json['name'] as String,
+    brand: json['brand'] as String?,
+    color: json['color'] as String?,
+    finish: json['finish'] as String?,
+    designCode: json['designCode'] as String?,
+    specification: json['specification'] as String?,
+    defaultWidth: (json['defaultWidth'] as num?)?.toDouble(),
+    defaultHeight: (json['defaultHeight'] as num?)?.toDouble(),
+    grainDirection: json['grainDirection'] as String?,
+
     code: json['code'] as String,
     type: json['type'] as String,
     unit: json['unit'] as String,

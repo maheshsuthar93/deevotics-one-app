@@ -10,6 +10,7 @@ abstract class PackageDetailModel with _$PackageDetailModel {
     @JsonKey(readValue: _readName) required String name,
     @Default('PACKING') String status,
     String? shipmentId,
+    @Default([]) List<Map<String, dynamic>> packageHardware,
   }) = _PackageDetailModel;
 
   factory PackageDetailModel.fromJson(Map<String, dynamic> json) =>
@@ -18,4 +19,5 @@ abstract class PackageDetailModel with _$PackageDetailModel {
 
 Object? _readId(Map json, String key) => json[key] ?? json['packageId'];
 Object? _readName(Map json, String key) =>
-    json[key] ?? json['packageName'] ?? json['packageNumber'] ?? '';
+    (json[key] ?? json['packageName'] ?? json['packageNumber'] ?? '')
+        .toString();

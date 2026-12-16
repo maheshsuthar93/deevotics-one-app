@@ -16,7 +16,15 @@ class PhysicalSheetUseCases {
     required int page,
     required int limit,
     String? search,
-  }) => repo.getSheets(page: page, limit: limit, search: search);
+    String? warehouseId,
+    String? type,
+  }) => repo.getSheets(
+    page: page,
+    limit: limit,
+    warehouseId: warehouseId,
+    type: type,
+    search: search,
+  );
 
   Future<Either<Failure, List<MaterialModel>>> getMaterials() =>
       repo.getMaterials();
@@ -37,5 +45,6 @@ class PhysicalSheetUseCases {
   Future<Either<Failure, ApiResponse>> transfer(
     String id,
     String warehouseId,
-  ) => repo.transfer(id, warehouseId);
+    String sourceWarehouseId,
+  ) => repo.transfer(id, warehouseId, sourceWarehouseId);
 }
