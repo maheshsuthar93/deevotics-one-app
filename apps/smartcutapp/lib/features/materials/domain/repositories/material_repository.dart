@@ -21,4 +21,6 @@ abstract class MaterialRepository {
   Future<Either<Failure, ApiResponse>> deleteMaterial({
     required String materialId,
   });
+
+  Future<Either<Failure, MaterialMetadata>> getMetadata();
 }

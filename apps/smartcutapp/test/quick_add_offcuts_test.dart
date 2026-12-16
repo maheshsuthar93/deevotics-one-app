@@ -46,9 +46,9 @@ class _Sheets extends Fake implements PhysicalSheetsViewModel {
 }
 
 void main() {
-  for (final finish in ['Save', 'Cancel']) {
+  for (final finish in ['Save', 'Close dialog']) {
     testWidgets('Retry, add next, then $finish refreshes once', (tester) async {
-      if (finish == 'Cancel') {
+      if (finish == 'Close dialog') {
         await tester.binding.setSurfaceSize(const Size(360, 850));
         addTearDown(() => tester.binding.setSurfaceSize(null));
       }
@@ -96,7 +96,13 @@ void main() {
       expect(sheetStockRevision.value, revision);
       await tester.enterText(fields.at(2), '300');
       await tester.enterText(fields.at(3), '400');
-      await tap(finish);
+      expect(find.text('Cancel'), findsNothing);
+      if (finish == 'Save') {
+        await tap(finish);
+      } else {
+        await tester.tap(find.byTooltip(finish));
+        await tester.pumpAndSettle();
+      }
       expect(vm.loads, 1);
       expect(sheetStockRevision.value, revision + 1);
       expect(find.byType(Dialog), findsNothing);

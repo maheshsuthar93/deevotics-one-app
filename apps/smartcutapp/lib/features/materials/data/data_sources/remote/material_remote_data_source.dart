@@ -16,4 +16,6 @@ abstract class MaterialRemoteDataSource {
   });
 
   Future<ApiResponse> deleteMaterial({required String materialId});
+
+  Future<MaterialMetadata> getMetadata();
 }

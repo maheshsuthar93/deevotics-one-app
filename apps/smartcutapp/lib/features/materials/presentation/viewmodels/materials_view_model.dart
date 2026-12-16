@@ -4,17 +4,30 @@ import 'package:flutter/foundation.dart';
 import '../../domain/usecases/create_material.dart';
 import '../../domain/usecases/delete_material.dart';
 import '../../domain/usecases/get_materials.dart';
+import '../../domain/usecases/get_material_metadata.dart';
 import '../../domain/usecases/update_material.dart';
 
 class MaterialsViewModel extends ChangeNotifier {
   MaterialsViewModel({
     required this.getMaterials,
+    required this.getMaterialMetadata,
     required this.createMaterial,
     required this.updateMaterial,
     required this.deleteMaterial,
   });
 
   final GetMaterials getMaterials;
+  final GetMaterialMetadata getMaterialMetadata;
+  MaterialMetadata metadata = const {};
+
+  Future<String?> loadMetadata() async {
+    final result = await getMaterialMetadata();
+    return result.match((failure) => failure.message, (options) {
+      metadata = options;
+      return null;
+    });
+  }
+
   final CreateMaterial createMaterial;
   final UpdateMaterial updateMaterial;
   final DeleteMaterial deleteMaterial;

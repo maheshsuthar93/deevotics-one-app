@@ -78,4 +78,26 @@ class MaterialRemoteDataSourceImpl implements MaterialRemoteDataSource {
       rethrow;
     }
   }
+
+  @override
+  Future<MaterialMetadata> getMetadata() async {
+    final response = await apiClient.get('/api/materials/metadata');
+    final result = ApiResponse<MaterialMetadata>.fromJson(
+      response.data,
+      (json) => (json as Map<String, dynamic>).map(
+        (key, values) => MapEntry(key, Map<String, String>.from(values as Map)),
+      ),
+    );
+    if (!result.success) throw Exception(result.message);
+    final metadata = result.data;
+    if (metadata == null ||
+        [
+          'brand',
+          'color',
+          'finish',
+        ].any((key) => metadata[key]?.isEmpty ?? true)) {
+      throw const FormatException('Material options are unavailable.');
+    }
+    return metadata;
+  }
 }

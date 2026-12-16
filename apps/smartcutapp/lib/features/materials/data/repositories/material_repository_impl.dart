@@ -37,4 +37,8 @@ class MaterialRepositoryImpl implements MaterialRepository {
   Future<Either<Failure, ApiResponse>> deleteMaterial({
     required String materialId,
   }) => safeCall(() => remoteDataSource.deleteMaterial(materialId: materialId));
+
+  @override
+  Future<Either<Failure, MaterialMetadata>> getMetadata() =>
+      safeCall(remoteDataSource.getMetadata);
 }

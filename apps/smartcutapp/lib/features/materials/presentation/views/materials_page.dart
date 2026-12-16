@@ -11,25 +11,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:provider/provider.dart';
 
-const _materialTypes = <(String, String)>[
-  ('MDF', 'MDF'),
-  ('HDHMR', 'HDHMR'),
-  ('PLYWOOD', 'Plywood'),
-  ('PARTICLE_BOARD', 'Particle board'),
-  ('LAMINATE', 'Laminate'),
-  ('ACRYLIC', 'Acrylic'),
-  ('ALUMINIUM', 'Aluminium'),
-  ('GLASS', 'Glass'),
-  ('MIRROR', 'Mirror'),
-  ('OTHER', 'Other'),
-];
-
-const _materialUnits = <(String, String)>[
-  ('SHEET', 'Sheet'),
-  ('SQM', 'Square metre'),
-  ('SQFT', 'Square foot'),
-  ('KG', 'Kilogram'),
-];
+import 'material_display.dart';
+import 'material_details_dialog.dart';
 
 class MaterialsPage extends BaseStatefulScreen {
   const MaterialsPage({super.key});
@@ -74,9 +57,11 @@ class _MaterialsPageState extends BaseState<MaterialsPage> {
 
   @override
   Widget buildResponsive(BuildContext context, ScreenType screenType) {
-    _viewModel.setPageSize(screenType == ScreenType.desktop ? 8 : 5);
     return ChangeNotifierProvider(
-      create: (_) => _viewModel..fetchMaterials(),
+      // Keep page boundaries stable when switching between cards and the table.
+      create: (_) => _viewModel
+        ..setPageSize(screenType == ScreenType.desktop ? 8 : 5)
+        ..fetchMaterials(),
       child: Consumer<MaterialsViewModel>(
         builder: (context, vm, child) {
           if (vm.isLoading && vm.materials.isEmpty) {
@@ -114,30 +99,9 @@ class _MaterialsPageState extends BaseState<MaterialsPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  RecordListToolbar(
-                    title: 'Materials',
-                    subtitle: 'Manage materials for the active company.',
-                    description:
-                        'Material records are scoped to your selected company.',
-                    action: _canManageMaterials
-                        ? ButtonWidget.primary(
-                            onPressed: () => _showMaterialForm(vm),
-                            label: isSmall ? 'Add' : 'Create Material',
-                            icon: Icons.add,
-                            iconPosition: IconPosition.left,
-                          )
-                        : const SizedBox.shrink(),
-                    searchController: _searchController,
-                    searchHint: 'Search by material name or code...',
-                    onSearchChanged: _onSearchChanged,
-                    statusOptions: const [],
-                    selectedStatus: '',
-                    onStatusChanged: (_) {},
-                    onClear: () {
-                      _searchController.clear();
-                      _searchTimer?.cancel();
-                      vm.fetchMaterials(page: 1, search: '');
-                    },
+                  LayoutBuilder(
+                    builder: (_, constraints) =>
+                        _toolbar(vm, isSmall, constraints.maxWidth < 560),
                   ),
                   const SizedBox(height: 16),
                   if (vm.error != null)
@@ -156,6 +120,72 @@ class _MaterialsPageState extends BaseState<MaterialsPage> {
           ),
         ),
       ],
+    );
+  }
+
+  Widget _toolbar(MaterialsViewModel vm, bool small, bool compact) {
+    void clear() {
+      _searchController.clear();
+      _searchTimer?.cancel();
+      vm.fetchMaterials(page: 1, search: '');
+    }
+
+    final count = vm.search.isEmpty
+        ? '${vm.totalCount} material${vm.totalCount == 1 ? '' : 's'}'
+        : '${vm.totalCount} matching ${vm.totalCount == 1 ? 'material' : 'materials'}';
+    final action = _canManageMaterials
+        ? ButtonWidget.primary(
+            onPressed: () => _showMaterialForm(vm),
+            label: small ? 'Add' : 'Create Material',
+            icon: Icons.add,
+            iconPosition: IconPosition.left,
+          )
+        : const SizedBox.shrink();
+    if (compact) {
+      return Column(
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: SubHeader(title: 'Materials', subtitle: count),
+              ),
+              action,
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: TextFormFieldWidget(
+                  controller: _searchController,
+                  hasLabel: false,
+                  hintText: 'Search materials',
+                  prefixIcon: const Icon(Icons.search, size: 18),
+                  onChanged: _onSearchChanged,
+                ),
+              ),
+              IconButton(
+                tooltip: 'Clear search',
+                onPressed: clear,
+                icon: const Icon(Icons.clear),
+              ),
+            ],
+          ),
+        ],
+      );
+    }
+    return RecordListToolbar(
+      title: 'Materials',
+      subtitle: count,
+      description: 'Select a material to view its specifications and default sheet size.',
+      action: action,
+      searchController: _searchController,
+      searchHint: 'Search name, code, brand, color or finish',
+      onSearchChanged: _onSearchChanged,
+      statusOptions: const [],
+      selectedStatus: '',
+      onStatusChanged: (_) {},
+      onClear: clear,
     );
   }
 
@@ -182,83 +212,235 @@ class _MaterialsPageState extends BaseState<MaterialsPage> {
       );
     }
 
-    return SizedBox(
-      width: double.maxFinite,
-      child: DataTableWidget(
-        key: ValueKey(vm.search),
-        rowsPerPage: vm.pageSize,
-        sortAscending: true,
-        columns: const [
-          DataColumn(label: TableHeader(label: 'NAME')),
-          DataColumn(label: TableHeader(label: 'CODE')),
-          DataColumn(label: TableHeader(label: 'TYPE')),
-          DataColumn(label: TableHeader(label: 'THICKNESS')),
-          DataColumn(label: TableHeader(label: 'UNIT')),
-          DataColumn(label: TableHeader(label: 'STATUS')),
-          DataColumn(label: TableHeader(label: 'ACTION')),
-        ],
-        dataSource: _MaterialsDataSource(
-          materials: vm.materials,
-          totalCount: vm.totalCount,
-          currentPage: vm.currentPage,
-          pageSize: vm.pageSize,
-          isLoading: vm.isLoading,
-          buildRow: (material) => _materialRow(vm, material),
-        ),
-        onPageChanged: (firstRowIndex) {
-          final page = firstRowIndex ~/ vm.pageSize + 1;
-          if (page != vm.currentPage && page <= vm.totalPages) {
-            vm.fetchMaterials(page: page);
-          }
-        },
-      ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth < 940 ||
+            MediaQuery.textScalerOf(context).scale(12) > 15) {
+          return _materialCards(vm);
+        }
+        return DataTableWidget(
+          key: ValueKey((vm.search, vm.pageSize)),
+          initialFirstRowIndex: (vm.currentPage - 1) * vm.pageSize,
+          rowsPerPage: vm.pageSize,
+          showEmptyRows: false,
+          sortAscending: true,
+          columns: const [
+            DataColumn(label: TableHeader(label: 'MATERIAL')),
+            DataColumn(label: TableHeader(label: 'TYPE / THICKNESS')),
+            DataColumn(label: TableHeader(label: 'BRAND / DESIGN')),
+            DataColumn(label: TableHeader(label: 'COLOR / FINISH')),
+            DataColumn(label: TableHeader(label: 'DEFAULT SIZE / UNIT')),
+            DataColumn(label: TableHeader(label: 'STATUS')),
+            DataColumn(label: TableHeader(label: 'ACTIONS')),
+          ],
+          dataSource: _MaterialsDataSource(
+            materials: vm.materials,
+            totalCount: vm.totalCount,
+            currentPage: vm.currentPage,
+            pageSize: vm.pageSize,
+            isLoading: vm.isLoading,
+            buildRow: (material) => _materialRow(vm, material),
+          ),
+          onPageChanged: (firstRowIndex) {
+            final page = firstRowIndex ~/ vm.pageSize + 1;
+            if (page != vm.currentPage && page <= vm.totalPages) {
+              vm.fetchMaterials(page: page);
+            }
+          },
+        );
+      },
     );
   }
 
-  DataRow _materialRow(MaterialsViewModel vm, MaterialModel material) =>
-      DataRow(
-        cells: [
-          DataCell(TableValue(label: material.name)),
-          DataCell(TableValue(label: material.code)),
-          DataCell(TableValue(label: _labelFor(_materialTypes, material.type))),
-          DataCell(
-            TableValue(
-              label: material.thickness == null
-                  ? '—'
-                  : '${material.thickness} mm',
+  Widget _status(MaterialModel m) => SizedBox(
+    width: 78,
+    child: TableStatusValue(
+      label: m.statusLabel,
+      color: AppColors.statusColor(m.statusLabel.toLowerCase()),
+    ),
+  );
+
+  Widget _actions(MaterialsViewModel vm, MaterialModel m) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      IconButton(
+        tooltip: 'View material details',
+        onPressed: () => _showDetails(vm, m),
+        icon: const Icon(Icons.visibility_outlined, size: 20),
+      ),
+      if (_canManageMaterials) ...[
+        IconButton(
+          tooltip: 'Edit material',
+          onPressed: () => _showMaterialForm(vm, material: m),
+          icon: const Icon(Icons.edit_outlined, size: 20),
+        ),
+        IconButton(
+          tooltip: 'Delete material',
+          onPressed: () => _confirmDelete(vm, m),
+          icon: const Icon(Icons.delete_outline, size: 20),
+        ),
+      ],
+    ],
+  );
+
+  DataRow _materialRow(MaterialsViewModel vm, MaterialModel m) {
+    final a = m.appearance;
+    DataCell pair(
+      String? primary,
+      String? secondary, {
+      double width = 128,
+      bool name = false,
+    }) => DataCell(
+      ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: width),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              primary ?? '—',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTextStyle.labelMedium.medium.copyWith(
+                color: name ? AppColors.primaryColor : AppColors.textPrimary,
+              ),
             ),
-          ),
-          DataCell(TableValue(label: _labelFor(_materialUnits, material.unit))),
-          DataCell(
-            TableStatusValue(
-              label: material.isActive ? 'Active' : 'Inactive',
-              color: AppColors.statusColor(
-                material.isActive ? 'active' : 'inactive',
+            const SizedBox(height: 3),
+            Text(
+              secondary ?? '—',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTextStyle.labelSmall.regular.copyWith(
+                color: AppColors.textSecondary,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    return DataRow(
+      onSelectChanged: (_) => _showDetails(vm, m),
+      cells: [
+        pair(m.name, m.code, width: 200, name: true),
+        pair(m.typeLabel, m.thicknessLabel),
+        pair(a.brand, m.designCode),
+        pair(a.color, a.finish),
+        pair(m.sizeLabel, m.unitLabel, width: 146),
+        DataCell(_status(m)),
+        DataCell(_actions(vm, m)),
+      ],
+    );
+  }
+
+  Widget _materialCards(MaterialsViewModel vm) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      for (final m in vm.materials)
+        BorderedPanel(
+          margin: const EdgeInsets.only(bottom: 12),
+          clipBehavior: Clip.antiAlias,
+          child: Material(
+            color: AppColors.surfaceColor,
+            child: InkWell(
+              onTap: () => _showDetails(vm, m),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(14, 14, 10, 6),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            m.name,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTextStyle.bodySmall.bold,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        _status(m),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      [
+                        m.typeLabel,
+                        if (m.thickness != null) m.thicknessLabel,
+                        if (m.defaultWidth != null || m.defaultHeight != null)
+                          m.sizeLabel,
+                        m.unitLabel,
+                      ].join(' · '),
+                      style: AppTextStyle.bodyXSmall.medium,
+                    ),
+                    if (m.attributeLabels.isNotEmpty || m.designCode != null)
+                      Text(
+                        [...m.attributeLabels, ?m.designCode].join(' · '),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyle.bodyXSmall.regular.copyWith(
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            m.code,
+                            style: AppTextStyle.labelMedium.medium.copyWith(
+                              color: AppColors.primaryColor,
+                            ),
+                          ),
+                        ),
+                        _actions(vm, m),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
-          DataCell(
-            _canManageMaterials
-                ? Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      IconButton(
-                        tooltip: 'Edit material',
-                        onPressed: () =>
-                            _showMaterialForm(vm, material: material),
-                        icon: const Icon(Icons.edit, size: 20),
-                      ),
-                      IconButton(
-                        tooltip: 'Delete material',
-                        onPressed: () => _confirmDelete(vm, material),
-                        icon: const Icon(Icons.delete_outline),
-                      ),
-                    ],
-                  )
-                : const SizedBox.shrink(),
-          ),
-        ],
-      );
+        ),
+      if (vm.totalPages > 1)
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            IconButton(
+              tooltip: 'Previous page',
+              icon: const Icon(Icons.chevron_left),
+              onPressed: vm.currentPage > 1 && !vm.isLoading
+                  ? () => vm.fetchMaterials(page: vm.currentPage - 1)
+                  : null,
+            ),
+            Text('Page ${vm.currentPage} of ${vm.totalPages}'),
+            IconButton(
+              tooltip: 'Next page',
+              icon: const Icon(Icons.chevron_right),
+              onPressed: vm.currentPage < vm.totalPages && !vm.isLoading
+                  ? () => vm.fetchMaterials(page: vm.currentPage + 1)
+                  : null,
+            ),
+          ],
+        ),
+    ],
+  );
+
+  Future<void> _showDetails(
+    MaterialsViewModel vm,
+    MaterialModel material,
+  ) async {
+    final edit = await showDialog<bool>(
+      context: context,
+      builder: (_) => MaterialDetailsDialog(
+        material: material,
+        canEdit: _canManageMaterials,
+      ),
+    );
+    if (edit == true && mounted && _canManageMaterials) {
+      await _showMaterialForm(vm, material: material);
+    }
+  }
 
   Future<void> _showMaterialForm(
     MaterialsViewModel vm, {
@@ -331,9 +513,11 @@ class _MaterialsDataSource extends DataTableSource {
     final pageStartIndex = (currentPage - 1) * pageSize;
     final materialIndex = index - pageStartIndex;
     if (materialIndex < 0 || materialIndex >= materials.length) return null;
+    final row = buildRow(materials[materialIndex]);
     return DataRow.byIndex(
       index: index,
-      cells: buildRow(materials[materialIndex]).cells,
+      onSelectChanged: row.onSelectChanged,
+      cells: row.cells,
     );
   }
 
@@ -360,6 +544,10 @@ class _MaterialFormPageState extends State<MaterialFormPage> {
   final _viewModel = sl<MaterialsViewModel>();
   final _formKey = GlobalKey<FormState>();
   late final Map<String, TextEditingController> _attributes;
+  late final Map<String, String?> _selected;
+  bool _loadingOptions = true;
+  String? _optionsError;
+  bool _nameEdited = false;
   late final TextEditingController _nameController;
   late final TextEditingController _thicknessController;
   late String _type;
@@ -373,10 +561,12 @@ class _MaterialFormPageState extends State<MaterialFormPage> {
   void initState() {
     super.initState();
     final material = widget.material;
+    _selected = {
+      'brand': material?.brand,
+      'color': material?.color,
+      'finish': material?.finish,
+    };
     _attributes = {
-      'brand': TextEditingController(text: material?.brand?.toString() ?? ''),
-      'color': TextEditingController(text: material?.color?.toString() ?? ''),
-      'finish': TextEditingController(text: material?.finish?.toString() ?? ''),
       'designCode': TextEditingController(
         text: material?.designCode?.toString() ?? '',
       ),
@@ -394,10 +584,76 @@ class _MaterialFormPageState extends State<MaterialFormPage> {
     _thicknessController = TextEditingController(
       text: material?.thickness?.toString() ?? '',
     );
-    _type = material?.type ?? _materialTypes.first.$1;
+    _type = material?.type ?? materialTypes.first.$1;
     _grain = material?.grainDirection ?? 'NONE';
-    _unit = material?.unit ?? _materialUnits.first.$1;
+    _unit = material?.unit ?? materialUnits.first.$1;
     _isActive = material?.isActive ?? true;
+    _loadOptions();
+  }
+
+  Future<void> _loadOptions() async {
+    final error = await _viewModel.loadMetadata();
+    if (!mounted) return;
+    setState(() {
+      _loadingOptions = false;
+      _optionsError = error;
+      if (error == null) {
+        _nameEdited =
+            widget.material != null && _nameController.text != _suggestedName();
+        _suggestName();
+      }
+    });
+  }
+
+  String _suggestedName() {
+    final thickness = double.tryParse(_thicknessController.text.trim());
+    final parts = [
+      _viewModel.metadata['brand']?[_selected['brand']],
+      _labelFor(materialTypes, _type),
+      if (thickness != null && thickness.isFinite && thickness > 0)
+        '${thickness.toString().replaceFirst(RegExp(r'\.0$'), '')} mm',
+      _viewModel.metadata['color']?[_selected['color']],
+      _viewModel.metadata['finish']?[_selected['finish']],
+      _attributes['designCode']!.text.trim(),
+    ];
+    return parts.whereType<String>().where((s) => s.isNotEmpty).join(' ');
+  }
+
+  void _suggestName() {
+    if (_nameEdited) return;
+    final name = _suggestedName();
+    if (_nameController.text != name) _nameController.text = name;
+  }
+
+  Widget _optionField(String key, String label) {
+    final options = _viewModel.metadata[key]!;
+    void select(String? value) {
+      _selected[key] = value;
+      _suggestName();
+    }
+
+    return AutoCompleteWidget<String>(
+      labelText: label,
+      hintText: 'Select ${label.toLowerCase()} (optional)',
+      options: options.keys.toList(),
+      initialValue: options[_selected[key]],
+      displayStringForOption: (key) => options[key]!,
+      onSelected: select,
+      onChanged: (text) => select(
+        options.entries
+            .where((e) => e.value.toLowerCase() == text.trim().toLowerCase())
+            .firstOrNull
+            ?.key,
+      ),
+      validator: (text) {
+        if ((text ?? '').trim().isEmpty && _selected[key] == null) return null;
+        if (options[_selected[key]]?.toLowerCase() ==
+            text?.trim().toLowerCase()) {
+          return null;
+        }
+        return 'Select a listed ${label.toLowerCase()} or clear the field.';
+      },
+    );
   }
 
   @override
@@ -447,103 +703,137 @@ class _MaterialFormPageState extends State<MaterialFormPage> {
                 ),
                 const SizedBox(height: 12),
                 Expanded(
-                  child: Form(
-                    key: _formKey,
-                    child: Column(
-                      children: [
-                        Expanded(
-                          child: SingleChildScrollView(
-                            padding: const EdgeInsets.only(right: 4),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                if (widget.material != null) ...[
-                                  Text('Code: ${widget.material!.code}'),
-                                  const SizedBox(height: 12),
-                                ],
-                                _twoFields(_nameField(), _typeField()),
-                                const SizedBox(height: 16),
-                                _twoFields(_thicknessField(), _unitField()),
-                                const SizedBox(height: 16),
-                                _twoFields(
-                                  _attributeField('brand', 'Brand'),
-                                  _attributeField('color', 'Color'),
-                                ),
-                                const SizedBox(height: 16),
-                                _twoFields(
-                                  _attributeField('finish', 'Finish'),
-                                  _attributeField('designCode', 'Design code'),
-                                ),
-                                const SizedBox(height: 16),
-                                _twoFields(
-                                  _attributeField(
-                                    'defaultWidth',
-                                    'Default sheet width (mm)',
-                                    numeric: true,
-                                  ),
-                                  _attributeField(
-                                    'defaultHeight',
-                                    'Default sheet height (mm)',
-                                    numeric: true,
-                                  ),
-                                ),
-                                const SizedBox(height: 16),
-                                _twoFields(
-                                  _dropdownField(
-                                    label: 'Default grain direction',
-                                    value: _grain,
-                                    options: const [
-                                      ('NONE', 'None'),
-                                      ('LENGTH', 'Length'),
-                                      ('WIDTH', 'Width'),
+                  child: _loadingOptions
+                      ? const Center(child: CircularProgressIndicator())
+                      : _optionsError != null
+                      ? Center(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(_optionsError!),
+                              ButtonWidget.secondary(
+                                label: 'Retry',
+                                onPressed: () {
+                                  setState(() => _loadingOptions = true);
+                                  _loadOptions();
+                                },
+                              ),
+                            ],
+                          ),
+                        )
+                      : Form(
+                          key: _formKey,
+                          child: Column(
+                            children: [
+                              Expanded(
+                                child: SingleChildScrollView(
+                                  padding: const EdgeInsets.only(right: 4),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: [
+                                      if (widget.material != null) ...[
+                                        Text('Code: ${widget.material!.code}'),
+                                        const SizedBox(height: 12),
+                                      ],
+                                      _twoFields(_nameField(), _typeField()),
+                                      const SizedBox(height: 16),
+                                      _twoFields(
+                                        _thicknessField(),
+                                        _unitField(),
+                                      ),
+                                      const SizedBox(height: 16),
+                                      _twoFields(
+                                        _optionField('brand', 'Brand'),
+                                        _optionField('color', 'Color'),
+                                      ),
+                                      const SizedBox(height: 16),
+                                      _twoFields(
+                                        _optionField('finish', 'Finish'),
+                                        _attributeField(
+                                          'designCode',
+                                          'Design code',
+                                        ),
+                                      ),
+                                      const SizedBox(height: 8),
+                                      Text(
+                                        "Can't find a brand, color or finish? Contact Deevotics support.",
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodySmall,
+                                      ),
+                                      const SizedBox(height: 16),
+                                      _twoFields(
+                                        _attributeField(
+                                          'defaultWidth',
+                                          'Default sheet width (mm)',
+                                          numeric: true,
+                                        ),
+                                        _attributeField(
+                                          'defaultHeight',
+                                          'Default sheet height (mm)',
+                                          numeric: true,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 16),
+                                      _twoFields(
+                                        _dropdownField(
+                                          label: 'Default grain direction',
+                                          value: _grain,
+                                          options: const [
+                                            ('NONE', 'None'),
+                                            ('LENGTH', 'Length'),
+                                            ('WIDTH', 'Width'),
+                                          ],
+                                          onChanged: (value) =>
+                                              setState(() => _grain = value),
+                                        ),
+                                        _statusField(),
+                                      ),
+                                      const SizedBox(height: 16),
+                                      _attributeField(
+                                        'specification',
+                                        'Specification',
+                                      ),
+                                      const SizedBox(height: 14),
+                                      if (_error != null)
+                                        Align(
+                                          alignment: Alignment.centerLeft,
+                                          child: Text(
+                                            _error!,
+                                            style: const TextStyle(
+                                              color: Colors.red,
+                                            ),
+                                          ),
+                                        ),
                                     ],
-                                    onChanged: (value) =>
-                                        setState(() => _grain = value),
                                   ),
-                                  _statusField(),
                                 ),
-                                const SizedBox(height: 16),
-                                _attributeField(
-                                  'specification',
-                                  'Specification',
-                                ),
-                                const SizedBox(height: 14),
-                                if (_error != null)
-                                  Align(
-                                    alignment: Alignment.centerLeft,
-                                    child: Text(
-                                      _error!,
-                                      style: const TextStyle(color: Colors.red),
-                                    ),
+                              ),
+                              const SizedBox(height: 16),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                children: [
+                                  ButtonWidget.secondary(
+                                    label: 'Cancel',
+                                    onPressed: _isSaving
+                                        ? null
+                                        : () => Navigator.pop(context),
                                   ),
-                              ],
-                            ),
+                                  const SizedBox(width: 10),
+                                  ButtonWidget.primary(
+                                    label: _isSaving
+                                        ? 'Saving...'
+                                        : widget.material == null
+                                        ? 'Create'
+                                        : 'Save changes',
+                                    onPressed: _isSaving ? null : _submit,
+                                  ),
+                                ],
+                              ),
+                            ],
                           ),
                         ),
-                        const SizedBox(height: 16),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            ButtonWidget.secondary(
-                              label: 'Cancel',
-                              onPressed: _isSaving
-                                  ? null
-                                  : () => Navigator.pop(context),
-                            ),
-                            const SizedBox(width: 10),
-                            ButtonWidget.primary(
-                              label: _isSaving
-                                  ? 'Saving...'
-                                  : widget.material == null
-                                  ? 'Create'
-                                  : 'Save changes',
-                              onPressed: _isSaving ? null : _submit,
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
                 ),
               ],
             ),
@@ -572,6 +862,7 @@ class _MaterialFormPageState extends State<MaterialFormPage> {
   Widget _attributeField(String key, String label, {bool numeric = false}) =>
       TextFormFieldWidget(
         controller: _attributes[key]!,
+        onChanged: key == 'designCode' ? (_) => _suggestName() : null,
         labelText: label,
         hintText: 'Enter ${label.toLowerCase()} (optional)',
         keyboardType: numeric
@@ -590,6 +881,8 @@ class _MaterialFormPageState extends State<MaterialFormPage> {
 
   Widget _nameField() => TextFormFieldWidget(
     controller: _nameController,
+    onChanged: (text) =>
+        _nameEdited = text.trim().isNotEmpty && text != _suggestedName(),
     labelText: 'Name',
     hintText: 'Enter material name',
     isRequired: true,
@@ -604,12 +897,16 @@ class _MaterialFormPageState extends State<MaterialFormPage> {
   Widget _typeField() => _dropdownField(
     label: 'Material type',
     value: _type,
-    options: _materialTypes,
-    onChanged: (value) => setState(() => _type = value),
+    options: materialTypes,
+    onChanged: (value) => setState(() {
+      _type = value;
+      _suggestName();
+    }),
   );
 
   Widget _thicknessField() => TextFormFieldWidget(
     controller: _thicknessController,
+    onChanged: (_) => _suggestName(),
     labelText: 'Thickness (mm)',
     isRequired: _unit != 'KG',
     hintText: _unit == 'KG'
@@ -630,7 +927,7 @@ class _MaterialFormPageState extends State<MaterialFormPage> {
   Widget _unitField() => _dropdownField(
     label: 'Unit',
     value: _unit,
-    options: _materialUnits,
+    options: materialUnits,
     onChanged: (value) => setState(() => _unit = value),
   );
 
@@ -669,6 +966,17 @@ class _MaterialFormPageState extends State<MaterialFormPage> {
         )
         ? null
         : 'Select a valid ${label.toLowerCase()}.',
+    onChanged: (text) {
+      final query = text.trim().toLowerCase();
+      final match = options
+          .where(
+            (option) =>
+                option.$2.toLowerCase() == query ||
+                option.$1.toLowerCase() == query,
+          )
+          .firstOrNull;
+      if (match != null && match.$1 != value) onChanged(match.$1);
+    },
     onSelected: onChanged,
   );
 
@@ -681,6 +989,7 @@ class _MaterialFormPageState extends State<MaterialFormPage> {
     final thicknessText = _thicknessController.text.trim();
     final data = <String, dynamic>{
       'name': _nameController.text.trim(),
+      ..._selected,
       for (final field in _attributes.entries)
         field.key: field.key.startsWith('default')
             ? double.tryParse(field.value.text.trim())

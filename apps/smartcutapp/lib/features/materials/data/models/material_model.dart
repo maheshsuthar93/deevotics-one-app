@@ -1,8 +1,12 @@
+/// Attribute → enum key → display label, supplied by the Material Master API.
+typedef MaterialMetadata = Map<String, Map<String, String>>;
+
 class MaterialModel {
   const MaterialModel({
     required this.id,
     required this.companyId,
     required this.name,
+    this.attributeLabels = const [],
     this.brand,
     this.color,
     this.finish,
@@ -24,6 +28,7 @@ class MaterialModel {
   final String id;
   final String companyId;
   final String name;
+  final List<String> attributeLabels;
   final String? brand;
   final String? color;
   final String? finish;
@@ -45,6 +50,8 @@ class MaterialModel {
     id: json['id'] as String,
     companyId: json['companyId'] as String,
     name: json['name'] as String,
+    attributeLabels:
+        (json['attributeLabels'] as List?)?.cast<String>() ?? const [],
     brand: json['brand'] as String?,
     color: json['color'] as String?,
     finish: json['finish'] as String?,

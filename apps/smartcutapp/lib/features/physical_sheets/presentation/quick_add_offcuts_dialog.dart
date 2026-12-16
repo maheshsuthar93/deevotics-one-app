@@ -160,15 +160,10 @@ class _QuickAddOffcutsDialogState extends State<_QuickAddOffcutsDialog> {
                     if (selected != null)
                       Text(
                         [
-                              '${selected.thickness} mm thick',
-                              selected.type,
-                              selected.brand,
-                              selected.color,
-                              selected.finish,
-                            ]
-                            .whereType<String>()
-                            .where((v) => v.isNotEmpty)
-                            .join(' · '),
+                          '${selected.thickness} mm thick',
+                          selected.type,
+                          ...selected.attributeLabels,
+                        ].where((v) => v.isNotEmpty).join(' · '),
                       ),
                     AutoCompleteWidget(
                       labelText: 'Warehouse',
@@ -220,10 +215,6 @@ class _QuickAddOffcutsDialogState extends State<_QuickAddOffcutsDialog> {
                       spacing: 8,
                       runSpacing: 8,
                       children: [
-                        TextButton(
-                          onPressed: saving ? null : close,
-                          child: const Text('Cancel'),
-                        ),
                         IntrinsicWidth(
                           child: ButtonWidget.secondary(
                             label: 'Save',
