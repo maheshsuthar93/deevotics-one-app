@@ -1,0 +1,94 @@
+name: Deploy Deevotics One Web
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deevotics-one-web-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build, Test and Deploy Flutter Web
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    defaults:
+      run:
+        working-directory: apps/smartcutapp
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.7'
+          channel: stable
+          cache: true
+
+      - name: Verify Flutter version
+        run: flutter --version
+
+      - name: Install Flutter dependencies
+        run: flutter pub get --enforce-lockfile
+
+      - name: Analyze source code
+        run: flutter analyze --no-fatal-infos
+
+      - name: Run Flutter tests
+        run: flutter test
+
+      - name: Build Flutter Web
+        run: |
+          flutter build web --release \
+            --dart-define=API_BASE_URL=https://api-one.deevotics.com
+
+      - name: Verify build output
+        run: |
+          test -f build/web/index.html
+          test -f build/web/main.dart.js
+          du -sh build/web
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.24.0'
+
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: apps/smartcutapp
+          command: deploy
+
+      - name: Verify production website
+        run: |
+          curl --fail --silent --show-error \
+            --retry 3 \
+            --max-time 30 \
+            https://one.deevotics.com/ \
+            -o /dev/null
+
+      - name: Verify SPA deep link
+        run: |
+          curl --fail --silent --show-error \
+            --max-time 30 \
+            https://one.deevotics.com/login \
+            -o /dev/null
+
+      - name: Deployment summary
+        run: |
+          echo "## Deevotics One Web deployed" >> "$GITHUB_STEP_SUMMARY"
+          echo "Commit: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          echo "Website: https://one.deevotics.com" >> "$GITHUB_STEP_SUMMARY"
+          echo "API: https://api-one.deevotics.com" >> "$GITHUB_STEP_SUMMARY"
+
