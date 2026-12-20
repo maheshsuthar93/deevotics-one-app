@@ -1,7 +1,7 @@
 import 'package:deevotics_one/core/enums/enums.dart';
+import 'package:deevotics_one/core/theme/app_colors.dart';
 import 'package:deevotics_one/features/layout_view/data/model/optimization_material_group_model.dart';
 import 'package:deevotics_one/features/layout_view/presentation/extensions/optimization_material_group_mapper.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -15,7 +15,7 @@ void main() {
       expect(result?.pieceId, 'piece-1');
       expect(result?.label, 'Boring');
       expect(result?.sequenceOrder, 2);
-      expect(result?.color, const Color(0xFF9E9E9E));
+      expect(result?.color, AppColors.pendingColor);
     });
 
     test('colors the stripe using the current process status', () {
@@ -23,7 +23,7 @@ void main() {
         _process('cutting-id', ProcessStatus.inProgress),
       ]).sheetStatusUpdateFor(_processTypes);
 
-      expect(result?.color, const Color(0xFF2196F3));
+      expect(result?.color, AppColors.inProgressColor);
     });
 
     test('uses the final process when all processes are completed', () {
@@ -33,7 +33,7 @@ void main() {
       ]).sheetStatusUpdateFor(_processTypes);
 
       expect(result?.label, 'Boring');
-      expect(result?.color, const Color(0xFF4CAF50));
+      expect(result?.color, AppColors.completedColor);
     });
 
     test('uses the failed status color for a failed current process', () {
@@ -41,7 +41,7 @@ void main() {
         _process('cutting-id', ProcessStatus.failed),
       ]).sheetStatusUpdateFor(_processTypes);
 
-      expect(result?.color, const Color(0xFFF44336));
+      expect(result?.color, AppColors.rejectedColor);
     });
 
     test('returns no status when the piece has no process master records', () {
@@ -52,7 +52,7 @@ void main() {
       final result = _optimizationPiece([]).sheetStatusUpdateFor(_processTypes);
 
       expect(result?.label, 'Cutting');
-      expect(result?.color, const Color(0xFF9E9E9E));
+      expect(result?.color, AppColors.pendingColor);
     });
   });
 }

@@ -1,8 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'enums.g.dart';
-
-@JsonEnum(alwaysCreate: true)
 enum UserRole {
   @JsonValue('ADMIN')
   admin,
@@ -14,7 +11,6 @@ enum UserRole {
   sales,
 }
 
-@JsonEnum(alwaysCreate: true)
 enum UserStatus {
   @JsonValue('ACTIVE')
   active,
@@ -24,7 +20,6 @@ enum UserStatus {
   suspended,
 }
 
-@JsonEnum(alwaysCreate: true)
 enum SubscriptionStatus {
   @JsonValue('PENDING')
   pending,
@@ -54,7 +49,6 @@ extension SubscriptionStatusLabel on SubscriptionStatus {
   };
 }
 
-@JsonEnum(alwaysCreate: true)
 enum BillingCycle {
   @JsonValue('MONTHLY')
   monthly,
@@ -74,7 +68,6 @@ extension BillingCycleOption on BillingCycle {
   };
 }
 
-@JsonEnum(alwaysCreate: true)
 enum SubscriptionPricingType {
   @JsonValue('STANDARD')
   standard,
@@ -94,7 +87,6 @@ extension SubscriptionPricingTypeOption on SubscriptionPricingType {
   };
 }
 
-@JsonEnum(alwaysCreate: true)
 enum SubscriptionSupplyType {
   @JsonValue('INTRA_STATE')
   intraState,
@@ -118,7 +110,6 @@ extension SubscriptionSupplyTypeOption on SubscriptionSupplyType {
   };
 }
 
-@JsonEnum(alwaysCreate: true)
 enum TaxRegistrationStatus {
   @JsonValue('REGISTERED')
   registered,
@@ -138,7 +129,6 @@ extension TaxRegistrationStatusOption on TaxRegistrationStatus {
   };
 }
 
-@JsonEnum(alwaysCreate: true)
 enum SubscriptionPaymentStatus {
   @JsonValue('PENDING')
   pending,
@@ -154,7 +144,6 @@ extension SubscriptionPaymentStatusLabel on SubscriptionPaymentStatus {
   String get label => name.toUpperCase();
 }
 
-@JsonEnum(alwaysCreate: true)
 enum PaymentMethod {
   @JsonValue('UPI')
   upi,
@@ -186,7 +175,6 @@ extension PaymentMethodLabel on PaymentMethod {
   };
 }
 
-@JsonEnum(alwaysCreate: true)
 enum CustomerStatus {
   @JsonValue('ACTIVE')
   active,
@@ -194,7 +182,6 @@ enum CustomerStatus {
   inActive,
 }
 
-@JsonEnum(alwaysCreate: true)
 enum OrderStatus {
   @JsonValue('DRAFT')
   draft,
@@ -212,7 +199,6 @@ enum OrderStatus {
   cancelled,
 }
 
-@JsonEnum(alwaysCreate: true)
 enum ProjectStatus {
   @JsonValue('PLANNING')
   planning,
@@ -228,7 +214,6 @@ enum ProjectStatus {
   unknown,
 }
 
-@JsonEnum(alwaysCreate: true)
 enum ProductionStatus {
   @JsonValue('PENDING')
   pending,
@@ -242,7 +227,6 @@ enum ProductionStatus {
   unknown,
 }
 
-@JsonEnum(alwaysCreate: true)
 enum SheetType {
   @JsonValue('FULL')
   full,
@@ -252,7 +236,6 @@ enum SheetType {
   unknown,
 }
 
-@JsonEnum(alwaysCreate: true)
 enum SheetStatus {
   @JsonValue('AVAILABLE')
   available,
@@ -268,7 +251,6 @@ enum SheetStatus {
   unknown,
 }
 
-@JsonEnum(alwaysCreate: true)
 enum HardwareType {
   @JsonValue('DRAWER_SYSTEM')
   drawerSystem,
@@ -305,7 +287,6 @@ enum HardwareType {
   other,
 }
 
-@JsonEnum(alwaysCreate: true)
 enum HardwareUnit {
   @JsonValue('PCS')
   pcs,
@@ -336,7 +317,6 @@ enum MachineType {
   other,
 }
 
-@JsonEnum(alwaysCreate: true)
 enum InventoryStatus {
   @JsonValue('AVAILABLE')
   available,
@@ -348,7 +328,6 @@ enum InventoryStatus {
   scrap,
 }
 
-@JsonEnum(alwaysCreate: true)
 enum StockMovementType {
   @JsonValue('ADMIN')
   inStock,
@@ -364,7 +343,6 @@ enum StockMovementType {
   unknown,
 }
 
-@JsonEnum(alwaysCreate: true)
 enum ShipmentStatus {
   @JsonValue('PENDING')
   pending,
@@ -380,7 +358,6 @@ enum ShipmentStatus {
   unknown,
 }
 
-@JsonEnum(alwaysCreate: true)
 enum DriverStatus {
   @JsonValue('ADMIN')
   active,
@@ -392,7 +369,6 @@ enum DriverStatus {
   unknown,
 }
 
-@JsonEnum(alwaysCreate: true)
 enum BoardStatus {
   @JsonValue('ADMIN')
   pending,
@@ -406,7 +382,6 @@ enum BoardStatus {
   unknown,
 }
 
-@JsonEnum(alwaysCreate: true)
 enum AllocationStrategy {
   @JsonValue('ADMIN')
   auto,
@@ -422,7 +397,6 @@ enum AllocationStrategy {
   unknown,
 }
 
-@JsonEnum(alwaysCreate: true)
 enum PackageStatus {
   @JsonValue('ADMIN')
   packing,
@@ -434,7 +408,6 @@ enum PackageStatus {
   unknown,
 }
 
-@JsonEnum(alwaysCreate: true)
 enum PackingStatus {
   @JsonValue('ADMIN')
   notPacked,
@@ -446,7 +419,6 @@ enum PackingStatus {
   unknown,
 }
 
-@JsonEnum(alwaysCreate: true)
 enum InventoryType {
   @JsonValue('SHEET')
   sheet,
@@ -460,7 +432,6 @@ enum InventoryType {
   unknown,
 }
 
-@JsonEnum(alwaysCreate: true)
 enum MaterialType {
   @JsonValue('MDF')
   mdf,
@@ -486,7 +457,6 @@ enum MaterialType {
 
 enum ScreenType { mobile, tablet, desktop }
 
-@JsonEnum(alwaysCreate: true)
 enum PieceStatus {
   @JsonValue('PENDING')
   pending,
@@ -498,7 +468,6 @@ enum PieceStatus {
   completed,
 }
 
-@JsonEnum(alwaysCreate: true)
 enum WarehouseStatus {
   @JsonValue('ACTIVE')
   active,
@@ -508,7 +477,6 @@ enum WarehouseStatus {
   underMaintenance,
 }
 
-@JsonEnum(alwaysCreate: true)
 enum OptimizationStatus {
   @JsonValue('DRAFT')
   draft,
@@ -522,7 +490,6 @@ enum OptimizationStatus {
   unknown,
 }
 
-@JsonEnum(alwaysCreate: true)
 enum MaterialGroupStatus {
   @JsonValue('READY')
   ready,
@@ -536,7 +503,6 @@ enum MaterialGroupStatus {
   unknown,
 }
 
-@JsonEnum(alwaysCreate: true)
 enum LayoutStatus {
   @JsonValue('GENERATED')
   generated,
@@ -552,7 +518,6 @@ enum LayoutStatus {
   unknown,
 }
 
-@JsonEnum(alwaysCreate: true)
 enum GrainDirection {
   @JsonValue('LENGTH')
   length,
@@ -570,7 +535,6 @@ extension GrainDirectionLabel on GrainDirection {
   };
 }
 
-@JsonEnum(alwaysCreate: true)
 enum ProcessStatus {
   @JsonValue('PENDING')
   pending,
@@ -582,7 +546,6 @@ enum ProcessStatus {
   failed,
 }
 
-@JsonEnum(alwaysCreate: true)
 enum RemainingAreaStatus {
   @JsonValue('PENDING')
   pending,
@@ -592,7 +555,6 @@ enum RemainingAreaStatus {
   scrap,
 }
 
-@JsonEnum(alwaysCreate: true)
 enum ItemStatus {
   @JsonValue('PENDING')
   pending,
