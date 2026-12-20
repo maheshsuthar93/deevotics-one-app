@@ -17,6 +17,7 @@ void main() {
         addTearDown(tester.view.resetPhysicalSize);
         addTearDown(tester.view.resetDevicePixelRatio);
         final requests = <RequestOptions>[];
+        var empty = true;
         final dio = Dio();
         dio.interceptors.add(
           InterceptorsWrapper(
@@ -36,15 +37,27 @@ void main() {
                     'pagination': {
                       'page': page,
                       'limit': 8,
-                      'total': multiple ? 9 : 1,
-                      'totalPages': multiple ? 2 : 1,
+                      'total': empty
+                          ? 0
+                          : multiple
+                          ? 9
+                          : 1,
+                      'totalPages': empty
+                          ? 1
+                          : multiple
+                          ? 2
+                          : 1,
                       'analytics': {
                         'all': 1,
                         'counts': {'PENDING': 1},
                       },
                     },
                     'data': [
-                      for (int i = 0; i < (multiple && page == 1 ? 8 : 1); i++)
+                      for (
+                        int i = 0;
+                        !empty && i < (multiple && page == 1 ? 8 : 1);
+                        i++
+                      )
                         {
                           'id': '12345',
                           'currency': 'INR',
@@ -93,6 +106,14 @@ void main() {
             ),
           ),
         );
+        await tester.pumpAndSettle();
+        expect(find.byType(EmptyStateWidget), findsOneWidget);
+        expect(
+          find.text(payment ? 'No payments yet' : 'No invoices yet'),
+          findsOneWidget,
+        );
+        empty = false;
+        await tester.tap(find.text('Refresh'));
         await tester.pumpAndSettle();
         expect(find.byType(DataTableWidget), findsOneWidget);
         expect(find.byType(TableStatusValue), findsWidgets);

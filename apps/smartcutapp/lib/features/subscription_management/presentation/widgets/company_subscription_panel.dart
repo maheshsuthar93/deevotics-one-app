@@ -83,9 +83,10 @@ class _CompanySubscriptionPanelState extends State<CompanySubscriptionPanel> {
       spacing: 12,
       children: [
         if (subscription == null)
-          const InfoCardWidget(
+          const EmptyStateWidget(
             title: 'No subscription yet',
-            subtitle: 'A Super Admin can start a trial or prepare a paid subscription for your company.',
+            description:
+                'Contact your Super Admin to start a trial or assign a plan.',
             icon: Icons.receipt_long_outlined,
           )
         else ...[

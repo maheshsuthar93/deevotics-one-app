@@ -240,13 +240,26 @@ class _PlatformBillingPageState extends State<PlatformBillingPage> {
                         () => _load(page),
                       )
                     : rows.isEmpty
-                    ? _empty(
-                        _filtered ? 'No matching $_name' : 'No $_name yet',
-                        _payments
-                            ? Icons.payments_outlined
-                            : Icons.receipt_long_outlined,
-                        _filtered ? 'Clear filters' : 'Refresh',
-                        _filtered ? _clear : () => _load(),
+                    ? SingleChildScrollView(
+                        child: EmptyStateWidget(
+                          title: _filtered
+                              ? 'No matching $_name'
+                              : 'No $_name yet',
+                          description: _filtered
+                              ? 'Try changing your search or status filter.'
+                              : _payments
+                              ? 'Payments will appear here once submitted.'
+                              : 'Invoices will appear here once created.',
+                          icon: _payments
+                              ? Icons.payments_outlined
+                              : Icons.receipt_long_outlined,
+                          action: TextButton(
+                            onPressed: _filtered ? _clear : () => _load(),
+                            child: Text(
+                              _filtered ? 'Clear filters' : 'Refresh',
+                            ),
+                          ),
+                        ),
                       )
                     : SingleChildScrollView(
                         child: SizedBox(
