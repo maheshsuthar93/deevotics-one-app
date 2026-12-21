@@ -25,6 +25,18 @@ RouteBase get $basePageRoute => ShellRouteData.$route(
       path: '/quotations',
       hasOverriddenOnExit: false,
       factory: $QuotationsRoute._fromState,
+      routes: [
+        GoRouteData.$route(
+          path: 'create-quotation',
+          hasOverriddenOnExit: false,
+          factory: $CreateQuotationRoute._fromState,
+        ),
+        GoRouteData.$route(
+          path: 'edit-quotation/:id',
+          hasOverriddenOnExit: false,
+          factory: $EditQuotationRoute._fromState,
+        ),
+      ],
     ),
     GoRouteData.$route(
       path: '/orders',
@@ -322,6 +334,52 @@ mixin $QuotationsRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/quotations');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $CreateQuotationRoute on GoRouteData {
+  static CreateQuotationRoute _fromState(GoRouterState state) =>
+      const CreateQuotationRoute();
+
+  @override
+  String get location => GoRouteData.$location('/quotations/create-quotation');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $EditQuotationRoute on GoRouteData {
+  static EditQuotationRoute _fromState(GoRouterState state) =>
+      EditQuotationRoute(id: state.pathParameters['id']!);
+
+  EditQuotationRoute get _self => this as EditQuotationRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/quotations/edit-quotation/${Uri.encodeComponent(_self.id)}',
+  );
 
   @override
   void go(BuildContext context) => context.go(location);

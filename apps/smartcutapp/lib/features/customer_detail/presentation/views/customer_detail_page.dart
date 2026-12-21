@@ -1,3 +1,4 @@
+import 'package:deevotics_one/core/auth/company_access.dart';
 import 'package:deevotics_one/core/core.dart';
 import 'package:deevotics_one/core/core_injection.dart';
 import 'package:deevotics_one/features/customers/data/models/customer_model.dart';
@@ -100,7 +101,8 @@ class _CustomerDetailPageState extends BaseState<CustomerDetailPage> {
                         title: 'Activity',
                         details: [
                           _detail('Projects', '${customer.projectCount}'),
-                          _detail('Orders', '${customer.orderCount}'),
+                          if (companyAccess.allows('orders'))
+                            _detail('Orders', '${customer.orderCount}'),
                           _detail('Created', _formatDate(customer.createdAt)),
                           _detail(
                             'Last updated',

@@ -596,7 +596,10 @@ class _DetailsState extends State<_Details> {
         'Plan': row['planNameSnapshot'],
         'Type': _label(row['type']),
         'Billing cycle': _label(row['billingCycle']),
-        'Factories': row['newFactoryCount'],
+        if (row['newFactoryCount'] == 0)
+          'Billing': 'Per company'
+        else
+          'Factories': row['newFactoryCount'],
         'Period':
             "${_date(row['billingPeriodStart'])} – ${_date(row['billingPeriodEnd'])}",
         'Subtotal': _money(row, row['subtotal']),

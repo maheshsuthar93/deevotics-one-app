@@ -13,6 +13,7 @@ class ButtonWidget extends StatelessWidget {
     this.icon,
     this.iconPosition = IconPosition.right,
     this.spacing = 8,
+    this.compact = false,
     this.iconColor = Colors.white,
     this.borderColor,
   }) : type = ButtonType.primary;
@@ -24,6 +25,7 @@ class ButtonWidget extends StatelessWidget {
     this.icon,
     this.iconPosition = IconPosition.right,
     this.spacing = 8,
+    this.compact = false,
     this.iconColor = Colors.white,
     this.borderColor,
   }) : type = ButtonType.primary;
@@ -35,6 +37,7 @@ class ButtonWidget extends StatelessWidget {
     this.icon,
     this.iconPosition = IconPosition.right,
     this.spacing = 8,
+    this.compact = false,
     this.iconColor = Colors.white,
     this.borderColor = AppColors.primaryColor,
   }) : type = ButtonType.secondary;
@@ -46,6 +49,7 @@ class ButtonWidget extends StatelessWidget {
     this.icon,
     this.iconPosition = IconPosition.right,
     this.spacing = 8,
+    this.compact = false,
     this.iconColor = Colors.white,
     this.borderColor = Colors.red,
   }) : type = ButtonType.danger;
@@ -56,11 +60,69 @@ class ButtonWidget extends StatelessWidget {
   final IconData? icon;
   final IconPosition iconPosition;
   final double spacing;
+  final bool compact;
   final Color iconColor;
   final Color? borderColor;
 
   @override
   Widget build(BuildContext context) {
+    if (compact) {
+      final outlined = type == ButtonType.secondary;
+      final color = type == ButtonType.danger
+          ? AppColors.rejectedColor
+          : AppColors.primaryColor;
+      final style = ButtonStyle(
+        minimumSize: const WidgetStatePropertyAll(Size(64, 40)),
+        padding: const WidgetStatePropertyAll(
+          EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        ),
+        shape: WidgetStatePropertyAll(
+          RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppSize.borderRadius),
+          ),
+        ),
+        foregroundColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.disabled)
+              ? null
+              : outlined
+              ? color
+              : Colors.white,
+        ),
+        backgroundColor: WidgetStateProperty.resolveWith(
+          (states) =>
+              states.contains(WidgetState.disabled) || outlined ? null : color,
+        ),
+        side: outlined
+            ? WidgetStatePropertyAll(BorderSide(color: borderColor ?? color))
+            : null,
+      );
+      final content = Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: spacing,
+        children: [
+          if (icon != null && iconPosition == IconPosition.left)
+            Icon(icon, size: 18),
+          Flexible(
+            child: Text(
+              label,
+              textAlign: TextAlign.center,
+              style: AppTextStyle.labelLarge.semiBold.copyWith(
+                color: onPressed == null
+                    ? Theme.of(context).disabledColor
+                    : outlined
+                    ? color
+                    : Colors.white,
+              ),
+            ),
+          ),
+          if (icon != null && iconPosition == IconPosition.right)
+            Icon(icon, size: 18),
+        ],
+      );
+      return outlined
+          ? OutlinedButton(style: style, onPressed: onPressed, child: content)
+          : FilledButton(style: style, onPressed: onPressed, child: content);
+    }
     switch (type) {
       case ButtonType.primary:
         return _buildPrimaryButton();

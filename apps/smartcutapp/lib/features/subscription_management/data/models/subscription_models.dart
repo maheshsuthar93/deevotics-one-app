@@ -55,6 +55,7 @@ abstract class CompanySubscriptionModel with _$CompanySubscriptionModel {
     required String planId,
     required SubscriptionStatus status,
     required BillingCycle billingCycle,
+    @Default('STANDARD') String pricingType,
     required int licensedFactoryCount,
     required String planNameSnapshot,
     @JsonKey(fromJson: _asString) required String unitPriceSnapshot,

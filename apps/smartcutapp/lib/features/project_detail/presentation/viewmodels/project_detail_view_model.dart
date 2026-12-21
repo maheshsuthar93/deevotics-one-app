@@ -1,3 +1,4 @@
+import 'package:deevotics_one/core/auth/company_access.dart';
 import 'package:flutter/material.dart';
 
 import '../../../projects/data/models/project_detail_model.dart';
@@ -37,6 +38,12 @@ class ProjectDetailViewModel extends ChangeNotifier {
       (project) => _project = project,
     );
 
+    if (!companyAccess.allows("orders")) {
+      _orders = [];
+      _isLoading = false;
+      notifyListeners();
+      return;
+    }
     final firstPage = await getOrders(page: 1, limit: 100);
     var totalPages = 1;
     final allOrders = <OrderModel>[];

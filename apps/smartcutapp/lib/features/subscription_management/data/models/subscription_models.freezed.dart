@@ -619,7 +619,7 @@ as String?,
 /// @nodoc
 mixin _$CompanySubscriptionModel {
 
- String get id; String get companyId; String get planId; SubscriptionStatus get status; BillingCycle get billingCycle; int get licensedFactoryCount; String get planNameSnapshot;@JsonKey(fromJson: _asString) String get unitPriceSnapshot;@JsonKey(fromJson: _asString) String get totalAmountSnapshot; String get currency; dynamic get company; dynamic get plan; DateTime? get trialStartAt; DateTime? get trialEndAt; DateTime? get startDate; DateTime? get endDate; DateTime? get gracePeriodEndAt; DateTime? get activatedAt; DateTime? get suspendedAt; List<SubscriptionPaymentModel> get payments; List<dynamic> get invoices;
+ String get id; String get companyId; String get planId; SubscriptionStatus get status; BillingCycle get billingCycle; String get pricingType; int get licensedFactoryCount; String get planNameSnapshot;@JsonKey(fromJson: _asString) String get unitPriceSnapshot;@JsonKey(fromJson: _asString) String get totalAmountSnapshot; String get currency; dynamic get company; dynamic get plan; DateTime? get trialStartAt; DateTime? get trialEndAt; DateTime? get startDate; DateTime? get endDate; DateTime? get gracePeriodEndAt; DateTime? get activatedAt; DateTime? get suspendedAt; List<SubscriptionPaymentModel> get payments; List<dynamic> get invoices;
 /// Create a copy of CompanySubscriptionModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -633,20 +633,20 @@ $CompanySubscriptionModelCopyWith<CompanySubscriptionModel> get copyWith => _$Co
 @override
 bool operator ==(Object other) {
   final _this = this as CompanySubscriptionModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CompanySubscriptionModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.companyId, _this.companyId) || other.companyId == _this.companyId)&&(identical(other.planId, _this.planId) || other.planId == _this.planId)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.billingCycle, _this.billingCycle) || other.billingCycle == _this.billingCycle)&&(identical(other.licensedFactoryCount, _this.licensedFactoryCount) || other.licensedFactoryCount == _this.licensedFactoryCount)&&(identical(other.planNameSnapshot, _this.planNameSnapshot) || other.planNameSnapshot == _this.planNameSnapshot)&&(identical(other.unitPriceSnapshot, _this.unitPriceSnapshot) || other.unitPriceSnapshot == _this.unitPriceSnapshot)&&(identical(other.totalAmountSnapshot, _this.totalAmountSnapshot) || other.totalAmountSnapshot == _this.totalAmountSnapshot)&&(identical(other.currency, _this.currency) || other.currency == _this.currency)&&const DeepCollectionEquality().equals(other.company, _this.company)&&const DeepCollectionEquality().equals(other.plan, _this.plan)&&(identical(other.trialStartAt, _this.trialStartAt) || other.trialStartAt == _this.trialStartAt)&&(identical(other.trialEndAt, _this.trialEndAt) || other.trialEndAt == _this.trialEndAt)&&(identical(other.startDate, _this.startDate) || other.startDate == _this.startDate)&&(identical(other.endDate, _this.endDate) || other.endDate == _this.endDate)&&(identical(other.gracePeriodEndAt, _this.gracePeriodEndAt) || other.gracePeriodEndAt == _this.gracePeriodEndAt)&&(identical(other.activatedAt, _this.activatedAt) || other.activatedAt == _this.activatedAt)&&(identical(other.suspendedAt, _this.suspendedAt) || other.suspendedAt == _this.suspendedAt)&&const DeepCollectionEquality().equals(other.payments, _this.payments)&&const DeepCollectionEquality().equals(other.invoices, _this.invoices));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CompanySubscriptionModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.companyId, _this.companyId) || other.companyId == _this.companyId)&&(identical(other.planId, _this.planId) || other.planId == _this.planId)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.billingCycle, _this.billingCycle) || other.billingCycle == _this.billingCycle)&&(identical(other.pricingType, _this.pricingType) || other.pricingType == _this.pricingType)&&(identical(other.licensedFactoryCount, _this.licensedFactoryCount) || other.licensedFactoryCount == _this.licensedFactoryCount)&&(identical(other.planNameSnapshot, _this.planNameSnapshot) || other.planNameSnapshot == _this.planNameSnapshot)&&(identical(other.unitPriceSnapshot, _this.unitPriceSnapshot) || other.unitPriceSnapshot == _this.unitPriceSnapshot)&&(identical(other.totalAmountSnapshot, _this.totalAmountSnapshot) || other.totalAmountSnapshot == _this.totalAmountSnapshot)&&(identical(other.currency, _this.currency) || other.currency == _this.currency)&&const DeepCollectionEquality().equals(other.company, _this.company)&&const DeepCollectionEquality().equals(other.plan, _this.plan)&&(identical(other.trialStartAt, _this.trialStartAt) || other.trialStartAt == _this.trialStartAt)&&(identical(other.trialEndAt, _this.trialEndAt) || other.trialEndAt == _this.trialEndAt)&&(identical(other.startDate, _this.startDate) || other.startDate == _this.startDate)&&(identical(other.endDate, _this.endDate) || other.endDate == _this.endDate)&&(identical(other.gracePeriodEndAt, _this.gracePeriodEndAt) || other.gracePeriodEndAt == _this.gracePeriodEndAt)&&(identical(other.activatedAt, _this.activatedAt) || other.activatedAt == _this.activatedAt)&&(identical(other.suspendedAt, _this.suspendedAt) || other.suspendedAt == _this.suspendedAt)&&const DeepCollectionEquality().equals(other.payments, _this.payments)&&const DeepCollectionEquality().equals(other.invoices, _this.invoices));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as CompanySubscriptionModel;
-  return Object.hashAll([runtimeType,_this.id,_this.companyId,_this.planId,_this.status,_this.billingCycle,_this.licensedFactoryCount,_this.planNameSnapshot,_this.unitPriceSnapshot,_this.totalAmountSnapshot,_this.currency,const DeepCollectionEquality().hash(_this.company),const DeepCollectionEquality().hash(_this.plan),_this.trialStartAt,_this.trialEndAt,_this.startDate,_this.endDate,_this.gracePeriodEndAt,_this.activatedAt,_this.suspendedAt,const DeepCollectionEquality().hash(_this.payments),const DeepCollectionEquality().hash(_this.invoices)]);
+  return Object.hashAll([runtimeType,_this.id,_this.companyId,_this.planId,_this.status,_this.billingCycle,_this.pricingType,_this.licensedFactoryCount,_this.planNameSnapshot,_this.unitPriceSnapshot,_this.totalAmountSnapshot,_this.currency,const DeepCollectionEquality().hash(_this.company),const DeepCollectionEquality().hash(_this.plan),_this.trialStartAt,_this.trialEndAt,_this.startDate,_this.endDate,_this.gracePeriodEndAt,_this.activatedAt,_this.suspendedAt,const DeepCollectionEquality().hash(_this.payments),const DeepCollectionEquality().hash(_this.invoices)]);
 }
 
 @override
 String toString() {
   final _this = this as CompanySubscriptionModel;
-  return 'CompanySubscriptionModel(id: ${_this.id}, companyId: ${_this.companyId}, planId: ${_this.planId}, status: ${_this.status}, billingCycle: ${_this.billingCycle}, licensedFactoryCount: ${_this.licensedFactoryCount}, planNameSnapshot: ${_this.planNameSnapshot}, unitPriceSnapshot: ${_this.unitPriceSnapshot}, totalAmountSnapshot: ${_this.totalAmountSnapshot}, currency: ${_this.currency}, company: ${_this.company}, plan: ${_this.plan}, trialStartAt: ${_this.trialStartAt}, trialEndAt: ${_this.trialEndAt}, startDate: ${_this.startDate}, endDate: ${_this.endDate}, gracePeriodEndAt: ${_this.gracePeriodEndAt}, activatedAt: ${_this.activatedAt}, suspendedAt: ${_this.suspendedAt}, payments: ${_this.payments}, invoices: ${_this.invoices})';
+  return 'CompanySubscriptionModel(id: ${_this.id}, companyId: ${_this.companyId}, planId: ${_this.planId}, status: ${_this.status}, billingCycle: ${_this.billingCycle}, pricingType: ${_this.pricingType}, licensedFactoryCount: ${_this.licensedFactoryCount}, planNameSnapshot: ${_this.planNameSnapshot}, unitPriceSnapshot: ${_this.unitPriceSnapshot}, totalAmountSnapshot: ${_this.totalAmountSnapshot}, currency: ${_this.currency}, company: ${_this.company}, plan: ${_this.plan}, trialStartAt: ${_this.trialStartAt}, trialEndAt: ${_this.trialEndAt}, startDate: ${_this.startDate}, endDate: ${_this.endDate}, gracePeriodEndAt: ${_this.gracePeriodEndAt}, activatedAt: ${_this.activatedAt}, suspendedAt: ${_this.suspendedAt}, payments: ${_this.payments}, invoices: ${_this.invoices})';
 }
 
 
@@ -657,7 +657,7 @@ abstract mixin class $CompanySubscriptionModelCopyWith<$Res>  {
   factory $CompanySubscriptionModelCopyWith(CompanySubscriptionModel value, $Res Function(CompanySubscriptionModel) _then) = _$CompanySubscriptionModelCopyWithImpl;
 @useResult
 $Res call({
- String id, String companyId, String planId, SubscriptionStatus status, BillingCycle billingCycle, int licensedFactoryCount, String planNameSnapshot,@JsonKey(fromJson: _asString) String unitPriceSnapshot,@JsonKey(fromJson: _asString) String totalAmountSnapshot, String currency, dynamic company, dynamic plan, DateTime? trialStartAt, DateTime? trialEndAt, DateTime? startDate, DateTime? endDate, DateTime? gracePeriodEndAt, DateTime? activatedAt, DateTime? suspendedAt, List<SubscriptionPaymentModel> payments, List<dynamic> invoices
+ String id, String companyId, String planId, SubscriptionStatus status, BillingCycle billingCycle, String pricingType, int licensedFactoryCount, String planNameSnapshot,@JsonKey(fromJson: _asString) String unitPriceSnapshot,@JsonKey(fromJson: _asString) String totalAmountSnapshot, String currency, dynamic company, dynamic plan, DateTime? trialStartAt, DateTime? trialEndAt, DateTime? startDate, DateTime? endDate, DateTime? gracePeriodEndAt, DateTime? activatedAt, DateTime? suspendedAt, List<SubscriptionPaymentModel> payments, List<dynamic> invoices
 });
 
 
@@ -674,14 +674,15 @@ class _$CompanySubscriptionModelCopyWithImpl<$Res>
 
 /// Create a copy of CompanySubscriptionModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? companyId = null,Object? planId = null,Object? status = null,Object? billingCycle = null,Object? licensedFactoryCount = null,Object? planNameSnapshot = null,Object? unitPriceSnapshot = null,Object? totalAmountSnapshot = null,Object? currency = null,Object? company = freezed,Object? plan = freezed,Object? trialStartAt = freezed,Object? trialEndAt = freezed,Object? startDate = freezed,Object? endDate = freezed,Object? gracePeriodEndAt = freezed,Object? activatedAt = freezed,Object? suspendedAt = freezed,Object? payments = null,Object? invoices = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? companyId = null,Object? planId = null,Object? status = null,Object? billingCycle = null,Object? pricingType = null,Object? licensedFactoryCount = null,Object? planNameSnapshot = null,Object? unitPriceSnapshot = null,Object? totalAmountSnapshot = null,Object? currency = null,Object? company = freezed,Object? plan = freezed,Object? trialStartAt = freezed,Object? trialEndAt = freezed,Object? startDate = freezed,Object? endDate = freezed,Object? gracePeriodEndAt = freezed,Object? activatedAt = freezed,Object? suspendedAt = freezed,Object? payments = null,Object? invoices = null,}) {
   return _then(CompanySubscriptionModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,companyId: null == companyId ? _self.companyId : companyId // ignore: cast_nullable_to_non_nullable
 as String,planId: null == planId ? _self.planId : planId // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as SubscriptionStatus,billingCycle: null == billingCycle ? _self.billingCycle : billingCycle // ignore: cast_nullable_to_non_nullable
-as BillingCycle,licensedFactoryCount: null == licensedFactoryCount ? _self.licensedFactoryCount : licensedFactoryCount // ignore: cast_nullable_to_non_nullable
+as BillingCycle,pricingType: null == pricingType ? _self.pricingType : pricingType // ignore: cast_nullable_to_non_nullable
+as String,licensedFactoryCount: null == licensedFactoryCount ? _self.licensedFactoryCount : licensedFactoryCount // ignore: cast_nullable_to_non_nullable
 as int,planNameSnapshot: null == planNameSnapshot ? _self.planNameSnapshot : planNameSnapshot // ignore: cast_nullable_to_non_nullable
 as String,unitPriceSnapshot: null == unitPriceSnapshot ? _self.unitPriceSnapshot : unitPriceSnapshot // ignore: cast_nullable_to_non_nullable
 as String,totalAmountSnapshot: null == totalAmountSnapshot ? _self.totalAmountSnapshot : totalAmountSnapshot // ignore: cast_nullable_to_non_nullable
@@ -782,10 +783,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String companyId,  String planId,  SubscriptionStatus status,  BillingCycle billingCycle,  int licensedFactoryCount,  String planNameSnapshot, @JsonKey(fromJson: _asString)  String unitPriceSnapshot, @JsonKey(fromJson: _asString)  String totalAmountSnapshot,  String currency,  dynamic company,  dynamic plan,  DateTime? trialStartAt,  DateTime? trialEndAt,  DateTime? startDate,  DateTime? endDate,  DateTime? gracePeriodEndAt,  DateTime? activatedAt,  DateTime? suspendedAt,  List<SubscriptionPaymentModel> payments,  List<dynamic> invoices)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String companyId,  String planId,  SubscriptionStatus status,  BillingCycle billingCycle,  String pricingType,  int licensedFactoryCount,  String planNameSnapshot, @JsonKey(fromJson: _asString)  String unitPriceSnapshot, @JsonKey(fromJson: _asString)  String totalAmountSnapshot,  String currency,  dynamic company,  dynamic plan,  DateTime? trialStartAt,  DateTime? trialEndAt,  DateTime? startDate,  DateTime? endDate,  DateTime? gracePeriodEndAt,  DateTime? activatedAt,  DateTime? suspendedAt,  List<SubscriptionPaymentModel> payments,  List<dynamic> invoices)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CompanySubscriptionModel() when $default != null:
-return $default(_that.id,_that.companyId,_that.planId,_that.status,_that.billingCycle,_that.licensedFactoryCount,_that.planNameSnapshot,_that.unitPriceSnapshot,_that.totalAmountSnapshot,_that.currency,_that.company,_that.plan,_that.trialStartAt,_that.trialEndAt,_that.startDate,_that.endDate,_that.gracePeriodEndAt,_that.activatedAt,_that.suspendedAt,_that.payments,_that.invoices);case _:
+return $default(_that.id,_that.companyId,_that.planId,_that.status,_that.billingCycle,_that.pricingType,_that.licensedFactoryCount,_that.planNameSnapshot,_that.unitPriceSnapshot,_that.totalAmountSnapshot,_that.currency,_that.company,_that.plan,_that.trialStartAt,_that.trialEndAt,_that.startDate,_that.endDate,_that.gracePeriodEndAt,_that.activatedAt,_that.suspendedAt,_that.payments,_that.invoices);case _:
   return orElse();
 
 }
@@ -803,10 +804,10 @@ return $default(_that.id,_that.companyId,_that.planId,_that.status,_that.billing
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String companyId,  String planId,  SubscriptionStatus status,  BillingCycle billingCycle,  int licensedFactoryCount,  String planNameSnapshot, @JsonKey(fromJson: _asString)  String unitPriceSnapshot, @JsonKey(fromJson: _asString)  String totalAmountSnapshot,  String currency,  dynamic company,  dynamic plan,  DateTime? trialStartAt,  DateTime? trialEndAt,  DateTime? startDate,  DateTime? endDate,  DateTime? gracePeriodEndAt,  DateTime? activatedAt,  DateTime? suspendedAt,  List<SubscriptionPaymentModel> payments,  List<dynamic> invoices)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String companyId,  String planId,  SubscriptionStatus status,  BillingCycle billingCycle,  String pricingType,  int licensedFactoryCount,  String planNameSnapshot, @JsonKey(fromJson: _asString)  String unitPriceSnapshot, @JsonKey(fromJson: _asString)  String totalAmountSnapshot,  String currency,  dynamic company,  dynamic plan,  DateTime? trialStartAt,  DateTime? trialEndAt,  DateTime? startDate,  DateTime? endDate,  DateTime? gracePeriodEndAt,  DateTime? activatedAt,  DateTime? suspendedAt,  List<SubscriptionPaymentModel> payments,  List<dynamic> invoices)  $default,) {final _that = this;
 switch (_that) {
 case _CompanySubscriptionModel():
-return $default(_that.id,_that.companyId,_that.planId,_that.status,_that.billingCycle,_that.licensedFactoryCount,_that.planNameSnapshot,_that.unitPriceSnapshot,_that.totalAmountSnapshot,_that.currency,_that.company,_that.plan,_that.trialStartAt,_that.trialEndAt,_that.startDate,_that.endDate,_that.gracePeriodEndAt,_that.activatedAt,_that.suspendedAt,_that.payments,_that.invoices);case _:
+return $default(_that.id,_that.companyId,_that.planId,_that.status,_that.billingCycle,_that.pricingType,_that.licensedFactoryCount,_that.planNameSnapshot,_that.unitPriceSnapshot,_that.totalAmountSnapshot,_that.currency,_that.company,_that.plan,_that.trialStartAt,_that.trialEndAt,_that.startDate,_that.endDate,_that.gracePeriodEndAt,_that.activatedAt,_that.suspendedAt,_that.payments,_that.invoices);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -823,10 +824,10 @@ return $default(_that.id,_that.companyId,_that.planId,_that.status,_that.billing
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String companyId,  String planId,  SubscriptionStatus status,  BillingCycle billingCycle,  int licensedFactoryCount,  String planNameSnapshot, @JsonKey(fromJson: _asString)  String unitPriceSnapshot, @JsonKey(fromJson: _asString)  String totalAmountSnapshot,  String currency,  dynamic company,  dynamic plan,  DateTime? trialStartAt,  DateTime? trialEndAt,  DateTime? startDate,  DateTime? endDate,  DateTime? gracePeriodEndAt,  DateTime? activatedAt,  DateTime? suspendedAt,  List<SubscriptionPaymentModel> payments,  List<dynamic> invoices)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String companyId,  String planId,  SubscriptionStatus status,  BillingCycle billingCycle,  String pricingType,  int licensedFactoryCount,  String planNameSnapshot, @JsonKey(fromJson: _asString)  String unitPriceSnapshot, @JsonKey(fromJson: _asString)  String totalAmountSnapshot,  String currency,  dynamic company,  dynamic plan,  DateTime? trialStartAt,  DateTime? trialEndAt,  DateTime? startDate,  DateTime? endDate,  DateTime? gracePeriodEndAt,  DateTime? activatedAt,  DateTime? suspendedAt,  List<SubscriptionPaymentModel> payments,  List<dynamic> invoices)?  $default,) {final _that = this;
 switch (_that) {
 case _CompanySubscriptionModel() when $default != null:
-return $default(_that.id,_that.companyId,_that.planId,_that.status,_that.billingCycle,_that.licensedFactoryCount,_that.planNameSnapshot,_that.unitPriceSnapshot,_that.totalAmountSnapshot,_that.currency,_that.company,_that.plan,_that.trialStartAt,_that.trialEndAt,_that.startDate,_that.endDate,_that.gracePeriodEndAt,_that.activatedAt,_that.suspendedAt,_that.payments,_that.invoices);case _:
+return $default(_that.id,_that.companyId,_that.planId,_that.status,_that.billingCycle,_that.pricingType,_that.licensedFactoryCount,_that.planNameSnapshot,_that.unitPriceSnapshot,_that.totalAmountSnapshot,_that.currency,_that.company,_that.plan,_that.trialStartAt,_that.trialEndAt,_that.startDate,_that.endDate,_that.gracePeriodEndAt,_that.activatedAt,_that.suspendedAt,_that.payments,_that.invoices);case _:
   return null;
 
 }
@@ -838,7 +839,7 @@ return $default(_that.id,_that.companyId,_that.planId,_that.status,_that.billing
 @JsonSerializable()
 
 class _CompanySubscriptionModel implements CompanySubscriptionModel {
-  const _CompanySubscriptionModel({required this.id, required this.companyId, required this.planId, required this.status, required this.billingCycle, required this.licensedFactoryCount, required this.planNameSnapshot, @JsonKey(fromJson: _asString) required this.unitPriceSnapshot, @JsonKey(fromJson: _asString) required this.totalAmountSnapshot, this.currency = 'INR', this.company, this.plan, this.trialStartAt, this.trialEndAt, this.startDate, this.endDate, this.gracePeriodEndAt, this.activatedAt, this.suspendedAt,  List<SubscriptionPaymentModel> payments = const <SubscriptionPaymentModel>[],  List<dynamic> invoices = const <dynamic>[]}): _payments = payments,_invoices = invoices;
+  const _CompanySubscriptionModel({required this.id, required this.companyId, required this.planId, required this.status, required this.billingCycle, this.pricingType = 'STANDARD', required this.licensedFactoryCount, required this.planNameSnapshot, @JsonKey(fromJson: _asString) required this.unitPriceSnapshot, @JsonKey(fromJson: _asString) required this.totalAmountSnapshot, this.currency = 'INR', this.company, this.plan, this.trialStartAt, this.trialEndAt, this.startDate, this.endDate, this.gracePeriodEndAt, this.activatedAt, this.suspendedAt,  List<SubscriptionPaymentModel> payments = const <SubscriptionPaymentModel>[],  List<dynamic> invoices = const <dynamic>[]}): _payments = payments,_invoices = invoices;
   factory _CompanySubscriptionModel.fromJson(Map<String, dynamic> json) => _$CompanySubscriptionModelFromJson(json);
 
 @override final  String id;
@@ -846,6 +847,7 @@ class _CompanySubscriptionModel implements CompanySubscriptionModel {
 @override final  String planId;
 @override final  SubscriptionStatus status;
 @override final  BillingCycle billingCycle;
+@override@JsonKey() final  String pricingType;
 @override final  int licensedFactoryCount;
 @override final  String planNameSnapshot;
 @override@JsonKey(fromJson: _asString) final  String unitPriceSnapshot;
@@ -888,18 +890,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CompanySubscriptionModel&&(identical(other.id, id) || other.id == id)&&(identical(other.companyId, companyId) || other.companyId == companyId)&&(identical(other.planId, planId) || other.planId == planId)&&(identical(other.status, status) || other.status == status)&&(identical(other.billingCycle, billingCycle) || other.billingCycle == billingCycle)&&(identical(other.licensedFactoryCount, licensedFactoryCount) || other.licensedFactoryCount == licensedFactoryCount)&&(identical(other.planNameSnapshot, planNameSnapshot) || other.planNameSnapshot == planNameSnapshot)&&(identical(other.unitPriceSnapshot, unitPriceSnapshot) || other.unitPriceSnapshot == unitPriceSnapshot)&&(identical(other.totalAmountSnapshot, totalAmountSnapshot) || other.totalAmountSnapshot == totalAmountSnapshot)&&(identical(other.currency, currency) || other.currency == currency)&&const DeepCollectionEquality().equals(other.company, company)&&const DeepCollectionEquality().equals(other.plan, plan)&&(identical(other.trialStartAt, trialStartAt) || other.trialStartAt == trialStartAt)&&(identical(other.trialEndAt, trialEndAt) || other.trialEndAt == trialEndAt)&&(identical(other.startDate, startDate) || other.startDate == startDate)&&(identical(other.endDate, endDate) || other.endDate == endDate)&&(identical(other.gracePeriodEndAt, gracePeriodEndAt) || other.gracePeriodEndAt == gracePeriodEndAt)&&(identical(other.activatedAt, activatedAt) || other.activatedAt == activatedAt)&&(identical(other.suspendedAt, suspendedAt) || other.suspendedAt == suspendedAt)&&const DeepCollectionEquality().equals(other.payments, _payments)&&const DeepCollectionEquality().equals(other.invoices, _invoices));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CompanySubscriptionModel&&(identical(other.id, id) || other.id == id)&&(identical(other.companyId, companyId) || other.companyId == companyId)&&(identical(other.planId, planId) || other.planId == planId)&&(identical(other.status, status) || other.status == status)&&(identical(other.billingCycle, billingCycle) || other.billingCycle == billingCycle)&&(identical(other.pricingType, pricingType) || other.pricingType == pricingType)&&(identical(other.licensedFactoryCount, licensedFactoryCount) || other.licensedFactoryCount == licensedFactoryCount)&&(identical(other.planNameSnapshot, planNameSnapshot) || other.planNameSnapshot == planNameSnapshot)&&(identical(other.unitPriceSnapshot, unitPriceSnapshot) || other.unitPriceSnapshot == unitPriceSnapshot)&&(identical(other.totalAmountSnapshot, totalAmountSnapshot) || other.totalAmountSnapshot == totalAmountSnapshot)&&(identical(other.currency, currency) || other.currency == currency)&&const DeepCollectionEquality().equals(other.company, company)&&const DeepCollectionEquality().equals(other.plan, plan)&&(identical(other.trialStartAt, trialStartAt) || other.trialStartAt == trialStartAt)&&(identical(other.trialEndAt, trialEndAt) || other.trialEndAt == trialEndAt)&&(identical(other.startDate, startDate) || other.startDate == startDate)&&(identical(other.endDate, endDate) || other.endDate == endDate)&&(identical(other.gracePeriodEndAt, gracePeriodEndAt) || other.gracePeriodEndAt == gracePeriodEndAt)&&(identical(other.activatedAt, activatedAt) || other.activatedAt == activatedAt)&&(identical(other.suspendedAt, suspendedAt) || other.suspendedAt == suspendedAt)&&const DeepCollectionEquality().equals(other.payments, _payments)&&const DeepCollectionEquality().equals(other.invoices, _invoices));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hashAll([runtimeType,id,companyId,planId,status,billingCycle,licensedFactoryCount,planNameSnapshot,unitPriceSnapshot,totalAmountSnapshot,currency,const DeepCollectionEquality().hash(company),const DeepCollectionEquality().hash(plan),trialStartAt,trialEndAt,startDate,endDate,gracePeriodEndAt,activatedAt,suspendedAt,const DeepCollectionEquality().hash(_payments),const DeepCollectionEquality().hash(_invoices)]);
+    return Object.hashAll([runtimeType,id,companyId,planId,status,billingCycle,pricingType,licensedFactoryCount,planNameSnapshot,unitPriceSnapshot,totalAmountSnapshot,currency,const DeepCollectionEquality().hash(company),const DeepCollectionEquality().hash(plan),trialStartAt,trialEndAt,startDate,endDate,gracePeriodEndAt,activatedAt,suspendedAt,const DeepCollectionEquality().hash(_payments),const DeepCollectionEquality().hash(_invoices)]);
 }
 
 @override
 String toString() {
-    return 'CompanySubscriptionModel(id: $id, companyId: $companyId, planId: $planId, status: $status, billingCycle: $billingCycle, licensedFactoryCount: $licensedFactoryCount, planNameSnapshot: $planNameSnapshot, unitPriceSnapshot: $unitPriceSnapshot, totalAmountSnapshot: $totalAmountSnapshot, currency: $currency, company: $company, plan: $plan, trialStartAt: $trialStartAt, trialEndAt: $trialEndAt, startDate: $startDate, endDate: $endDate, gracePeriodEndAt: $gracePeriodEndAt, activatedAt: $activatedAt, suspendedAt: $suspendedAt, payments: $payments, invoices: $invoices)';
+    return 'CompanySubscriptionModel(id: $id, companyId: $companyId, planId: $planId, status: $status, billingCycle: $billingCycle, pricingType: $pricingType, licensedFactoryCount: $licensedFactoryCount, planNameSnapshot: $planNameSnapshot, unitPriceSnapshot: $unitPriceSnapshot, totalAmountSnapshot: $totalAmountSnapshot, currency: $currency, company: $company, plan: $plan, trialStartAt: $trialStartAt, trialEndAt: $trialEndAt, startDate: $startDate, endDate: $endDate, gracePeriodEndAt: $gracePeriodEndAt, activatedAt: $activatedAt, suspendedAt: $suspendedAt, payments: $payments, invoices: $invoices)';
 }
 
 
@@ -910,7 +912,7 @@ abstract mixin class _$CompanySubscriptionModelCopyWith<$Res> implements $Compan
   factory _$CompanySubscriptionModelCopyWith(_CompanySubscriptionModel value, $Res Function(_CompanySubscriptionModel) _then) = __$CompanySubscriptionModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String companyId, String planId, SubscriptionStatus status, BillingCycle billingCycle, int licensedFactoryCount, String planNameSnapshot,@JsonKey(fromJson: _asString) String unitPriceSnapshot,@JsonKey(fromJson: _asString) String totalAmountSnapshot, String currency, dynamic company, dynamic plan, DateTime? trialStartAt, DateTime? trialEndAt, DateTime? startDate, DateTime? endDate, DateTime? gracePeriodEndAt, DateTime? activatedAt, DateTime? suspendedAt, List<SubscriptionPaymentModel> payments, List<dynamic> invoices
+ String id, String companyId, String planId, SubscriptionStatus status, BillingCycle billingCycle, String pricingType, int licensedFactoryCount, String planNameSnapshot,@JsonKey(fromJson: _asString) String unitPriceSnapshot,@JsonKey(fromJson: _asString) String totalAmountSnapshot, String currency, dynamic company, dynamic plan, DateTime? trialStartAt, DateTime? trialEndAt, DateTime? startDate, DateTime? endDate, DateTime? gracePeriodEndAt, DateTime? activatedAt, DateTime? suspendedAt, List<SubscriptionPaymentModel> payments, List<dynamic> invoices
 });
 
 
@@ -927,14 +929,15 @@ class __$CompanySubscriptionModelCopyWithImpl<$Res>
 
 /// Create a copy of CompanySubscriptionModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? companyId = null,Object? planId = null,Object? status = null,Object? billingCycle = null,Object? licensedFactoryCount = null,Object? planNameSnapshot = null,Object? unitPriceSnapshot = null,Object? totalAmountSnapshot = null,Object? currency = null,Object? company = freezed,Object? plan = freezed,Object? trialStartAt = freezed,Object? trialEndAt = freezed,Object? startDate = freezed,Object? endDate = freezed,Object? gracePeriodEndAt = freezed,Object? activatedAt = freezed,Object? suspendedAt = freezed,Object? payments = null,Object? invoices = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? companyId = null,Object? planId = null,Object? status = null,Object? billingCycle = null,Object? pricingType = null,Object? licensedFactoryCount = null,Object? planNameSnapshot = null,Object? unitPriceSnapshot = null,Object? totalAmountSnapshot = null,Object? currency = null,Object? company = freezed,Object? plan = freezed,Object? trialStartAt = freezed,Object? trialEndAt = freezed,Object? startDate = freezed,Object? endDate = freezed,Object? gracePeriodEndAt = freezed,Object? activatedAt = freezed,Object? suspendedAt = freezed,Object? payments = null,Object? invoices = null,}) {
   return _then(_CompanySubscriptionModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,companyId: null == companyId ? _self.companyId : companyId // ignore: cast_nullable_to_non_nullable
 as String,planId: null == planId ? _self.planId : planId // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as SubscriptionStatus,billingCycle: null == billingCycle ? _self.billingCycle : billingCycle // ignore: cast_nullable_to_non_nullable
-as BillingCycle,licensedFactoryCount: null == licensedFactoryCount ? _self.licensedFactoryCount : licensedFactoryCount // ignore: cast_nullable_to_non_nullable
+as BillingCycle,pricingType: null == pricingType ? _self.pricingType : pricingType // ignore: cast_nullable_to_non_nullable
+as String,licensedFactoryCount: null == licensedFactoryCount ? _self.licensedFactoryCount : licensedFactoryCount // ignore: cast_nullable_to_non_nullable
 as int,planNameSnapshot: null == planNameSnapshot ? _self.planNameSnapshot : planNameSnapshot // ignore: cast_nullable_to_non_nullable
 as String,unitPriceSnapshot: null == unitPriceSnapshot ? _self.unitPriceSnapshot : unitPriceSnapshot // ignore: cast_nullable_to_non_nullable
 as String,totalAmountSnapshot: null == totalAmountSnapshot ? _self.totalAmountSnapshot : totalAmountSnapshot // ignore: cast_nullable_to_non_nullable

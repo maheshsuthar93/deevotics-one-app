@@ -1,3 +1,5 @@
+import 'plan_terms.dart';
+
 import 'package:deevotics_one/core/core.dart';
 import 'package:deevotics_one/core/core_injection.dart';
 import 'package:deevotics_one/features/subscription_management/data/models/subscription_models.dart';
@@ -184,12 +186,15 @@ class _CompanySubscriptionPanelState extends State<CompanySubscriptionPanel> {
                   'Billing cycle',
                   subscription.billingCycle.name.toUpperCase(),
                 ),
+                if (subscription.licensedFactoryCount > 0)
+                  _detail(
+                    'Licensed factories',
+                    '${subscription.licensedFactoryCount} (${summary.activeFactoryCount} active)',
+                  ),
                 _detail(
-                  'Licensed factories',
-                  '${subscription.licensedFactoryCount} (${summary.activeFactoryCount} active)',
-                ),
-                _detail(
-                  'Price per factory',
+                  subscription.licensedFactoryCount == 0
+                      ? 'Company price'
+                      : 'Price per factory',
                   '${subscription.currency} ${_formatAmount(subscription.unitPriceSnapshot)} / ${subscription.billingCycle.name.toLowerCase()}',
                 ),
                 _detail(
@@ -373,7 +378,7 @@ class _CompanySubscriptionPanelState extends State<CompanySubscriptionPanel> {
           children: [
             Text('Available plans', style: AppTextStyle.titleSmall.semiBold),
             Text(
-              'Compare standard rates per licensed factory.',
+              'Compare company and factory rates.',
               style: AppTextStyle.labelSmall.copyWith(
                 color: AppColors.textSecondary,
               ),
@@ -405,11 +410,11 @@ class _CompanySubscriptionPanelState extends State<CompanySubscriptionPanel> {
                         ),
                       ),
                       Text(
-                        '${plan.currency} ${_formatAmount(plan.monthlyPricePerFactory)} / month per factory',
+                        '${plan.rate(true)} / month',
                         style: AppTextStyle.bodySmall,
                       ),
                       Text(
-                        '${plan.currency} ${_formatAmount(plan.yearlyPricePerFactory)} / year per factory',
+                        '${plan.rate(false)} / year',
                         style: AppTextStyle.bodySmall,
                       ),
                     ],

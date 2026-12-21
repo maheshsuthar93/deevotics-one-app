@@ -3,7 +3,13 @@ part of 'route_config.dart';
 @TypedShellRoute<BasePageRoute>(
   routes: [
     TypedGoRoute<DashboardPageRoute>(path: '/dashboard'),
-    TypedGoRoute<QuotationsRoute>(path: '/quotations'),
+    TypedGoRoute<QuotationsRoute>(
+      path: '/quotations',
+      routes: [
+        TypedGoRoute<CreateQuotationRoute>(path: 'create-quotation'),
+        TypedGoRoute<EditQuotationRoute>(path: 'edit-quotation/:id'),
+      ],
+    ),
     TypedGoRoute<OrdersPageRoute>(
       path: '/orders',
       routes: [
@@ -351,7 +357,39 @@ class DashboardPageRoute extends GoRouteData with $DashboardPageRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return const DashboardPage();
+    return ListenableBuilder(
+      listenable: companyAccess,
+      builder: (_, child) {
+        if (!companyAccess.valid) {
+          return const Center(
+            child: Text(
+              'Subscription access unavailable. Check your connection or subscription.',
+            ),
+          );
+        }
+        if (companyAccess.allows('orders')) {
+          final conflict = companyAccess.conflict;
+          if (conflict == null) return const DashboardPage();
+          return Column(
+            children: [
+              Card(
+                child: ListTile(
+                  title: const Text('Plan change pending'),
+                  subtitle: Text(conflict),
+                ),
+              ),
+              const Expanded(child: DashboardPage()),
+            ],
+          );
+        }
+        if (!companyAccess.canViewQuotes) {
+          return const Center(
+            child: Text('No available operational modules for this role.'),
+          );
+        }
+        return const QuotationDashboard();
+      },
+    );
   }
 }
 
@@ -908,4 +946,20 @@ class QuotationsRoute extends GoRouteData with $QuotationsRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const QuotationsPage();
+}
+
+class CreateQuotationRoute extends GoRouteData with $CreateQuotationRoute {
+  const CreateQuotationRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const QuotationsPage.editor();
+}
+
+class EditQuotationRoute extends GoRouteData with $EditQuotationRoute {
+  const EditQuotationRoute({required this.id});
+  final String id;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      QuotationsPage.editor(draftId: id, key: ValueKey(id));
 }

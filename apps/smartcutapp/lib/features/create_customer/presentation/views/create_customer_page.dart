@@ -1,3 +1,4 @@
+import 'package:deevotics_one/core/auth/company_access.dart';
 import 'package:deevotics_one/core/core.dart';
 import 'package:deevotics_one/core/core_injection.dart';
 import 'package:deevotics_one/features/customers/data/models/customer_model.dart';
@@ -294,7 +295,8 @@ class _CreateCustomerPageState extends BaseState<CreateCustomerPage> {
             value: customer.updatedAt!.toDdMMMyyyy(),
           ),
         ItemSectionWidget(label: 'Projects', value: '${customer.projectCount}'),
-        ItemSectionWidget(label: 'Orders', value: '${customer.orderCount}'),
+        if (companyAccess.allows('orders'))
+          ItemSectionWidget(label: 'Orders', value: '${customer.orderCount}'),
       ],
     ),
   );

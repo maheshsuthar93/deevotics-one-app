@@ -1,3 +1,4 @@
+import 'package:deevotics_one/core/auth/company_access.dart';
 import 'package:deevotics_one/gen/assets.gen.dart';
 import 'package:dio/dio.dart';
 
@@ -274,6 +275,8 @@ class _BasePageState extends BaseState<BasePage> {
 
     const nestedTitles = <String, String>{
       'order-detail': 'Order Details',
+      'create-quotation': 'New Quotation',
+      'edit-quotation': 'Edit Quotation',
       'create-order': 'New Order',
       'add-item': 'Add Item',
       'upload-items': 'Upload Items',
@@ -353,18 +356,26 @@ class _DrawerWidgetState extends State<DrawerWidget> {
   void initState() {
     super.initState();
     router.routeInformationProvider.addListener(_onRouteChanged);
-    if (!widget.platform) _loadRole();
+    if (!widget.platform) {
+      _loadRole();
+      companyAccess.addListener(_accessChanged);
+    }
   }
 
   @override
   void dispose() {
     router.routeInformationProvider.removeListener(_onRouteChanged);
+    companyAccess.removeListener(_accessChanged);
     super.dispose();
   }
 
   void _onRouteChanged() {
     if (!mounted) return;
     setState(() {});
+  }
+
+  void _accessChanged() {
+    if (mounted) setState(() {});
   }
 
   Future<void> _loadRole() async {
@@ -377,7 +388,7 @@ class _DrawerWidgetState extends State<DrawerWidget> {
 
   bool _canAccess(String module) {
     final role = _role;
-    if (role == null) return false;
+    if (role == null || !companyAccess.allows(module)) return false;
     if (module == 'my-subscription') return role == UserRole.admin;
     return canAccessModule(
       role,

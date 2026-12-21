@@ -15,7 +15,7 @@ class QuotationRepository {
     final response = (await client.get(path, queryParameters: filters)).data;
     return (
       (response['data'] as List).map((e) => Quotation.fromJson(e)).toList(),
-      response['pagination']['totalPages'] as int,
+      response['pagination']['total'] as int,
     );
   }
 

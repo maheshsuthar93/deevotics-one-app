@@ -1,3 +1,4 @@
+import 'package:deevotics_one/core/auth/company_access.dart';
 import 'package:deevotics_one/core/core.dart';
 import 'package:deevotics_one/core/core_injection.dart';
 import 'package:deevotics_one/features/project_detail/presentation/viewmodels/project_detail_view_model.dart';
@@ -89,7 +90,8 @@ class _ProjectDetailPageState extends BaseState<ProjectDetailPage> {
                           child: _detailCard('Project Information', [
                             _item('Project Name', project.name),
                             _item('Description', _value(project.description)),
-                            _item('No. of Orders', '${project.ordersCount}'),
+                            if (companyAccess.allows('orders'))
+                              _item('No. of Orders', '${project.ordersCount}'),
                             _item('Created At', date(project.createdAt)),
                             _item('Start Date', date(project.startDate)),
                             _item(
@@ -126,42 +128,50 @@ class _ProjectDetailPageState extends BaseState<ProjectDetailPage> {
                     ),
                   ),
                   const SizedBox(height: 20),
-                  const Divider(),
-                  Text(
-                    'Orders (${orders.length})',
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  if (orders.isEmpty)
-                    const EmptyWidget(text: 'No orders found for this project')
-                  else
-                    SizedBox(
-                      width: double.maxFinite,
-                      child: DataTableWidget(
-                        rowsPerPage: isSmallScreen ? 5 : 8,
-                        showEmptyRows: false,
-                        sortAscending: true,
-                        columns: [
-                          const DataColumn(
-                            label: TableHeader(label: 'CUSTOMER'),
-                          ),
-                          const DataColumn(label: TableHeader(label: 'STATUS')),
-                          if (!isSmallScreen)
-                            const DataColumn(
-                              label: TableHeader(label: 'ORDER DATE'),
-                            ),
-                          const DataColumn(label: TableHeader(label: 'ACTION')),
-                        ],
-                        dataSource: ProjectOrdersDataSource(
-                          orders: orders,
-                          isSmallScreen: isSmallScreen,
-                          context: context,
-                        ),
+                  if (companyAccess.allows('orders')) ...[
+                    const Divider(),
+                    Text(
+                      'Orders (${orders.length})',
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
+                    const SizedBox(height: 8),
+                    if (orders.isEmpty)
+                      const EmptyWidget(
+                        text: 'No orders found for this project',
+                      )
+                    else
+                      SizedBox(
+                        width: double.maxFinite,
+                        child: DataTableWidget(
+                          rowsPerPage: isSmallScreen ? 5 : 8,
+                          showEmptyRows: false,
+                          sortAscending: true,
+                          columns: [
+                            const DataColumn(
+                              label: TableHeader(label: 'CUSTOMER'),
+                            ),
+                            const DataColumn(
+                              label: TableHeader(label: 'STATUS'),
+                            ),
+                            if (!isSmallScreen)
+                              const DataColumn(
+                                label: TableHeader(label: 'ORDER DATE'),
+                              ),
+                            const DataColumn(
+                              label: TableHeader(label: 'ACTION'),
+                            ),
+                          ],
+                          dataSource: ProjectOrdersDataSource(
+                            orders: orders,
+                            isSmallScreen: isSmallScreen,
+                            context: context,
+                          ),
+                        ),
+                      ),
+                  ],
                 ],
               ),
             ),

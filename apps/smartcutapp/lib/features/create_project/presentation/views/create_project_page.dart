@@ -1,3 +1,4 @@
+import 'package:deevotics_one/core/auth/company_access.dart';
 import 'package:deevotics_one/core/core.dart';
 import 'package:deevotics_one/core/core_injection.dart';
 import 'package:deevotics_one/features/create_project/presentation/viewmodels/create_project_view_model.dart';
@@ -302,10 +303,12 @@ class _CreateProjectPageState extends BaseState<CreateProjectPage> {
                           'Actual End Date',
                           _formatDate(viewModel.project!.actualEndDate),
                         ),
-                        _displayValue(
-                          'Order Count',
-                          '${viewModel.project!.ordersCount}',
-                        ),
+                        !companyAccess.allows('orders')
+                            ? const SizedBox.shrink()
+                            : _displayValue(
+                                'Order Count',
+                                '${viewModel.project!.ordersCount}',
+                              ),
                       ),
                     ],
                     _fullRow(

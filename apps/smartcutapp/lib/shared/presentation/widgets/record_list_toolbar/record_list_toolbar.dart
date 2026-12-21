@@ -38,24 +38,35 @@ class RecordListToolbar extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       const SizedBox(height: 8),
-      Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: SubHeader(
-              title: title,
-              subtitle: subtitle,
-              desc: description,
-            ),
-          ),
-          const SizedBox(width: 16),
-          action,
-        ],
+      LayoutBuilder(
+        builder: (context, box) {
+          final header = SubHeader(
+            title: title,
+            subtitle: subtitle,
+            desc: description,
+          );
+          if (box.maxWidth < 560) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 12,
+              children: [header, action],
+            );
+          }
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: header),
+              const SizedBox(width: 16),
+              action,
+            ],
+          );
+        },
       ),
       const SizedBox(height: 20),
-      Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
+      Wrap(
+        runSpacing: 10,
+        spacing: 10,
+        crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           SizedBox(
             width: 360,
@@ -68,7 +79,6 @@ class RecordListToolbar extends StatelessWidget {
             ),
           ),
           if (statusOptions.isNotEmpty) ...[
-            const SizedBox(width: 12),
             SizedBox(
               width: 190,
               child: AutoCompleteWidget<String>(
@@ -83,7 +93,6 @@ class RecordListToolbar extends StatelessWidget {
               ),
             ),
           ],
-          const SizedBox(width: 8),
           TextButton.icon(
             onPressed: onClear,
             style: TextButton.styleFrom(

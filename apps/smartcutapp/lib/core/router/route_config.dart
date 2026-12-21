@@ -1,5 +1,11 @@
+import 'package:deevotics_one/core/auth/company_access.dart';
+
 import '../../features/quotations/presentation/views/quotations_page.dart';
+
 import 'package:deevotics_one/core/auth/role_access.dart';
+
+import '../../features/dashboard/presentation/views/quotation_dashboard.dart';
+
 import 'package:deevotics_one/core/router/dialog.dart';
 import 'package:deevotics_one/features/customer_detail/customer_detail.dart';
 import 'package:deevotics_one/features/features.dart';
@@ -59,6 +65,9 @@ final router = GoRouter(
     if (path.startsWith('/subscription-dialog/')) {
       return role == UserRole.admin ? null : '/dashboard';
     }
+    companyAccess.canViewQuotes = canAccessModule(role, 'quotations');
+    await companyAccess.refresh(sl<ApiClient>());
+    if (!companyAccess.allows(moduleForPath(path))) return '/dashboard';
     final segments = state.uri.pathSegments;
     final isWritePage = segments.any(
       (segment) =>

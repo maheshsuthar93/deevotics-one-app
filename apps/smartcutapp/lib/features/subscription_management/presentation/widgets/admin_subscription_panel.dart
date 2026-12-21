@@ -1,3 +1,5 @@
+import 'plan_terms.dart';
+
 import 'dart:convert';
 
 import 'package:deevotics_one/core/core.dart';
@@ -11,6 +13,7 @@ import 'package:intl/intl.dart';
 import 'subscription_dialog.dart';
 
 const _defaultSubscriptionFeatures = <String, bool>{
+  'quotations': true,
   'orders': true,
   'customers': true,
   'projects': true,
@@ -153,7 +156,7 @@ class _AdminSubscriptionPanelState extends State<AdminSubscriptionPanel> {
       RecordListToolbar(
         title: 'Subscription Plans',
         subtitle: 'Manage plan pricing and included features.',
-        description: 'Plans are priced per licensed factory.',
+        description: 'Quotation is billed per company. Manufacturing plans are billed per factory.',
         action: ButtonWidget.primary(
           onPressed: _loading ? null : () => _editPlan(),
           label: 'Create Plan',
@@ -195,8 +198,8 @@ class _AdminSubscriptionPanelState extends State<AdminSubscriptionPanel> {
       ),
       columns: const [
         DataColumn(label: TableHeader(label: 'PLAN')),
-        DataColumn(label: TableHeader(label: 'MONTHLY / FACTORY')),
-        DataColumn(label: TableHeader(label: 'YEARLY / FACTORY')),
+        DataColumn(label: TableHeader(label: 'MONTHLY RATE')),
+        DataColumn(label: TableHeader(label: 'YEARLY RATE')),
         DataColumn(label: TableHeader(label: 'FEATURES')),
         DataColumn(label: TableHeader(label: 'STATUS')),
         DataColumn(label: TableHeader(label: 'ACTIONS')),
@@ -335,21 +338,24 @@ class _AdminSubscriptionPanelState extends State<AdminSubscriptionPanel> {
                 TextFormFieldWidget(
                   labelText: 'Plan code',
                   controller: code,
+                  readOnly: plan != null,
                   isRequired: true,
                   validator: _required,
                 ),
-                TextFormFieldWidget(
-                  labelText: 'Monthly price per factory',
-                  controller: monthly,
-                  isRequired: true,
-                  validator: _money,
-                ),
-                TextFormFieldWidget(
-                  labelText: 'Yearly price per factory',
-                  controller: yearly,
-                  isRequired: true,
-                  validator: _money,
-                ),
+                if (plan?.negotiatedOnly != true)
+                  TextFormFieldWidget(
+                    labelText: 'Monthly price per ${plan?.basis ?? "factory"}',
+                    controller: monthly,
+                    isRequired: true,
+                    validator: _money,
+                  ),
+                if (plan?.negotiatedOnly != true)
+                  TextFormFieldWidget(
+                    labelText: 'Yearly price per ${plan?.basis ?? "factory"}',
+                    controller: yearly,
+                    isRequired: true,
+                    validator: _money,
+                  ),
                 TextFormFieldWidget(
                   labelText: 'Currency (3 letters)',
                   controller: currency,
@@ -374,6 +380,7 @@ class _AdminSubscriptionPanelState extends State<AdminSubscriptionPanel> {
                   labelText: 'Plan features (JSON)',
                   hintText: '{"orders": true, "customers": true, "projects": true, "shipments": true, "inventory": true, "warehouses": true, "factories": true, "production": true}',
                   controller: features,
+                  readOnly: plan != null,
                   maxLines: 3,
                   validator: (value) {
                     try {
@@ -414,8 +421,10 @@ class _AdminSubscriptionPanelState extends State<AdminSubscriptionPanel> {
                 'name': name.text.trim(),
                 'code': code.text.trim().toUpperCase(),
                 'description': description.text.trim(),
-                'monthlyPricePerFactory': monthly.text.trim(),
-                'yearlyPricePerFactory': yearly.text.trim(),
+                if (plan?.negotiatedOnly != true)
+                  'monthlyPricePerFactory': monthly.text.trim(),
+                if (plan?.negotiatedOnly != true)
+                  'yearlyPricePerFactory': yearly.text.trim(),
                 'currency': currency.text.trim().toUpperCase(),
                 'features': jsonDecode(features.text.trim()),
                 'sortOrder': int.parse(sortOrder.text.trim()),
@@ -482,14 +491,21 @@ class _AdminSubscriptionPanelState extends State<AdminSubscriptionPanel> {
         orElse: () => activePlans.first,
       );
       var cycle = subscription.billingCycle;
-      var pricingType = SubscriptionPricingType.standard;
+      var pricingType =
+          subscription.pricingType == 'CUSTOM' || selectedPlan.negotiatedOnly
+          ? SubscriptionPricingType.custom
+          : SubscriptionPricingType.standard;
       var supplyType = SubscriptionSupplyType.intraState;
       var taxRegistrationStatus = TaxRegistrationStatus.registered;
       final quantity = TextEditingController(
         text: (initialFactoryCount ?? subscription.licensedFactoryCount)
             .toString(),
       );
-      final customPrice = TextEditingController();
+      final customPrice = TextEditingController(
+        text: subscription.pricingType == 'CUSTOM'
+            ? subscription.unitPriceSnapshot
+            : '',
+      );
       final discount = TextEditingController(text: '0.00');
       final gstRate = TextEditingController(text: '18.00');
       final customerGstin = TextEditingController();
@@ -525,8 +541,14 @@ class _AdminSubscriptionPanelState extends State<AdminSubscriptionPanel> {
                         '${plan.name} (${plan.code})',
                     initialValue: '${selectedPlan.name} (${selectedPlan.code})',
                     prefixIcon: const Icon(Icons.sell_outlined),
-                    onSelected: (plan) =>
-                        setDialogState(() => selectedPlan = plan),
+                    onSelected: (plan) => setDialogState(() {
+                      selectedPlan = plan;
+                      quantity.text = plan.startingCount;
+                      customPrice.clear();
+                      pricingType = plan.negotiatedOnly
+                          ? SubscriptionPricingType.custom
+                          : SubscriptionPricingType.standard;
+                    }),
                   ),
                   AutoCompleteWidget<BillingCycle>(
                     labelText: 'Billing cycle',
@@ -535,35 +557,45 @@ class _AdminSubscriptionPanelState extends State<AdminSubscriptionPanel> {
                     displayStringForOption: (value) => value.label,
                     initialValue: cycle.label,
                     prefixIcon: const Icon(Icons.calendar_month_outlined),
-                    onSelected: (value) => setDialogState(() => cycle = value),
+                    onSelected: (value) => setDialogState(() {
+                      cycle = value;
+                      customPrice.clear();
+                    }),
                   ),
-                  AutoCompleteWidget<SubscriptionPricingType>(
-                    labelText: 'Pricing type',
-                    hintText: 'Select pricing type',
-                    options: SubscriptionPricingType.values,
-                    displayStringForOption: (value) => value.label,
-                    initialValue: pricingType.label,
-                    prefixIcon: const Icon(Icons.price_change_outlined),
-                    onSelected: (value) =>
-                        setDialogState(() => pricingType = value),
-                  ),
-                  TextFormFieldWidget(
-                    labelText: 'Licensed factories',
-                    controller: quantity,
-                    keyboardType: TextInputType.number,
-                    isRequired: true,
-                    validator: (value) {
-                      final count = int.tryParse(value ?? '');
-                      return count == null || count < 1
-                          ? 'Enter at least one factory'
-                          : null;
-                    },
+                  if (selectedPlan.negotiatedOnly != true)
+                    AutoCompleteWidget<SubscriptionPricingType>(
+                      labelText: 'Pricing type',
+                      hintText: 'Select pricing type',
+                      options: SubscriptionPricingType.values,
+                      displayStringForOption: (value) => value.label,
+                      initialValue: pricingType.label,
+                      prefixIcon: const Icon(Icons.price_change_outlined),
+                      onSelected: (value) =>
+                          setDialogState(() => pricingType = value),
+                    ),
+                  if (selectedPlan.companyBilling != true)
+                    TextFormFieldWidget(
+                      labelText: 'Licensed factories',
+                      controller: quantity,
+                      keyboardType: TextInputType.number,
+                      isRequired: true,
+                      validator: (v) => selectedPlan.validateCount(v),
+                    ),
+                  billingPreview(
+                    selectedPlan,
+                    cycle,
+                    pricingType,
+                    customPrice,
+                    quantity,
+                    discount,
+                    gstRate,
+                    supplyType,
                   ),
                   if (pricingType == SubscriptionPricingType.custom)
                     TextFormFieldWidget(
                       labelText: cycle == BillingCycle.monthly
-                          ? 'Negotiated monthly price per factory'
-                          : 'Negotiated yearly price per factory',
+                          ? 'Negotiated monthly price per ${selectedPlan.basis}'
+                          : 'Negotiated yearly price per ${selectedPlan.basis}',
                       controller: customPrice,
                       keyboardType: const TextInputType.numberWithOptions(
                         decimal: true,
@@ -712,7 +744,9 @@ class _AdminSubscriptionPanelState extends State<AdminSubscriptionPanel> {
                     'planId': selectedPlan.id,
                     'billingCycle': cycle.apiValue,
                     'pricingType': pricingType.apiValue,
-                    'licensedFactoryCount': int.parse(quantity.text),
+                    'licensedFactoryCount': selectedPlan.companyBilling
+                        ? 0
+                        : int.parse(quantity.text),
                     if (pricingType == SubscriptionPricingType.custom &&
                         cycle == BillingCycle.monthly)
                       'customMonthlyPrice': customPrice.text.trim(),
@@ -806,6 +840,10 @@ class _AdminSubscriptionPanelState extends State<AdminSubscriptionPanel> {
                   keyboardType: TextInputType.number,
                   isRequired: true,
                   validator: (value) {
+                    if (subscription.plan is Map<String, dynamic>) {
+                      return SubscriptionPlanModel.fromJson(subscription.plan)
+                          .validateCount(value);
+                    }
                     final count = int.tryParse(value ?? '');
                     return count == null || count < 1
                         ? 'Enter at least one factory'
@@ -1164,7 +1202,14 @@ class _AdminSubscriptionPanelState extends State<AdminSubscriptionPanel> {
                       hintText: 'Search active plan',
                       options: activePlans,
                       displayStringForOption: (item) => item.name,
-                      onSelected: (value) => setDialogState(() => plan = value),
+                      onSelected: (value) => setDialogState(() {
+                        plan = value;
+                        factoryCount.text = value.startingCount;
+                        customPrice.clear();
+                        pricingType = value.negotiatedOnly
+                            ? SubscriptionPricingType.custom
+                            : SubscriptionPricingType.standard;
+                      }),
                       isRequired: true,
                       validator: (_) =>
                           plan == null ? 'Select a plan from the list' : null,
@@ -1175,7 +1220,7 @@ class _AdminSubscriptionPanelState extends State<AdminSubscriptionPanel> {
                       subtitle: Text(
                         paid
                             ? 'Create a quotation. The company submits payment separately for Super Admin verification.'
-                            : 'Start a seven-day trial with one licensed factory.',
+                            : 'Start a seven-day trial with the selected plan’s capacity.',
                         style: AppTextStyle.labelSmall,
                       ),
                       value: paid,
@@ -1189,41 +1234,46 @@ class _AdminSubscriptionPanelState extends State<AdminSubscriptionPanel> {
                         displayStringForOption: (item) => item.label,
                         initialValue: cycle.label,
                         prefixIcon: const Icon(Icons.calendar_month_outlined),
-                        onSelected: (value) =>
-                            setDialogState(() => cycle = value),
+                        onSelected: (value) => setDialogState(() {
+                          cycle = value;
+                          customPrice.clear();
+                        }),
                       ),
-                      AutoCompleteWidget<SubscriptionPricingType>(
-                        labelText: 'Pricing type',
-                        hintText: 'Select pricing type',
-                        options: SubscriptionPricingType.values,
-                        displayStringForOption: (item) => item.label,
-                        initialValue: pricingType.label,
-                        prefixIcon: const Icon(Icons.price_change_outlined),
-                        onSelected: (value) =>
-                            setDialogState(() => pricingType = value),
-                      ),
-                      TextFormFieldWidget(
-                        labelText: 'Licensed factories',
-                        controller: factoryCount,
-                        keyboardType: TextInputType.number,
-                        isRequired: true,
-                        validator: (value) {
-                          final count = int.tryParse(value ?? '');
-                          return count == null || count < 1
-                              ? 'Enter at least one factory'
-                              : null;
-                        },
-                      ),
+                      if (plan?.negotiatedOnly != true)
+                        AutoCompleteWidget<SubscriptionPricingType>(
+                          labelText: 'Pricing type',
+                          hintText: 'Select pricing type',
+                          options: SubscriptionPricingType.values,
+                          displayStringForOption: (item) => item.label,
+                          initialValue: pricingType.label,
+                          prefixIcon: const Icon(Icons.price_change_outlined),
+                          onSelected: (value) =>
+                              setDialogState(() => pricingType = value),
+                        ),
+                      if (plan?.companyBilling != true)
+                        TextFormFieldWidget(
+                          labelText: 'Licensed factories',
+                          controller: factoryCount,
+                          keyboardType: TextInputType.number,
+                          isRequired: true,
+                          validator: (v) => plan?.validateCount(v),
+                        ),
                       if (plan != null)
-                        Text(
-                          'Standard rate: ${plan!.currency} ${_formatSubscriptionAmount(cycle == BillingCycle.monthly ? plan!.monthlyPricePerFactory : plan!.yearlyPricePerFactory)} per factory / ${cycle.apiValue.toLowerCase()}',
-                          style: AppTextStyle.bodySmall,
+                        billingPreview(
+                          plan!,
+                          cycle,
+                          pricingType,
+                          customPrice,
+                          factoryCount,
+                          discountAmount,
+                          gstRate,
+                          supplyType,
                         ),
                       if (pricingType == SubscriptionPricingType.custom)
                         TextFormFieldWidget(
                           labelText: cycle == BillingCycle.monthly
-                              ? 'Negotiated monthly price per factory'
-                              : 'Negotiated yearly price per factory',
+                              ? 'Negotiated monthly price per ${plan?.basis}'
+                              : 'Negotiated yearly price per ${plan?.basis}',
                           hintText: 'Enter the agreed price',
                           controller: customPrice,
                           keyboardType: const TextInputType.numberWithOptions(
@@ -1401,7 +1451,9 @@ class _AdminSubscriptionPanelState extends State<AdminSubscriptionPanel> {
                         'planId': plan!.id,
                         'billingCycle': cycle.apiValue,
                         'pricingType': pricingType.apiValue,
-                        'licensedFactoryCount': int.parse(factoryCount.text),
+                        'licensedFactoryCount': plan!.companyBilling
+                            ? 0
+                            : int.parse(factoryCount.text),
                         if (pricingType == SubscriptionPricingType.custom &&
                             cycle == BillingCycle.monthly)
                           'customMonthlyPrice': customPrice.text.trim(),
@@ -1690,18 +1742,8 @@ class SubscriptionPlansDataSource extends DataTableSource {
             ),
           ),
         ),
-        DataCell(
-          TableValue(
-            label:
-                '${plan.currency} ${_formatSubscriptionAmount(plan.monthlyPricePerFactory)}',
-          ),
-        ),
-        DataCell(
-          TableValue(
-            label:
-                '${plan.currency} ${_formatSubscriptionAmount(plan.yearlyPricePerFactory)}',
-          ),
-        ),
+        DataCell(TableValue(label: plan.rate(true))),
+        DataCell(TableValue(label: plan.rate(false))),
         DataCell(
           SizedBox(
             width: 240,
@@ -1803,7 +1845,13 @@ class CompanySubscriptionsDataSource extends DataTableSource {
         DataCell(
           TableValue(label: subscription.billingCycle.name.toUpperCase()),
         ),
-        DataCell(TableValue(label: '${subscription.licensedFactoryCount}')),
+        DataCell(
+          TableValue(
+            label: subscription.licensedFactoryCount == 0
+                ? 'Per company'
+                : '${subscription.licensedFactoryCount}',
+          ),
+        ),
         DataCell(
           TableValue(
             label:
@@ -1840,7 +1888,8 @@ class CompanySubscriptionsDataSource extends DataTableSource {
                       value: 'plan',
                       child: Text('Change plan at renewal'),
                     ),
-                  if (_canCreateRenewal(subscription.status))
+                  if (subscription.licensedFactoryCount > 0 &&
+                      _canCreateRenewal(subscription.status))
                     const PopupMenuItem(
                       value: 'factories',
                       child: Text('Change licensed factories'),

@@ -9,7 +9,12 @@ import '../../../../core/network/api_error_feedback.dart';
 import '../../data/quotation_repository.dart';
 import '../../data/quotation.dart';
 
-String day(dynamic v) => v == null ? '—' : v.toString().split('T').first;
+// Keep the selected calendar day in local time, including around midnight.
+String day(Object value) {
+  final iso = value is DateTime ? value.toIso8601String() : value as String;
+  return iso.split('T').first;
+}
+
 String message(Object e) {
   if (e is DioException && e.response?.data is Map) {
     return e.response?.data['message'] ?? 'Request failed';
@@ -25,7 +30,15 @@ class QuotationViewModel extends ChangeNotifier {
   Json options = {}, filters = {}, draft = {};
   Json? detail, preview;
   List<Quotation> rows = [];
-  int page = 1, pages = 1, revision = 0;
+  static const limit = 15;
+  int page = 1, total = 0, revision = 0;
+  Json stats = {};
+  bool pendingSearch = false;
+  Future<void> overview() async {
+    stats = await repo.read('summary');
+    await load();
+  }
+
   String? editingId, previewError, error;
   Timer? timer;
   bool get editing => draft.isNotEmpty;
@@ -58,7 +71,12 @@ class QuotationViewModel extends ChangeNotifier {
       showApiErrorFeedback(error!);
     } finally {
       busy = false;
-      refresh();
+      if (pendingSearch && !disposed) {
+        pendingSearch = false;
+        search();
+      } else {
+        refresh();
+      }
     }
   }
 
@@ -67,19 +85,26 @@ class QuotationViewModel extends ChangeNotifier {
       admin = await storage.read(key: 'auth_user_role') == 'ADMIN';
       options = await repo.read('options');
     }
-    final result = await repo.list({...filters, 'page': page, 'limit': 15});
+    final result = await repo.list({...filters, 'page': page, 'limit': limit});
     rows = result.$1;
-    pages = result.$2;
+    total = result.$2;
     if (page > 1 && rows.isEmpty) {
-      page--;
+      page = total == 0 ? 1 : (total / limit).ceil();
       await load();
     }
   }
 
-  void search() => run(() async {
-    page = 1;
-    await load();
-  });
+  void search() {
+    if (busy) {
+      pendingSearch = true;
+      return;
+    }
+    run(() async {
+      page = 1;
+      await load();
+    });
+  }
+
   void open(String id) => run(() async {
     detail = await repo.read(id);
   });
@@ -91,7 +116,7 @@ class QuotationViewModel extends ChangeNotifier {
       refresh();
     } else {
       detail = null;
-      run(load);
+      run(overview);
     }
   }
 
@@ -160,14 +185,46 @@ class QuotationViewModel extends ChangeNotifier {
         },
     ],
   };
+  String? _missingInput() {
+    bool blank(dynamic value) =>
+        value == null || value.toString().trim().isEmpty;
+    if (blank(draft['customerId'])) {
+      return 'Select a customer to preview totals.';
+    }
+    if (items.isEmpty) return 'Add an item to preview totals.';
+    if (blank(draft['discountValue'])) return 'Enter the quotation discount.';
+    for (final (index, item) in items.indexed) {
+      final missing = [
+        if (blank(item['name'])) 'item name',
+        if (blank(item['quantity'])) 'quantity',
+        if (blank(item['unitPrice'])) 'unit price',
+        if (blank(item['taxRate'])) 'GST rate',
+        if (blank(item['discountValue'])) 'discount',
+        if (blank(item['measurement'])) ...[
+          if (['SQFT', 'SQM'].contains(item['unit']) &&
+              (blank(item['width']) || blank(item['height'])))
+            'width and height or manual measurement',
+          if (['RFT', 'METER'].contains(item['unit']) &&
+              blank(item['length']) &&
+              blank(item['width']))
+            'length, width or manual measurement',
+        ],
+      ];
+      if (missing.isNotEmpty) {
+        return 'Item ${index + 1} needs ${missing.join(', ')}.';
+      }
+    }
+    return null;
+  }
+
   void changed() {
     final version = ++revision;
     preview = null;
-    previewError = null;
+    previewError = _missingInput();
     timer?.cancel();
     refresh();
+    if (previewError != null) return;
     timer = Timer(const Duration(milliseconds: 420), () async {
-      if (draft['customerId'] == null || items.isEmpty) return;
       try {
         final result = await repo.post('/preview', payload);
         if (version == revision) preview = result;
@@ -178,7 +235,7 @@ class QuotationViewModel extends ChangeNotifier {
     });
   }
 
-  void save() => run(() async {
+  Future<void> save() => run(() async {
     detail = editingId == null
         ? await repo.post('', payload)
         : await repo.edit(editingId!, payload);
@@ -189,7 +246,7 @@ class QuotationViewModel extends ChangeNotifier {
     if (action == 'delete') {
       await repo.delete(id);
       detail = null;
-      await load();
+      await overview();
     } else {
       detail = await repo.post(
         '/$id/$action',
