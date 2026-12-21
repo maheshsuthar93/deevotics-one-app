@@ -1,3 +1,4 @@
+import 'features/quotations/quotation_injection.dart';
 import 'package:deevotics_one/core/core_injection.dart';
 import 'package:deevotics_one/core/network/api_error_feedback.dart';
 import 'package:deevotics_one/core/network/interceptors/auth_interceptor.dart';
@@ -88,6 +89,7 @@ Future<void> init() async {
   initProjects();
   initCustomers();
   initOrders();
+  initQuotations();
   initCreateOrder();
   initShipments();
   initInventories();

@@ -128,7 +128,7 @@ class _OrdersPageState extends BaseState<OrdersPage> {
         [
           order.orderNumber.toString(),
           order.customer.name,
-          order.project.name,
+          order.project?.name ?? '—',
           order.factory?.name ?? '',
         ].any((value) => value.toLowerCase().contains(text));
     final status = order.status.label;
@@ -273,7 +273,7 @@ class OrderDataSource extends DataTableSource {
                     .copyWith(color: AppColors.textPrimary),
               ),
               Text(
-                order.project.name,
+                order.project?.name ?? '—',
                 style: AppTextStyle.labelSmall
                     .responsive(context)
                     .regular

@@ -3,6 +3,7 @@ part of 'route_config.dart';
 @TypedShellRoute<BasePageRoute>(
   routes: [
     TypedGoRoute<DashboardPageRoute>(path: '/dashboard'),
+    TypedGoRoute<QuotationsRoute>(path: '/quotations'),
     TypedGoRoute<OrdersPageRoute>(
       path: '/orders',
       routes: [
@@ -900,4 +901,11 @@ class PlatformSettingsRoute extends GoRouteData with $PlatformSettingsRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const PlatformSettingsPage();
+}
+
+class QuotationsRoute extends GoRouteData with $QuotationsRoute {
+  const QuotationsRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const QuotationsPage();
 }

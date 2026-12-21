@@ -305,6 +305,7 @@ class _BasePageState extends BaseState<BasePage> {
     }
 
     return switch (segments.first) {
+      'quotations' => 'Quotations',
       'orders' => 'Orders',
       'customers' => 'Customers',
       'projects' => 'Projects',
@@ -427,6 +428,13 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                   Icons.home,
                   () => DashboardPageRoute().go(context),
                   routeKey: 'dashboard',
+                ),
+                _DrawerLink(
+                  'quotations',
+                  'Quotations',
+                  Icons.request_quote_outlined,
+                  () => QuotationsRoute().go(context),
+                  routeKey: 'quotations',
                 ),
                 _DrawerLink(
                   'orders',

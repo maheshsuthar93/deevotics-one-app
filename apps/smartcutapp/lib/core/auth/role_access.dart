@@ -26,6 +26,7 @@ bool canPerformModule(UserRole role, String module, String action) {
   final allowedActions = switch (role) {
     UserRole.manager
         when const {
+          'quotations',
           'orders',
           'customers',
           'projects',
@@ -39,6 +40,7 @@ bool canPerformModule(UserRole role, String module, String action) {
       const {'read', 'create', 'update'},
     UserRole.sales
         when const {
+          'quotations',
           'orders',
           'customers',
           'projects',
@@ -66,6 +68,7 @@ String moduleForPath(String path) {
   return switch (first) {
     null => 'dashboard',
     'platform' => 'platform',
+    'quotations' => 'quotations',
     'orders' || 'order-items' || 'order-item-parts' => 'orders',
     'customers' => 'customers',
     'projects' => 'projects',

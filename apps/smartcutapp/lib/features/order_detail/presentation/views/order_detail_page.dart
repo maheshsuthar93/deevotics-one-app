@@ -131,7 +131,7 @@ class _OrderDetailPageState extends BaseState<OrderDetailPage> {
             ),
             ItemSectionWidget(
               label: 'Delivery Date',
-              value: _vm.order?.deliveryDate.toDdMMMyyyy() ?? '',
+              value: _vm.order?.deliveryDate?.toDdMMMyyyy() ?? '',
             ),
           ],
         ),
@@ -192,7 +192,7 @@ class _OrderDetailPageState extends BaseState<OrderDetailPage> {
 
             ItemSectionWidget(
               label: 'Project',
-              value: _vm.order?.project.name ?? '',
+              value: _vm.order?.project?.name ?? '',
             ),
             ItemSectionWidget(
               label: 'Contact person',
@@ -395,7 +395,7 @@ class _OrderDetailPageState extends BaseState<OrderDetailPage> {
     ItemDetailPageRoute(item.id, item.orderId, {
       'orderCode': _vm.order?.orderCode ?? '',
       'clientName': _vm.order?.customer.name ?? '',
-      'projectName': _vm.order?.project.name ?? '',
+      'projectName': _vm.order?.project?.name ?? '',
     }).push(context);
   }
 

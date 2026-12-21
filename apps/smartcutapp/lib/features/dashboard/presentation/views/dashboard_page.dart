@@ -728,7 +728,7 @@ class RecentOrdersDataSource extends DataTableSource {
                     .copyWith(color: AppColors.textPrimary),
               ),
               Text(
-                order.project.name,
+                order.project?.name ?? '—',
                 style: AppTextStyle.labelSmall
                     .responsive(context)
                     .regular

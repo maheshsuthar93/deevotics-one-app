@@ -51,9 +51,9 @@ class _CreateOrderPageState extends BaseState<CreateOrderPage> {
     if (order != null) {
       _selectedStatus = order.status;
       _selectedDate = order.deliveryDate;
-      _deliveryDateController.text = order.deliveryDate.toDdMMMyyyy();
+      _deliveryDateController.text = order.deliveryDate?.toDdMMMyyyy() ?? '';
       _initialCustomerName = order.customer.name;
-      _initialProjectName = order.project.name;
+      _initialProjectName = order.project?.name ?? '—';
     }
     _loadFormData();
   }

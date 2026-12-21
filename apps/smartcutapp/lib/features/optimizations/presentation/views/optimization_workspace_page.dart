@@ -242,7 +242,7 @@ class _OptimizationOrderDataSource extends DataTableSource {
       index: index,
       cells: [
         DataCell(TableValue(label: 'ORD-${order.orderNumber}')),
-        DataCell(TableValue(label: order.project.name)),
+        DataCell(TableValue(label: order.project?.name ?? '—')),
         DataCell(TableValue(label: order.customer.name)),
         if (!isSmall) DataCell(TableValue(label: order.factory?.name ?? '-')),
         DataCell(

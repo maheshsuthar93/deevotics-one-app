@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$OrderDetailModel {
 
- String get id; String get orderCode; DateTime get createdAt; OrderStatus get status; String? get description; int? get totalItems; int? get totalPieces; DateTime get deliveryDate; OrderDetailProjectModel get project; OrderDetailCustomerModel get customer; OrderDetailsCountsModel get counts;
+ String get id; String get orderCode; DateTime get createdAt; OrderStatus get status; String? get description; int? get totalItems; int? get totalPieces; DateTime? get deliveryDate; OrderDetailProjectModel? get project; OrderDetailCustomerModel get customer; OrderDetailsCountsModel get counts;
 /// Create a copy of OrderDetailModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -54,11 +54,11 @@ abstract mixin class $OrderDetailModelCopyWith<$Res>  {
   factory $OrderDetailModelCopyWith(OrderDetailModel value, $Res Function(OrderDetailModel) _then) = _$OrderDetailModelCopyWithImpl;
 @useResult
 $Res call({
- String id, String orderCode, DateTime createdAt, OrderStatus status, String? description, int? totalItems, int? totalPieces, DateTime deliveryDate, OrderDetailProjectModel project, OrderDetailCustomerModel customer, OrderDetailsCountsModel counts
+ String id, String orderCode, DateTime createdAt, OrderStatus status, String? description, int? totalItems, int? totalPieces, DateTime? deliveryDate, OrderDetailProjectModel? project, OrderDetailCustomerModel customer, OrderDetailsCountsModel counts
 });
 
 
-$OrderDetailProjectModelCopyWith<$Res> get project;$OrderDetailCustomerModelCopyWith<$Res> get customer;$OrderDetailsCountsModelCopyWith<$Res> get counts;
+$OrderDetailProjectModelCopyWith<$Res>? get project;$OrderDetailCustomerModelCopyWith<$Res> get customer;$OrderDetailsCountsModelCopyWith<$Res> get counts;
 
 }
 /// @nodoc
@@ -71,7 +71,7 @@ class _$OrderDetailModelCopyWithImpl<$Res>
 
 /// Create a copy of OrderDetailModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? orderCode = null,Object? createdAt = null,Object? status = null,Object? description = freezed,Object? totalItems = freezed,Object? totalPieces = freezed,Object? deliveryDate = null,Object? project = null,Object? customer = null,Object? counts = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? orderCode = null,Object? createdAt = null,Object? status = null,Object? description = freezed,Object? totalItems = freezed,Object? totalPieces = freezed,Object? deliveryDate = freezed,Object? project = freezed,Object? customer = null,Object? counts = null,}) {
   return _then(OrderDetailModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,orderCode: null == orderCode ? _self.orderCode : orderCode // ignore: cast_nullable_to_non_nullable
@@ -80,9 +80,9 @@ as DateTime,status: null == status ? _self.status : status // ignore: cast_nulla
 as OrderStatus,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,totalItems: freezed == totalItems ? _self.totalItems : totalItems // ignore: cast_nullable_to_non_nullable
 as int?,totalPieces: freezed == totalPieces ? _self.totalPieces : totalPieces // ignore: cast_nullable_to_non_nullable
-as int?,deliveryDate: null == deliveryDate ? _self.deliveryDate : deliveryDate // ignore: cast_nullable_to_non_nullable
-as DateTime,project: null == project ? _self.project : project // ignore: cast_nullable_to_non_nullable
-as OrderDetailProjectModel,customer: null == customer ? _self.customer : customer // ignore: cast_nullable_to_non_nullable
+as int?,deliveryDate: freezed == deliveryDate ? _self.deliveryDate : deliveryDate // ignore: cast_nullable_to_non_nullable
+as DateTime?,project: freezed == project ? _self.project : project // ignore: cast_nullable_to_non_nullable
+as OrderDetailProjectModel?,customer: null == customer ? _self.customer : customer // ignore: cast_nullable_to_non_nullable
 as OrderDetailCustomerModel,counts: null == counts ? _self.counts : counts // ignore: cast_nullable_to_non_nullable
 as OrderDetailsCountsModel,
   ));
@@ -91,9 +91,12 @@ as OrderDetailsCountsModel,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$OrderDetailProjectModelCopyWith<$Res> get project {
-  
-  return $OrderDetailProjectModelCopyWith<$Res>(_self.project, (value) {
+$OrderDetailProjectModelCopyWith<$Res>? get project {
+    if (_self.project == null) {
+    return null;
+  }
+
+  return $OrderDetailProjectModelCopyWith<$Res>(_self.project!, (value) {
     return _then(_self.copyWith(project: value));
   });
 }/// Create a copy of OrderDetailModel
@@ -196,7 +199,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String orderCode,  DateTime createdAt,  OrderStatus status,  String? description,  int? totalItems,  int? totalPieces,  DateTime deliveryDate,  OrderDetailProjectModel project,  OrderDetailCustomerModel customer,  OrderDetailsCountsModel counts)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String orderCode,  DateTime createdAt,  OrderStatus status,  String? description,  int? totalItems,  int? totalPieces,  DateTime? deliveryDate,  OrderDetailProjectModel? project,  OrderDetailCustomerModel customer,  OrderDetailsCountsModel counts)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OrderDetailModel() when $default != null:
 return $default(_that.id,_that.orderCode,_that.createdAt,_that.status,_that.description,_that.totalItems,_that.totalPieces,_that.deliveryDate,_that.project,_that.customer,_that.counts);case _:
@@ -217,7 +220,7 @@ return $default(_that.id,_that.orderCode,_that.createdAt,_that.status,_that.desc
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String orderCode,  DateTime createdAt,  OrderStatus status,  String? description,  int? totalItems,  int? totalPieces,  DateTime deliveryDate,  OrderDetailProjectModel project,  OrderDetailCustomerModel customer,  OrderDetailsCountsModel counts)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String orderCode,  DateTime createdAt,  OrderStatus status,  String? description,  int? totalItems,  int? totalPieces,  DateTime? deliveryDate,  OrderDetailProjectModel? project,  OrderDetailCustomerModel customer,  OrderDetailsCountsModel counts)  $default,) {final _that = this;
 switch (_that) {
 case _OrderDetailModel():
 return $default(_that.id,_that.orderCode,_that.createdAt,_that.status,_that.description,_that.totalItems,_that.totalPieces,_that.deliveryDate,_that.project,_that.customer,_that.counts);case _:
@@ -237,7 +240,7 @@ return $default(_that.id,_that.orderCode,_that.createdAt,_that.status,_that.desc
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String orderCode,  DateTime createdAt,  OrderStatus status,  String? description,  int? totalItems,  int? totalPieces,  DateTime deliveryDate,  OrderDetailProjectModel project,  OrderDetailCustomerModel customer,  OrderDetailsCountsModel counts)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String orderCode,  DateTime createdAt,  OrderStatus status,  String? description,  int? totalItems,  int? totalPieces,  DateTime? deliveryDate,  OrderDetailProjectModel? project,  OrderDetailCustomerModel customer,  OrderDetailsCountsModel counts)?  $default,) {final _that = this;
 switch (_that) {
 case _OrderDetailModel() when $default != null:
 return $default(_that.id,_that.orderCode,_that.createdAt,_that.status,_that.description,_that.totalItems,_that.totalPieces,_that.deliveryDate,_that.project,_that.customer,_that.counts);case _:
@@ -262,8 +265,8 @@ class _OrderDetailModel implements OrderDetailModel {
 @override final  String? description;
 @override final  int? totalItems;
 @override final  int? totalPieces;
-@override final  DateTime deliveryDate;
-@override final  OrderDetailProjectModel project;
+@override final  DateTime? deliveryDate;
+@override final  OrderDetailProjectModel? project;
 @override final  OrderDetailCustomerModel customer;
 @override final  OrderDetailsCountsModel counts;
 
@@ -302,11 +305,11 @@ abstract mixin class _$OrderDetailModelCopyWith<$Res> implements $OrderDetailMod
   factory _$OrderDetailModelCopyWith(_OrderDetailModel value, $Res Function(_OrderDetailModel) _then) = __$OrderDetailModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String orderCode, DateTime createdAt, OrderStatus status, String? description, int? totalItems, int? totalPieces, DateTime deliveryDate, OrderDetailProjectModel project, OrderDetailCustomerModel customer, OrderDetailsCountsModel counts
+ String id, String orderCode, DateTime createdAt, OrderStatus status, String? description, int? totalItems, int? totalPieces, DateTime? deliveryDate, OrderDetailProjectModel? project, OrderDetailCustomerModel customer, OrderDetailsCountsModel counts
 });
 
 
-@override $OrderDetailProjectModelCopyWith<$Res> get project;@override $OrderDetailCustomerModelCopyWith<$Res> get customer;@override $OrderDetailsCountsModelCopyWith<$Res> get counts;
+@override $OrderDetailProjectModelCopyWith<$Res>? get project;@override $OrderDetailCustomerModelCopyWith<$Res> get customer;@override $OrderDetailsCountsModelCopyWith<$Res> get counts;
 
 }
 /// @nodoc
@@ -319,7 +322,7 @@ class __$OrderDetailModelCopyWithImpl<$Res>
 
 /// Create a copy of OrderDetailModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? orderCode = null,Object? createdAt = null,Object? status = null,Object? description = freezed,Object? totalItems = freezed,Object? totalPieces = freezed,Object? deliveryDate = null,Object? project = null,Object? customer = null,Object? counts = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? orderCode = null,Object? createdAt = null,Object? status = null,Object? description = freezed,Object? totalItems = freezed,Object? totalPieces = freezed,Object? deliveryDate = freezed,Object? project = freezed,Object? customer = null,Object? counts = null,}) {
   return _then(_OrderDetailModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,orderCode: null == orderCode ? _self.orderCode : orderCode // ignore: cast_nullable_to_non_nullable
@@ -328,9 +331,9 @@ as DateTime,status: null == status ? _self.status : status // ignore: cast_nulla
 as OrderStatus,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,totalItems: freezed == totalItems ? _self.totalItems : totalItems // ignore: cast_nullable_to_non_nullable
 as int?,totalPieces: freezed == totalPieces ? _self.totalPieces : totalPieces // ignore: cast_nullable_to_non_nullable
-as int?,deliveryDate: null == deliveryDate ? _self.deliveryDate : deliveryDate // ignore: cast_nullable_to_non_nullable
-as DateTime,project: null == project ? _self.project : project // ignore: cast_nullable_to_non_nullable
-as OrderDetailProjectModel,customer: null == customer ? _self.customer : customer // ignore: cast_nullable_to_non_nullable
+as int?,deliveryDate: freezed == deliveryDate ? _self.deliveryDate : deliveryDate // ignore: cast_nullable_to_non_nullable
+as DateTime?,project: freezed == project ? _self.project : project // ignore: cast_nullable_to_non_nullable
+as OrderDetailProjectModel?,customer: null == customer ? _self.customer : customer // ignore: cast_nullable_to_non_nullable
 as OrderDetailCustomerModel,counts: null == counts ? _self.counts : counts // ignore: cast_nullable_to_non_nullable
 as OrderDetailsCountsModel,
   ));
@@ -340,9 +343,12 @@ as OrderDetailsCountsModel,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$OrderDetailProjectModelCopyWith<$Res> get project {
-  
-  return $OrderDetailProjectModelCopyWith<$Res>(_self.project, (value) {
+$OrderDetailProjectModelCopyWith<$Res>? get project {
+    if (_self.project == null) {
+    return null;
+  }
+
+  return $OrderDetailProjectModelCopyWith<$Res>(_self.project!, (value) {
     return _then(_self.copyWith(project: value));
   });
 }/// Create a copy of OrderDetailModel

@@ -40,6 +40,7 @@ dependencies:
   intl: ^0.20.2
   freezed_annotation: ^3.1.0
   json_annotation: ^4.9.0
+  printing: ^5.14.3
   dio: ^5.11.1
   flutter_secure_storage: ^11.2.0
   get_it: ^9.2.1

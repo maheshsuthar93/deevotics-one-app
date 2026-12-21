@@ -15,10 +15,14 @@ _OrderDetailModel _$OrderDetailModelFromJson(Map<String, dynamic> json) =>
       description: json['description'] as String?,
       totalItems: (json['totalItems'] as num?)?.toInt(),
       totalPieces: (json['totalPieces'] as num?)?.toInt(),
-      deliveryDate: DateTime.parse(json['deliveryDate'] as String),
-      project: OrderDetailProjectModel.fromJson(
-        json['project'] as Map<String, dynamic>,
-      ),
+      deliveryDate: json['deliveryDate'] == null
+          ? null
+          : DateTime.parse(json['deliveryDate'] as String),
+      project: json['project'] == null
+          ? null
+          : OrderDetailProjectModel.fromJson(
+              json['project'] as Map<String, dynamic>,
+            ),
       customer: OrderDetailCustomerModel.fromJson(
         json['customer'] as Map<String, dynamic>,
       ),
@@ -36,7 +40,7 @@ Map<String, dynamic> _$OrderDetailModelToJson(_OrderDetailModel instance) =>
       'description': instance.description,
       'totalItems': instance.totalItems,
       'totalPieces': instance.totalPieces,
-      'deliveryDate': instance.deliveryDate.toIso8601String(),
+      'deliveryDate': instance.deliveryDate?.toIso8601String(),
       'project': instance.project,
       'customer': instance.customer,
       'counts': instance.counts,

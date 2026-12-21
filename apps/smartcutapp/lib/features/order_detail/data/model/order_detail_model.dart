@@ -17,8 +17,8 @@ abstract class OrderDetailModel with _$OrderDetailModel {
     String? description,
     int? totalItems,
     int? totalPieces,
-    required DateTime deliveryDate,
-    required OrderDetailProjectModel project,
+    required DateTime? deliveryDate,
+    required OrderDetailProjectModel? project,
     required OrderDetailCustomerModel customer,
     required OrderDetailsCountsModel counts,
   }) = _OrderDetailModel;

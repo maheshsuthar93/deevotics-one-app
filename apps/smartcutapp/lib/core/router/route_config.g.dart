@@ -22,6 +22,11 @@ RouteBase get $basePageRoute => ShellRouteData.$route(
       factory: $DashboardPageRoute._fromState,
     ),
     GoRouteData.$route(
+      path: '/quotations',
+      hasOverriddenOnExit: false,
+      factory: $QuotationsRoute._fromState,
+    ),
+    GoRouteData.$route(
       path: '/orders',
       hasOverriddenOnExit: false,
       factory: $OrdersPageRoute._fromState,
@@ -296,6 +301,27 @@ mixin $DashboardPageRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/dashboard');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $QuotationsRoute on GoRouteData {
+  static QuotationsRoute _fromState(GoRouterState state) =>
+      const QuotationsRoute();
+
+  @override
+  String get location => GoRouteData.$location('/quotations');
 
   @override
   void go(BuildContext context) => context.go(location);

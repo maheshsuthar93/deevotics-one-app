@@ -11,15 +11,19 @@ _DashboardOrderModel _$DashboardOrderModelFromJson(Map<String, dynamic> json) =>
       id: json['id'] as String,
       orderCode: json['orderCode'] as String,
       companyId: json['companyId'] as String,
-      projectId: json['projectId'] as String,
+      projectId: json['projectId'] as String?,
       status: $enumDecode(_$OrderStatusEnumMap, json['status']),
-      deliveryDate: DateTime.parse(json['deliveryDate'] as String),
+      deliveryDate: json['deliveryDate'] == null
+          ? null
+          : DateTime.parse(json['deliveryDate'] as String),
       customer: DashboardOrderCustomerModel.fromJson(
         json['customer'] as Map<String, dynamic>,
       ),
-      project: DashboardOrderProjectModel.fromJson(
-        json['project'] as Map<String, dynamic>,
-      ),
+      project: json['project'] == null
+          ? null
+          : DashboardOrderProjectModel.fromJson(
+              json['project'] as Map<String, dynamic>,
+            ),
       factory: json['factory'] == null
           ? null
           : DashboardOrderFactoryModel.fromJson(
@@ -37,7 +41,7 @@ Map<String, dynamic> _$DashboardOrderModelToJson(
   'companyId': instance.companyId,
   'projectId': instance.projectId,
   'status': _$OrderStatusEnumMap[instance.status]!,
-  'deliveryDate': instance.deliveryDate.toIso8601String(),
+  'deliveryDate': instance.deliveryDate?.toIso8601String(),
   'customer': instance.customer,
   'project': instance.project,
   'factory': instance.factory,
