@@ -84,6 +84,7 @@ class ItemDetailRemoteDataSourceImpl implements ItemDetailRemoteDataSource {
   Future<Uint8List> downloadPartsTemplate() async {
     final response = await apiClient.dio.get<List<int>>(
       '/api/order-item-parts/template',
+      queryParameters: {'timestamp': DateTime.now().millisecondsSinceEpoch},
       options: Options(responseType: ResponseType.bytes),
     );
     return Uint8List.fromList(response.data ?? const <int>[]);
