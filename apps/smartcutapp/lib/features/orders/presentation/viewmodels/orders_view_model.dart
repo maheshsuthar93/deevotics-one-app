@@ -1,3 +1,5 @@
+import 'package:deevotics_one/features/item_detail/domain/usecases/download_parts_template.dart';
+import 'package:deevotics_one/features/order_detail/domain/usecases/download_items_template.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -11,7 +13,12 @@ class OrdersViewModel extends ChangeNotifier {
   final GetOrderAnalytics getOrderAnalytics;
   final UpdateOrder updateOrder;
 
+  final DownloadItemsTemplate downloadItemsTemplate;
+  final DownloadPartsTemplate downloadPartsTemplate;
+
   OrdersViewModel({
+    required this.downloadItemsTemplate,
+    required this.downloadPartsTemplate,
     required this.getOrders,
     required this.getOrderAnalytics,
     required this.updateOrder,

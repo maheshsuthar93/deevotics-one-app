@@ -2,11 +2,21 @@ import 'package:deevotics_one/core/core.dart';
 import 'package:deevotics_one/core/core_injection.dart';
 import 'package:deevotics_one/features/orders/data/models/order_model.dart';
 import 'package:deevotics_one/shared/shared.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../viewmodels/orders_view_model.dart';
+
+enum _Template {
+  items('Items', 'order-items-template.xlsx'),
+  parts('Parts', 'order-item-parts-template.xlsx');
+
+  const _Template(this.label, this.filename);
+  final String label;
+  final String filename;
+}
 
 class OrdersPage extends BaseStatefulScreen {
   const OrdersPage({super.key});
@@ -16,6 +26,7 @@ class OrdersPage extends BaseStatefulScreen {
 }
 
 class _OrdersPageState extends BaseState<OrdersPage> {
+  bool _downloading = false;
   var _isSmallScreen = false;
   final _searchController = TextEditingController();
   String _searchQuery = '';
@@ -76,11 +87,19 @@ class _OrdersPageState extends BaseState<OrdersPage> {
                   'Manage orders across your ${AppBrand.product} workspace.',
               description:
                   'Track customers, projects, production, and delivery status.',
-              action: ButtonWidget.primary(
-                onPressed: () => _createOrder(context, vm),
-                label: 'Create Order',
-                icon: Icons.add,
-                iconPosition: IconPosition.left,
+              action: Wrap(
+                spacing: 12,
+                runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  _templateMenu(vm),
+                  ButtonWidget.primary(
+                    onPressed: () => _createOrder(context, vm),
+                    label: 'Create Order',
+                    icon: Icons.add,
+                    iconPosition: IconPosition.left,
+                  ),
+                ],
               ),
               searchController: _searchController,
               searchHint: 'Search by order, customer or project...',
@@ -111,6 +130,67 @@ class _OrdersPageState extends BaseState<OrdersPage> {
         ),
       ),
     );
+  }
+
+  Widget _templateMenu(OrdersViewModel vm) => MenuAnchor(
+    menuChildren: [
+      for (final template in _Template.values)
+        MenuItemButton(
+          onPressed: () => _downloadTemplate(vm, template),
+          child: Text('${template.label} template (.xlsx)'),
+        ),
+    ],
+    builder: (context, controller, child) => OutlinedButton.icon(
+      onPressed: _downloading
+          ? null
+          : () {
+              if (controller.isOpen) {
+                controller.close();
+              } else {
+                controller.open();
+              }
+            },
+      icon: _downloading
+          ? const SizedBox.square(
+              dimension: 18,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+          : const Icon(Icons.download_outlined),
+      label: const Text('Excel Templates'),
+    ),
+  );
+
+  Future<void> _downloadTemplate(OrdersViewModel vm, _Template template) async {
+    if (_downloading) return;
+    setState(() => _downloading = true);
+    try {
+      final result = await switch (template) {
+        _Template.items => vm.downloadItemsTemplate(),
+        _Template.parts => vm.downloadPartsTemplate(),
+      };
+      if (!mounted) return;
+      await result.match<Future<void>>(
+        (failure) async {
+          showApiErrorFeedback(failure.message);
+        },
+        (bytes) async {
+          final file = await FilePicker.saveFile(
+            fileName: template.filename,
+            bytes: bytes,
+            mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            type: FileType.custom,
+            allowedExtensions: ['xlsx'],
+          );
+          if (file != null && mounted) {
+            showApiSuccessFeedback('${template.label} template downloaded.');
+          }
+        },
+      );
+    } catch (error) {
+      if (mounted) showApiErrorFeedback(error.toString());
+    } finally {
+      if (mounted) setState(() => _downloading = false);
+    }
   }
 
   void _clearFilters() {
@@ -150,35 +230,36 @@ class _OrdersPageState extends BaseState<OrdersPage> {
   }
 
   Widget _boxSections(OrdersViewModel vm) {
-    return Row(
-      spacing: 6,
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Expanded(
-          child: BoxSection(
-            label: "Total Orders",
-            value: "${vm.totalOrders}".toString(),
-            label2: '05 New, this month',
-            borderColor: AppColors.primaryColor,
-          ),
-        ),
-        Expanded(
-          child: BoxSection(
-            label: "In Progress",
-            value: "${vm.totalActiveOrder}".toString(),
-            label2: '2 shipped, this month',
-            borderColor: AppColors.infoColor,
-          ),
-        ),
-        Expanded(
-          child: BoxSection(
-            label: "Completed",
-            value: "${vm.totalCompleteOrder}".toString(),
-            label2: '10 order, this month',
-            borderColor: AppColors.successColor,
-          ),
-        ),
-      ],
+    final cards = [
+      BoxSection(
+        label: "Total Orders",
+        value: "${vm.totalOrders}".toString(),
+        label2: '05 New, this month',
+        borderColor: AppColors.primaryColor,
+      ),
+      BoxSection(
+        label: "In Progress",
+        value: "${vm.totalActiveOrder}".toString(),
+        label2: '2 shipped, this month',
+        borderColor: AppColors.infoColor,
+      ),
+      BoxSection(
+        label: "Completed",
+        value: "${vm.totalCompleteOrder}".toString(),
+        label2: '10 order, this month',
+        borderColor: AppColors.successColor,
+      ),
+    ];
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth < 860) {
+          return Column(spacing: 6, children: cards);
+        }
+        return Row(
+          spacing: 6,
+          children: [for (final card in cards) Expanded(child: card)],
+        );
+      },
     );
   }
 

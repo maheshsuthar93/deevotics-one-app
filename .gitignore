@@ -5,3 +5,4 @@
 
 # Generated example output
 /output/pdf/*.pdf
+.dart_tool/*

@@ -32,6 +32,8 @@ Future<void> initOrders() async {
       getOrders: sl(),
       getOrderAnalytics: sl(),
       updateOrder: sl(),
+      downloadItemsTemplate: sl(),
+      downloadPartsTemplate: sl(),
     ),
   );
 }
