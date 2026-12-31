@@ -3,9 +3,6 @@ import 'package:deevotics_one/features/item_detail/data/model/model.dart';
 import 'package:deevotics_one/features/item_detail/domain/usecases/get_item_by_id.dart';
 import 'package:deevotics_one/features/item_detail/domain/usecases/get_parts_by_item_id.dart';
 import 'package:deevotics_one/features/item_detail/domain/usecases/upload_parts_by_item_id.dart';
-import 'package:deevotics_one/features/item_detail/domain/usecases/download_parts_template.dart';
-
-import 'dart:typed_data';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -15,13 +12,11 @@ class ItemDetailViewModel extends ChangeNotifier {
     required this.getItemById,
     required this.getPartsByItemId,
     required this.uploadPartsByItemId,
-    required this.downloadPartsTemplateUseCase,
   });
 
   final GetItemById getItemById;
   final GetPartsByItemId getPartsByItemId;
   final UploadPartsByItemId uploadPartsByItemId;
-  final DownloadPartsTemplate downloadPartsTemplateUseCase;
   List<PartModel> _parts = [];
 
   List<PartModel> get parts => _parts;
@@ -85,13 +80,5 @@ class ItemDetailViewModel extends ChangeNotifier {
     notifyListeners();
 
     if (uploaded) await fetchPartsByItemId();
-  }
-
-  Future<Uint8List?> downloadPartsTemplate() async {
-    final result = await downloadPartsTemplateUseCase();
-    return result.match((failure) {
-      _error = failure.message;
-      return null;
-    }, (bytes) => bytes);
   }
 }

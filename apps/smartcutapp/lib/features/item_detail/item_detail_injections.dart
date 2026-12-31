@@ -32,7 +32,6 @@ Future<void> initItemDetail() async {
       getItemById: sl(),
       getPartsByItemId: sl(),
       uploadPartsByItemId: sl(),
-      downloadPartsTemplateUseCase: sl(),
     ),
   );
 }

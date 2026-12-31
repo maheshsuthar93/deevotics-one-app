@@ -5,11 +5,8 @@ import 'package:deevotics_one/features/order_detail/domain/usecases/get_order_by
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-import 'dart:typed_data';
-
 import '../../domain/usecases/generate_pieces_for_order.dart';
 import '../../domain/usecases/upload_items_by_order_id.dart';
-import '../../domain/usecases/download_items_template.dart';
 
 class PieceGenerationFeedback {
   const PieceGenerationFeedback({
@@ -27,14 +24,12 @@ class OrderDetailViewModel extends ChangeNotifier {
     required this.getItemsByOrderId,
     required this.generatePiecesForOrder,
     required this.uploadItemsByOrderId,
-    required this.downloadItemsTemplateUseCase,
   });
 
   final GetOrderById getOrderById;
   final GetItemsByOrderId getItemsByOrderId;
   final GeneratePiecesForOrder generatePiecesForOrder;
   final UploadItemsByOrderId uploadItemsByOrderId;
-  final DownloadItemsTemplate downloadItemsTemplateUseCase;
   late String orderId;
   OrderDetailModel? _order;
   bool _isLoading = false;
@@ -166,13 +161,5 @@ class OrderDetailViewModel extends ChangeNotifier {
 
     _isLoading = false;
     notifyListeners();
-  }
-
-  Future<Uint8List?> downloadItemsTemplate() async {
-    final result = await downloadItemsTemplateUseCase();
-    return result.match((failure) {
-      _error = failure.message;
-      return null;
-    }, (bytes) => bytes);
   }
 }

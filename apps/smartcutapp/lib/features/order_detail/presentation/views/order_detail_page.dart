@@ -247,13 +247,6 @@ class _OrderDetailPageState extends BaseState<OrderDetailPage> {
           icon: Icons.upload,
           iconPosition: IconPosition.left,
         ),
-        ButtonWidget.secondary(
-          onPressed: _downloadItemsTemplate,
-          label: 'Items Template',
-          icon: Icons.download_outlined,
-          iconPosition: IconPosition.left,
-          iconColor: AppColors.primaryColor,
-        ),
       ],
     );
   }
@@ -339,27 +332,6 @@ class _OrderDetailPageState extends BaseState<OrderDetailPage> {
     });
 
     _vm.uploadItems(data: formData);
-  }
-
-  Future<void> _downloadItemsTemplate() async {
-    try {
-      final bytes = await _vm.downloadItemsTemplate();
-      if (!mounted) return;
-      if (bytes == null) return;
-      final file = await FilePicker.saveFile(
-        fileName: 'order-items-template.xlsx',
-        bytes: bytes,
-        mimeType:
-            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-        type: FileType.custom,
-        allowedExtensions: ['xlsx'],
-      );
-      if (file != null && mounted) {
-        showApiSuccessFeedback('Items template downloaded.');
-      }
-    } catch (error) {
-      if (mounted) showApiErrorFeedback(error.toString());
-    }
   }
 
   Widget _header(String label) {

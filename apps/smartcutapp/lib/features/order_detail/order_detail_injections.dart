@@ -35,7 +35,6 @@ Future<void> initOrderDetail() async {
       getItemsByOrderId: sl(),
       generatePiecesForOrder: sl(),
       uploadItemsByOrderId: sl(),
-      downloadItemsTemplateUseCase: sl(),
     ),
   );
 }

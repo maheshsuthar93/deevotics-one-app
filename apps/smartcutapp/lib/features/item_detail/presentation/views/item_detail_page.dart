@@ -294,40 +294,12 @@ class _OrderDetailPageState extends BaseState<ItemDetailPage> {
     await _vm.uploadParts(data: formData);
   }
 
-  Future<void> _downloadPartsTemplate() async {
-    try {
-      final bytes = await _vm.downloadPartsTemplate();
-      if (!mounted) return;
-      if (bytes == null) return;
-      final file = await FilePicker.saveFile(
-        fileName: 'order-item-parts-template.xlsx',
-        bytes: bytes,
-        mimeType:
-            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-        type: FileType.custom,
-        allowedExtensions: ['xlsx'],
-      );
-      if (file != null && mounted) {
-        showApiSuccessFeedback('Parts template downloaded.');
-      }
-    } catch (error) {
-      if (mounted) showApiErrorFeedback(error.toString());
-    }
-  }
-
   Widget _buildActions() {
     return Wrap(
       alignment: WrapAlignment.end,
       spacing: 10,
       runSpacing: 8,
       children: [
-        ButtonWidget.secondary(
-          onPressed: _downloadPartsTemplate,
-          label: 'Parts Template',
-          icon: Icons.download_outlined,
-          iconPosition: IconPosition.left,
-          iconColor: AppColors.primaryColor,
-        ),
         ButtonWidget.primary(
           onPressed: () {
             uploadExcel();
