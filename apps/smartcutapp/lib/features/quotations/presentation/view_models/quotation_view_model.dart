@@ -80,11 +80,15 @@ class QuotationViewModel extends ChangeNotifier {
     }
   }
 
-  Future<void> load() async {
+  Future<void> _loadOptions() async {
     if (options.isEmpty) {
       admin = await storage.read(key: 'auth_user_role') == 'ADMIN';
       options = await repo.read('options');
     }
+  }
+
+  Future<void> load() async {
+    await _loadOptions();
     final result = await repo.list({...filters, 'page': page, 'limit': limit});
     rows = result.$1;
     total = result.$2;
@@ -106,19 +110,15 @@ class QuotationViewModel extends ChangeNotifier {
   }
 
   void open(String id) => run(() async {
-    detail = await repo.read(id);
+    late final Json quotation;
+    await Future.wait<void>([
+      repo.read(id).then<void>((value) {
+        quotation = value;
+      }),
+      _loadOptions(),
+    ]);
+    detail = quotation;
   });
-  void back() {
-    if (editing) {
-      draft = {};
-      timer?.cancel();
-      revision++;
-      refresh();
-    } else {
-      detail = null;
-      run(overview);
-    }
-  }
 
   Json line() => {
     'unit': 'PCS',
@@ -132,7 +132,7 @@ class QuotationViewModel extends ChangeNotifier {
     draft = source == null
         ? {
             'quotationDate': day(DateTime.now()),
-            'items': [line()],
+            'items': <Json>[],
             'discountType': 'NONE',
             'discountValue': '0',
             'interstate': false,
@@ -239,14 +239,15 @@ class QuotationViewModel extends ChangeNotifier {
     detail = editingId == null
         ? await repo.post('', payload)
         : await repo.edit(editingId!, payload);
-    back();
+    draft = {};
+    timer?.cancel();
+    revision++;
   });
   Future<void> act(String action, [String? factory]) => run(() async {
     final id = detail!['id'];
     if (action == 'delete') {
       await repo.delete(id);
       detail = null;
-      await overview();
     } else {
       detail = await repo.post(
         '/$id/$action',

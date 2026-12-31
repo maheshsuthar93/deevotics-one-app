@@ -1,6 +1,14 @@
+import 'package:deevotics_one/core/core.dart' show AppTextStyle;
+import 'package:flutter/services.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:deevotics_one/core/auth/company_access.dart';
+import 'package:deevotics_one/core/network/api_client.dart';
+import 'package:dio/dio.dart' show Response, RequestOptions;
+
 import 'package:go_router/go_router.dart';
 import 'package:deevotics_one/core/router/route_config.dart'
-    show CreateQuotationRoute, EditQuotationRoute;
+    show QuotationDetailRoute, CreateQuotationRoute, EditQuotationRoute, router;
+import 'package:deevotics_one/core/network/interceptors/auth_interceptor.dart';
 import 'package:deevotics_one/shared/shared.dart';
 import 'package:deevotics_one/core/auth/role_access.dart';
 import 'package:deevotics_one/core/enums/enums.dart';
@@ -10,7 +18,8 @@ import 'package:deevotics_one/features/quotations/data/quotation_repository.dart
 import 'package:deevotics_one/features/quotations/presentation/view_models/quotation_view_model.dart';
 import 'package:deevotics_one/features/quotations/presentation/views/quotations_page.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart'
+    show FlutterSecureStorage;
 import 'package:flutter_test/flutter_test.dart';
 
 class _Repository extends Fake implements QuotationRepository {
@@ -110,12 +119,94 @@ class _PreviewSpy extends _Repository {
 
 void main() {
   testWidgets(
+    'shell back returns from detail to the same quotation list page',
+    (tester) async {
+      final inter = FontLoader('Inter')
+        ..addFont(rootBundle.load('assets/fonts/Inter.ttf'));
+      await inter.load();
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(1440, 1100);
+      addTearDown(tester.view.reset);
+      FlutterSecureStorage.setMockInitialValues({'auth_user_role': 'ADMIN'});
+      sl.registerSingleton<FlutterSecureStorage>(const FlutterSecureStorage());
+      sl.registerSingleton<AuthInterceptor>(_Session());
+      sl.registerSingleton<ApiClient>(_OrderAccess(true));
+      final models = <QuotationViewModel>[];
+      sl.registerFactory<QuotationViewModel>(() {
+        final model = QuotationViewModel(
+          _PagedRepository(),
+          sl<FlutterSecureStorage>(),
+        );
+        models.add(model);
+        return model;
+      });
+      addTearDown(() async {
+        await companyAccess.refresh(_OrderAccess(false));
+        await sl.reset();
+      });
+      router.go('/quotations');
+      await tester.pumpWidget(
+        MaterialApp.router(
+          theme: ThemeData(fontFamily: AppTextStyle.fontFamily),
+          routerConfig: router,
+        ),
+      );
+      await tester.pumpAndSettle();
+      final vm = models.first;
+      expect(find.byTooltip('Back'), findsNothing);
+      vm.page = 2;
+      await vm.run(vm.load);
+      await tester.pumpAndSettle();
+      for (final w in [1440.0, 390.0]) {
+        tester.view.physicalSize = Size(w, 844);
+        await tester.pumpAndSettle();
+        final row = find.text('QT-16');
+        await tester.ensureVisible(row);
+        await tester.pumpAndSettle();
+        final list = find.byKey(const PageStorageKey('quotation-list'));
+        final before = tester.getTopLeft(row) - tester.getTopLeft(list);
+        await tester.tap(row);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 80));
+        expect(
+          find.byType(QuotationsPage, skipOffstage: false),
+          findsOneWidget,
+        );
+        expect(find.byType(QuotationDetailPage), findsOneWidget);
+        await tester.pumpAndSettle();
+        final back = find.byTooltip('Back');
+        expect(back, findsOneWidget);
+        expect(find.text('Quotation Details'), findsOneWidget);
+        expect(
+          tester.getCenter(back).dy,
+          lessThan(tester.getTopLeft(find.text('QT-16')).dy),
+        );
+        await tester.tap(find.text('Edit'));
+        await tester.pumpAndSettle();
+        expect(find.text('Edit Quotation'), findsOneWidget);
+        await tester.tap(back);
+        await tester.pumpAndSettle();
+        expect(find.text('Quotation Details'), findsOneWidget);
+        await tester.tap(back);
+        await tester.pumpAndSettle();
+        expect(vm.detail, isNull);
+        expect(vm.page, 2);
+        expect(vm.disposed, isFalse);
+        expect(tester.getTopLeft(row) - tester.getTopLeft(list), before);
+        expect(find.byType(RecordListToolbar), findsOneWidget);
+        expect(back, findsNothing);
+      }
+    },
+  );
+
+  testWidgets(
     'preview waits for every item and accepts an explicit zero price',
     (tester) async {
       final repo = _PreviewSpy();
       final vm = QuotationViewModel(repo, const FlutterSecureStorage());
       addTearDown(vm.dispose);
       vm.edit();
+      vm.items.add(vm.line());
       vm.draft['customerId'] = 'buyer';
       Future<void> update() async {
         vm.changed();
@@ -181,6 +272,7 @@ void main() {
             path: '/quotations',
             builder: (_, state) => const QuotationsPage(),
             routes: [
+              _detailRoute(),
               GoRoute(
                 path: 'edit-quotation/:id',
                 builder: (context, state) =>
@@ -272,6 +364,7 @@ void main() {
             path: '/quotations',
             builder: (_, state) => const QuotationsPage(),
             routes: [
+              _detailRoute(),
               GoRoute(
                 path: 'create-quotation',
                 builder: const CreateQuotationRoute().build,
@@ -292,7 +385,14 @@ void main() {
       expect(find.byType(RecordListToolbar), findsOneWidget);
       await tester.tap(find.text('Create quotation'));
       await tester.pumpAndSettle();
-      expect(find.text('Item 1'), findsOneWidget);
+      expect(
+        find.ancestor(
+          of: find.text('Add item'),
+          matching: find.bySubtype<TextButton>(),
+        ),
+        findsOneWidget,
+      );
+      vm.items.add(vm.line());
       vm.draft['customerId'] = 'buyer';
       vm.items.first.addAll({
         'unit': 'SQFT',
@@ -310,8 +410,423 @@ void main() {
       expect(vm.payload['items'][0].containsKey('totalAmount'), isFalse);
       await tester.tap(find.text('Save draft'));
       await tester.pumpAndSettle();
+      await tester.tap(find.text('View details'));
+      await tester.pumpAndSettle();
       expect(find.text('Quotation information'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
+  for (final editing in [false, true]) {
+    testWidgets(
+      'responsive ${editing ? "edit" : "create"} keeps data across breakpoints',
+      (tester) async {
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        final repo = _PagedRepository();
+        final vm = QuotationViewModel(repo, const FlutterSecureStorage());
+        sl.registerFactory<QuotationViewModel>(() => vm);
+        addTearDown(() => sl.reset());
+        await tester.pumpWidget(
+          MaterialApp(
+            home: QuotationsPage.editor(draftId: editing ? 'row' : null),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final item = (await repo.read('row'))['items'][0];
+        vm.draft.addAll({
+          'customerId': 'buyer',
+          'notes': 'Keep me',
+          'termsAndConditions': 'Delivery',
+          'discountType': 'PERCENTAGE',
+          'discountValue': '5',
+        });
+        for (final length in [0, 1, 10, 50]) {
+          vm.items.clear();
+          for (var n = 0; n < length; n++) {
+            vm.items.add({
+              ...item as Json,
+              'name': n == 0 ? 'Wardrobe' : 'Very long name ' * 10,
+              'unitPrice': '999999999.99',
+              'width': '1800',
+              'height': '2400',
+              'depth': '600',
+            });
+          }
+          vm.changed();
+          await tester.pump(const Duration(milliseconds: 500));
+          for (final w in [360, 390, 600, 768, 900, 1024, 1200, 1440, 1920]) {
+            tester.view.physicalSize = Size(
+              w.toDouble(),
+              w == 900
+                  ? 1160
+                  : w == 1024
+                  ? 600
+                  : 844,
+            );
+            await tester.pumpAndSettle();
+            expect(find.text('Save draft'), findsOneWidget);
+            expect(tester.takeException(), isNull);
+            expect(vm.items.length, length);
+            expect(vm.draft['notes'], 'Keep me');
+          }
+        }
+        await tester.tap(find.text('Wardrobe'));
+        await tester.pumpAndSettle();
+        for (final w in [1440, 900, 600, 390, 360, 768]) {
+          tester.view.physicalSize = Size(w.toDouble(), w == 768 ? 390 : 844);
+          tester.view.viewInsets = FakeViewPadding(bottom: w == 360 ? 280 : 0);
+          await tester.pumpAndSettle();
+          expect(find.text('Update item'), findsOneWidget);
+          expect(tester.takeException(), isNull);
+        }
+        await tester.tap(find.byTooltip('Close dialog'));
+        await tester.pumpAndSettle();
+        expect(vm.items.length, 50);
+      },
+    );
+  }
+  testWidgets(
+    'temporary line, add another, discard, duplicate, move and delete',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(390, 844);
+      addTearDown(tester.view.reset);
+      final vm = QuotationViewModel(
+        _PagedRepository(),
+        const FlutterSecureStorage(),
+      );
+      sl.registerFactory<QuotationViewModel>(() => vm);
+      addTearDown(() => sl.reset());
+      await tester.pumpWidget(const MaterialApp(home: QuotationsPage.editor()));
+      await tester.pumpAndSettle();
+      Future<void> tap(Finder f) async {
+        await tester.ensureVisible(f);
+        await tester.pumpAndSettle();
+        await tester.tap(f);
+        await tester.pumpAndSettle();
+      }
+
+      final inputs = find.descendant(
+        of: find.byType(Form).last,
+        matching: find.byType(EditableText),
+      );
+      await tap(find.text('Add item'));
+      await tap(find.text('Save & add another'));
+      expect(find.text('Enter item name'), findsOneWidget);
+      await tester.enterText(inputs.at(0), 'Chair');
+      await tester.enterText(inputs.at(3), '100');
+      await tap(find.text('Save & add another'));
+      expect(vm.items.single['name'], 'Chair');
+      await tester.enterText(inputs.first, 'Desk');
+      await tester.enterText(inputs.at(3), '200');
+      await tap(find.text('Add item').last);
+      await tap(find.text('Chair'));
+      await tester.enterText(inputs.first, 'Discard this');
+      await tap(find.byTooltip('Close dialog'));
+      await tap(find.text('Discard'));
+      expect(vm.items.first['name'], 'Chair');
+      await tap(find.byTooltip('Item 1 actions'));
+      await tap(find.text('Move down'));
+      expect(vm.items.first['name'], 'Desk');
+      await tap(find.byTooltip('Item 1 actions'));
+      await tap(find.text('Duplicate'));
+      expect(vm.items.length, 3);
+      await tap(find.byTooltip('Item 1 actions'));
+      await tap(find.text('Delete'));
+      await tap(find.text('Delete'));
+      expect(vm.items.length, 2);
+      vm.draft['customerId'] = 'buyer';
+      vm.changed();
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pumpAndSettle();
+      await tap(find.text('Desk'));
+      await tester.enterText(inputs.first, 'Desk updated');
+      await tap(find.text('Update item'));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pumpAndSettle();
+      expect(vm.items.first['name'], 'Desk updated');
+      expect(vm.items.last['name'], 'Chair');
+      await tap(find.text('Grand total'));
+      expect(find.text('Quotation summary'), findsOneWidget);
+      expect(find.text('Total tax'), findsOneWidget);
+    },
+  );
+  testWidgets(
+    'detail keeps its action bar and shows stored amounts across sizes',
+    (tester) async {
+      final (vm, repo) = await _detailFixture(tester);
+      final quote = vm.detail!;
+      final line = Json.of(quote['items'].first)
+        ..addAll({
+          'subtotal': '100',
+          'discountAmount': '10',
+          'allocatedDiscount': '5',
+          'taxableAmount': '85',
+          'taxRate': '18',
+          'taxAmount': '15.30',
+          'totalAmount': '100.30',
+          'billableQuantity': '2',
+          'description': 'Optional description',
+          'width': '200',
+        });
+      quote.addAll({
+        'customer': null,
+        'quotationNo': "QT-${'9' * 36}",
+        'interstate': true,
+        'igstAmount': '15.30',
+        'totalAmount': '100.30',
+        'notes': 'Notes text',
+        'termsAndConditions': 'Terms text',
+      });
+      for (final length in [0, 1, 10, 50]) {
+        quote['items'] = List.generate(
+          length,
+          (i) => {
+            ...line,
+            'id': '$i',
+            if (i > 0) 'name': 'A long item name ' * 12,
+            if (i > 0) 'taxRate': '5',
+          },
+        );
+        vm.refresh();
+        for (final w in [360, 390, 600, 768, 900, 1024, 1200, 1440, 1920]) {
+          tester.view.physicalSize = Size(w.toDouble(), w == 768 ? 390 : 920);
+          tester.platformDispatcher.textScaleFactorTestValue =
+              w == 360 || w == 600 ? 1.6 : 1;
+          await tester.pumpAndSettle();
+          expect(find.text('Mark as sent'), findsOneWidget);
+          expect(tester.takeException(), isNull);
+        }
+      }
+      expect(find.text('IGST'), findsOneWidget);
+      expect(find.text('₹90.00'), findsWidgets);
+      await tester.tap(find.text('Wardrobe'));
+      await tester.pumpAndSettle();
+      expect(find.text('Allocated quote discount'), findsOneWidget);
+      expect(find.text('Optional description'), findsOneWidget);
+      expect(find.text('₹5.00'), findsWidgets);
+      await tester.drag(find.text('Wardrobe'), const Offset(0, -1200));
+      await tester.pumpAndSettle();
+      expect(find.text('Mark as sent').hitTestable(), findsOneWidget);
+      expect(repo.calls, isEmpty);
+    },
+  );
+  testWidgets(
+    'mobile sheets and status permissions use existing action handlers',
+    (tester) async {
+      final (vm, repo) = await _detailFixture(tester);
+      tester.view.physicalSize = const Size(390, 844);
+      await tester.pumpAndSettle();
+      Future<void> tap(Finder finder) async {
+        await tester.tap(finder);
+        await tester.pumpAndSettle();
+      }
+
+      Future<void> menu() => tap(find.byTooltip('More actions'));
+      Future<void> close() => tap(find.byTooltip('Close dialog'));
+      await tap(find.text('Breakdown'));
+      expect(find.text('Pricing summary'), findsOneWidget);
+      await close();
+      await tap(find.text('Wardrobe'));
+      expect(find.text('Final item total'), findsOneWidget);
+      await close();
+      final picker = FilePickerPlatform.instance;
+      final fake = _PdfPicker();
+      FilePickerPlatform.instance = fake;
+      addTearDown(() => FilePickerPlatform.instance = picker);
+      const channel = MethodChannel('net.nfet.printing');
+      final messenger = tester.binding.defaultBinaryMessenger;
+      final calls = <String>[];
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        calls.add(call.method);
+        if (call.method == 'printPdf') {
+          await messenger.handlePlatformMessage(
+            channel.name,
+            channel.codec.encodeMethodCall(
+              MethodCall('onCompleted', {
+                'job': call.arguments['job'],
+                'completed': true,
+              }),
+            ),
+            (_) {},
+          );
+        } else if (call.method == 'sharePdf') {
+          expect(call.arguments['doc'], [37, 80, 68, 70]);
+          expect(call.arguments['name'], 'QT-16.pdf');
+        }
+        return 1;
+      });
+      await tap(find.byTooltip('Download PDF'));
+      expect(fake.saved, 'QT-16.pdf');
+      for (final action in ['Print', 'Share']) {
+        await menu();
+        await tap(find.text(action));
+      }
+      expect(repo.calls, ['pdf/row', 'pdf/row', 'pdf/row']);
+      expect(calls, containsAllInOrder(['printPdf', 'sharePdf']));
+      expect(vm.error, isNull);
+      vm.admin = false;
+      vm.refresh();
+      await tester.pumpAndSettle();
+      await menu();
+      expect(find.text('Delete draft'), findsNothing);
+      await tap(find.text('Duplicate'));
+      await tap(find.text('Duplicate'));
+      expect(repo.calls.last, '/row/duplicate');
+      await tap(find.text('Mark as sent').last);
+      await tap(find.text('Mark as sent').last);
+      expect(repo.calls.last, '/row/send');
+      expect(find.text('Approve'), findsOneWidget);
+      await menu();
+      expect(find.text('Reject'), findsOneWidget);
+      await tap(find.text('Cancel quotation'));
+      await tap(find.text('Cancel quotation'));
+      expect(repo.calls.last, '/row/cancel');
+      for (final status in [
+        'APPROVED',
+        'REJECTED',
+        'EXPIRED',
+        'CANCELLED',
+        'CONVERTED',
+      ]) {
+        vm.detail!['status'] = status;
+        vm.refresh();
+        await tester.pumpAndSettle();
+        expect(find.text('Edit'), findsNothing);
+        expect(find.text('Convert to order'), findsNothing);
+        await menu();
+        expect(
+          find.text('Cancel quotation'),
+          status == 'APPROVED' ? findsOneWidget : findsNothing,
+        );
+        expect(find.text('Delete draft'), findsNothing);
+        await close();
+      }
+      await companyAccess.refresh(_OrderAccess(true));
+      addTearDown(() => companyAccess.refresh(_OrderAccess(false)));
+      vm.detail!['status'] = 'APPROVED';
+      vm.refresh();
+      await tester.pumpAndSettle();
+      expect(find.text('Convert to order'), findsOneWidget);
+      vm.detail!['status'] = 'CONVERTED';
+      vm.detail!['order'] = {'id': 'order', 'orderCode': 'ORD-1'};
+      vm.refresh();
+      await tester.pumpAndSettle();
+      expect(find.text('View ORD-1'), findsOneWidget);
+      vm.detail!.remove('order');
+      vm.admin = true;
+      vm.detail!['status'] = 'DRAFT';
+      vm.refresh();
+      await tester.pumpAndSettle();
+      await menu();
+      await tap(find.text('Delete draft'));
+      await tap(find.text('Delete draft'));
+      expect(repo.calls.last, 'delete/row');
+      expect(vm.detail, isNull);
+    },
+  );
+}
+
+class _DetailRepository extends _PagedRepository {
+  final calls = <String>[];
+  @override
+  Future<Uint8List> pdf(String id) async {
+    calls.add('pdf/$id');
+    return Uint8List.fromList([37, 80, 68, 70]);
+  }
+
+  @override
+  Future<Json> post(String suffix, [Json? body]) async {
+    calls.add(suffix);
+    return {
+      ...await read('row'),
+      'status': switch (suffix) {
+        '/row/send' => 'SENT',
+        '/row/cancel' => 'CANCELLED',
+        _ => 'DRAFT',
+      },
+    };
+  }
+
+  @override
+  Future<void> delete(String id) async {
+    calls.add('delete/$id');
+  }
+}
+
+Future<(QuotationViewModel, _DetailRepository)> _detailFixture(
+  WidgetTester tester,
+) async {
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+  FlutterSecureStorage.setMockInitialValues({'auth_user_role': 'ADMIN'});
+  final repo = _DetailRepository();
+  late QuotationViewModel vm;
+  sl.registerFactory<QuotationViewModel>(
+    () => vm = QuotationViewModel(repo, const FlutterSecureStorage()),
+  );
+  addTearDown(() => sl.reset());
+  final routes = GoRouter(
+    initialLocation: '/quotations/quotation-detail/row',
+    routes: [
+      GoRoute(
+        path: '/quotations',
+        builder: (_, _) => const QuotationsPage(),
+        routes: [_detailRoute()],
+      ),
+    ],
+  );
+  addTearDown(routes.dispose);
+  await tester.pumpWidget(MaterialApp.router(routerConfig: routes));
+  await tester.pumpAndSettle();
+  return (vm, repo);
+}
+
+class _OrderAccess extends Fake implements ApiClient {
+  _OrderAccess(this.allowed);
+  final bool allowed;
+  @override
+  Future<Response> get(String path, {Json? queryParameters}) async => Response(
+    requestOptions: RequestOptions(path: path),
+    data: {
+      'data': {
+        'valid': allowed,
+        'features': {'orders': allowed, 'quotations': allowed},
+      },
+    },
+  );
+}
+
+class _PdfPicker extends FilePickerPlatform {
+  String? saved;
+  @override
+  Future<Uri?> saveFile({
+    required String fileName,
+    required Uint8List bytes,
+    required String mimeType,
+    String? dialogTitle,
+    String? initialDirectory,
+    Function(FilePickerStatus)? onFileSaving,
+    WindowsOptions windowsOptions = const WindowsOptions(),
+    LinuxOptions linuxOptions = const LinuxOptions(),
+    WebOptions webOptions = const WebOptions(),
+  }) async {
+    expect(mimeType, 'application/pdf');
+    expect(bytes, [37, 80, 68, 70]);
+    saved = fileName;
+    return null;
+  }
+}
+
+GoRoute _detailRoute() => GoRoute(
+  path: 'quotation-detail/:id',
+  builder: (context, state) =>
+      QuotationDetailRoute(id: state.pathParameters['id']!)
+          .build(context, state),
+);
+
+class _Session extends Fake implements AuthInterceptor {
+  @override
+  bool hasSession(bool platform) => !platform;
 }

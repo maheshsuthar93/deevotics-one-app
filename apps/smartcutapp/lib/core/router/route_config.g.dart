@@ -27,6 +27,11 @@ RouteBase get $basePageRoute => ShellRouteData.$route(
       factory: $QuotationsRoute._fromState,
       routes: [
         GoRouteData.$route(
+          path: 'quotation-detail/:id',
+          hasOverriddenOnExit: false,
+          factory: $QuotationDetailRoute._fromState,
+        ),
+        GoRouteData.$route(
           path: 'create-quotation',
           hasOverriddenOnExit: false,
           factory: $CreateQuotationRoute._fromState,
@@ -334,6 +339,31 @@ mixin $QuotationsRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/quotations');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $QuotationDetailRoute on GoRouteData {
+  static QuotationDetailRoute _fromState(GoRouterState state) =>
+      QuotationDetailRoute(id: state.pathParameters['id']!);
+
+  QuotationDetailRoute get _self => this as QuotationDetailRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/quotations/quotation-detail/${Uri.encodeComponent(_self.id)}',
+  );
 
   @override
   void go(BuildContext context) => context.go(location);

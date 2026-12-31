@@ -22,6 +22,7 @@ class BasePage extends BaseStatefulScreen {
 }
 
 class _BasePageState extends BaseState<BasePage> {
+  bool _canPop = false;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
@@ -40,15 +41,23 @@ class _BasePageState extends BaseState<BasePage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                ValueListenableBuilder<RouteInformation>(
-                  valueListenable: router.routeInformationProvider,
-                  builder: (context, routeInformation, _) => _pageHeader(
-                    context,
-                    routeInformation.uri.path,
-                    screenType,
+                ListenableBuilder(
+                  listenable: router.routerDelegate,
+                  builder: (context, _) =>
+                      _pageHeader(context, router.state.uri.path, screenType),
+                ),
+                Expanded(
+                  child: NotificationListener<NavigationNotification>(
+                    onNotification: (_) {
+                      // The route delegate changes before the nested navigator
+                      // finishes applying its new page stack.
+                      final canPop = router.canPop();
+                      if (_canPop != canPop) setState(() => _canPop = canPop);
+                      return false;
+                    },
+                    child: widget.child,
                   ),
                 ),
-                Expanded(child: widget.child),
                 if (screenType != ScreenType.mobile) ...[
                   const SizedBox(height: 20),
                   Padding(
@@ -74,11 +83,10 @@ class _BasePageState extends BaseState<BasePage> {
     final dialogParentPath = _dialogParentPath(path);
     final headerPath = dialogParentPath ?? path;
     final title = _titleForPath(headerPath);
-    final canPop = router.canPop();
     final parentPath = _parentPath(headerPath);
     final showBack = dialogParentPath != null
         ? parentPath != null
-        : canPop || parentPath != null;
+        : _canPop || parentPath != null;
     final isMobile = screenType == ScreenType.mobile;
 
     return Container(
@@ -94,6 +102,7 @@ class _BasePageState extends BaseState<BasePage> {
             IconButton(
               tooltip: 'Back',
               onPressed: () {
+                final canPop = router.canPop();
                 if (_isOrderOptimizationsPath(headerPath) && canPop) {
                   router.pop();
                 } else if (_isOrderOptimizationsPath(headerPath)) {
@@ -222,6 +231,7 @@ class _BasePageState extends BaseState<BasePage> {
     if (_isOrderOptimizationsPath(path)) return '/optimization-workspace';
 
     const parameterizedRoutes = {
+      'quotation-detail',
       'order-detail',
       'add-item',
       'upload-items',
@@ -274,6 +284,7 @@ class _BasePageState extends BaseState<BasePage> {
     }
 
     const nestedTitles = <String, String>{
+      'quotation-detail': 'Quotation Details',
       'order-detail': 'Order Details',
       'create-quotation': 'New Quotation',
       'edit-quotation': 'Edit Quotation',

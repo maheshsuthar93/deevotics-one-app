@@ -6,6 +6,7 @@ part of 'route_config.dart';
     TypedGoRoute<QuotationsRoute>(
       path: '/quotations',
       routes: [
+        TypedGoRoute<QuotationDetailRoute>(path: 'quotation-detail/:id'),
         TypedGoRoute<CreateQuotationRoute>(path: 'create-quotation'),
         TypedGoRoute<EditQuotationRoute>(path: 'edit-quotation/:id'),
       ],
@@ -962,4 +963,13 @@ class EditQuotationRoute extends GoRouteData with $EditQuotationRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       QuotationsPage.editor(draftId: id, key: ValueKey(id));
+}
+
+class QuotationDetailRoute extends GoRouteData with $QuotationDetailRoute {
+  const QuotationDetailRoute({required this.id});
+  final String id;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      QuotationDetailPage(key: ValueKey(id), id: id);
 }
