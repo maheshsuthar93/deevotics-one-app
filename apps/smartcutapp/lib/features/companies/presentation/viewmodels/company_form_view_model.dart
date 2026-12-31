@@ -25,6 +25,7 @@ class CompanyFormViewModel extends ChangeNotifier {
     required String ownerName,
     required String ownerEmail,
     required String ownerPhone,
+    required Map<String, String?> branding,
   }) async {
     _isSaving = true;
     _error = null;
@@ -36,6 +37,7 @@ class CompanyFormViewModel extends ChangeNotifier {
       }
 
       final data = {
+        ...branding,
         'name': name,
         'isActive': isActive,
         'serviceType': optionalText(serviceType),

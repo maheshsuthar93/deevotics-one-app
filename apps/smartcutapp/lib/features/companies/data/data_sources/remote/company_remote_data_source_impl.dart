@@ -5,14 +5,19 @@ import 'package:dio/dio.dart';
 import 'company_remote_data_source.dart';
 
 class CompanyRemoteDataSourceImpl implements CompanyRemoteDataSource {
-  CompanyRemoteDataSourceImpl(this.apiClient);
+  CompanyRemoteDataSourceImpl(this.apiClient)
+    : _basePath = '/api/platform/companies';
+  CompanyRemoteDataSourceImpl.currentCompany(this.apiClient)
+    : _basePath = '/api/companies';
+
+  final String _basePath;
 
   final ApiClient apiClient;
 
   @override
   Future<List<CompanyModel>> getCompanies() async {
     try {
-      final response = await apiClient.get('/api/platform/companies');
+      final response = await apiClient.get(_basePath);
       final result = ApiResponse<List<CompanyModel>>.fromJson(
         response.data,
         (data) => (data as List)
@@ -31,10 +36,7 @@ class CompanyRemoteDataSourceImpl implements CompanyRemoteDataSource {
     required Map<String, dynamic> data,
   }) async {
     try {
-      final response = await apiClient.post(
-        '/api/platform/companies',
-        data: data,
-      );
+      final response = await apiClient.post(_basePath, data: data);
       return ApiResponse.fromJson(response.data, (data) => data);
     } on DioException {
       rethrow;
@@ -47,10 +49,7 @@ class CompanyRemoteDataSourceImpl implements CompanyRemoteDataSource {
     required Map<String, dynamic> data,
   }) async {
     try {
-      final response = await apiClient.put(
-        '/api/platform/companies/$companyId',
-        data: data,
-      );
+      final response = await apiClient.put('$_basePath/$companyId', data: data);
       return ApiResponse.fromJson(response.data, (data) => data);
     } on DioException {
       rethrow;
@@ -60,7 +59,7 @@ class CompanyRemoteDataSourceImpl implements CompanyRemoteDataSource {
   @override
   Future<CompanyModel> getCompany(String id) async {
     final response = await apiClient.get(
-      '/api/platform/companies/${Uri.encodeComponent(id)}',
+      '$_basePath/${Uri.encodeComponent(id)}',
     );
     final result = ApiResponse<CompanyModel>.fromJson(
       response.data,

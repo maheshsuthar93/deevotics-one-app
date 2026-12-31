@@ -8,6 +8,8 @@ import 'package:deevotics_one/shared/shared.dart' hide CompanyModel;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'quotation_branding_fields.dart';
+
 class CompanyFormPage extends BaseStatefulScreen {
   const CompanyFormPage({super.key, this.company});
 
@@ -19,6 +21,7 @@ class CompanyFormPage extends BaseStatefulScreen {
 
 class _CompanyFormPageState extends BaseState<CompanyFormPage> {
   final _formKey = GlobalKey<FormState>();
+  late final _branding = QuotationBrandingDraft(widget.company);
   final _name = TextEditingController();
   final _serviceType = TextEditingController();
   final _ownerName = TextEditingController();
@@ -54,10 +57,11 @@ class _CompanyFormPageState extends BaseState<CompanyFormPage> {
   Widget buildResponsive(BuildContext context, ScreenType screenType) {
     final isSmall = screenType != ScreenType.desktop;
     final size = MediaQuery.sizeOf(context);
-    final availableHeight = (size.height -
-            MediaQuery.viewInsetsOf(context).vertical -
-            32)
-        .clamp(320.0, size.height);
+    final availableHeight =
+        (size.height - MediaQuery.viewInsetsOf(context).vertical - 32).clamp(
+          320.0,
+          size.height,
+        );
     final dialogHeight = math.min(
       ResponsiveHelper.determineDialogHeight(screenType),
       availableHeight,
@@ -95,18 +99,34 @@ class _CompanyFormPageState extends BaseState<CompanyFormPage> {
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
                                   if (vm.error != null) ...[
-                                    Text(vm.error!, style: const TextStyle(color: Colors.red)),
+                                    Text(
+                                      vm.error!,
+                                      style: const TextStyle(color: Colors.red),
+                                    ),
                                     const SizedBox(height: 12),
                                   ],
                                   _responsiveRow(
                                     screenType,
-                                    _textField(_name, 'Name', 'Enter company name', required: true),
-                                    _textField(_serviceType, 'Company service/type', 'e.g. Electrical services'),
+                                    _textField(
+                                      _name,
+                                      'Name',
+                                      'Enter company name',
+                                      required: true,
+                                    ),
+                                    _textField(
+                                      _serviceType,
+                                      'Company service/type',
+                                      'e.g. Electrical services',
+                                    ),
                                   ),
                                   const SizedBox(height: 16),
                                   _responsiveRow(
                                     screenType,
-                                    _textField(_ownerName, 'Owner name', 'Enter owner name'),
+                                    _textField(
+                                      _ownerName,
+                                      'Owner name',
+                                      'Enter owner name',
+                                    ),
                                     _textField(
                                       _ownerEmail,
                                       'Owner email',
@@ -118,8 +138,20 @@ class _CompanyFormPageState extends BaseState<CompanyFormPage> {
                                   const SizedBox(height: 16),
                                   _responsiveRow(
                                     screenType,
-                                    _textField(_ownerPhone, 'Owner phone', 'Enter owner phone', keyboardType: TextInputType.phone),
+                                    _textField(
+                                      _ownerPhone,
+                                      'Owner phone',
+                                      'Enter owner phone',
+                                      keyboardType: TextInputType.phone,
+                                    ),
                                     _statusField(vm),
+                                  ),
+                                  const Divider(height: 32),
+                                  AbsorbPointer(
+                                    absorbing: vm.isSaving,
+                                    child: QuotationBrandingFields(
+                                      draft: _branding,
+                                    ),
                                   ),
                                 ],
                               ),
@@ -127,23 +159,30 @@ class _CompanyFormPageState extends BaseState<CompanyFormPage> {
                           ),
                         ),
                         const SizedBox(height: 16),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            ButtonWidget.secondary(
-                              label: 'Cancel',
-                              onPressed: vm.isSaving ? null : () => router.pop(),
-                            ),
-                            const SizedBox(width: 10),
-                            ButtonWidget.primary(
-                              label: vm.isSaving
-                                  ? 'Saving...'
-                                  : widget.company == null
-                                  ? 'Create Company'
-                                  : 'Save changes',
-                              onPressed: vm.isSaving ? null : _save,
-                            ),
-                          ],
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: Wrap(
+                            alignment: WrapAlignment.end,
+                            children: [
+                              ButtonWidget.secondary(
+                                compact: true,
+                                label: 'Cancel',
+                                onPressed: vm.isSaving
+                                    ? null
+                                    : () => router.pop(),
+                              ),
+                              const SizedBox(width: 10),
+                              ButtonWidget.primary(
+                                compact: true,
+                                label: vm.isSaving
+                                    ? 'Saving...'
+                                    : widget.company == null
+                                    ? 'Create Company'
+                                    : 'Save changes',
+                                onPressed: vm.isSaving ? null : _save,
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),
@@ -159,16 +198,18 @@ class _CompanyFormPageState extends BaseState<CompanyFormPage> {
 
   Widget _responsiveRow(ScreenType screenType, Widget first, Widget second) =>
       screenType == ScreenType.desktop
-      ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Expanded(child: first),
-          const SizedBox(width: 16),
-          Expanded(child: second),
-        ])
-      : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          first,
-          const SizedBox(height: 14),
-          second,
-        ]);
+      ? Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(child: first),
+            const SizedBox(width: 16),
+            Expanded(child: second),
+          ],
+        )
+      : Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [first, const SizedBox(height: 14), second],
+        );
 
   Widget _textField(
     TextEditingController controller,
@@ -183,7 +224,13 @@ class _CompanyFormPageState extends BaseState<CompanyFormPage> {
     hintText: hint,
     keyboardType: keyboardType,
     isRequired: required,
-    validator: validator ?? (required ? (value) => value == null || value.trim().isEmpty ? '$label is required.' : null : null),
+    validator:
+        validator ??
+        (required
+            ? (value) => value == null || value.trim().isEmpty
+                  ? '$label is required.'
+                  : null
+            : null),
   );
 
   Widget _statusField(CompanyFormViewModel vm) => AutoCompleteWidget<String>(
@@ -208,9 +255,11 @@ class _CompanyFormPageState extends BaseState<CompanyFormPage> {
   }
 
   Future<void> _save() async {
+    if (_branding.picking || _viewModel.isSaving) return;
     if (!(_formKey.currentState?.validate() ?? false)) return;
     final saved = await _viewModel.save(
       company: widget.company,
+      branding: _branding.toJson(),
       name: _name.text.trim(),
       isActive: _isActive,
       serviceType: _serviceType.text,

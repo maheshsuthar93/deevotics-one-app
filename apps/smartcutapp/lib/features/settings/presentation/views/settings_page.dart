@@ -1,3 +1,4 @@
+import 'package:deevotics_one/features/companies/presentation/views/branding_settings.dart';
 import 'package:deevotics_one/core/core.dart';
 import 'package:deevotics_one/core/core_injection.dart';
 import 'package:deevotics_one/features/printer/printer.dart';
@@ -139,6 +140,7 @@ class _SettingsPageState extends BaseState<SettingsPage> {
             spacing: 20,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              const BrandingSettings(),
               SubHeader(
                 title: 'Printer Settings',
                 subtitle:

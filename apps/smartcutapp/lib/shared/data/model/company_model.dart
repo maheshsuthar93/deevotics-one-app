@@ -9,6 +9,9 @@ class CompanyModel {
     this.ownerName,
     this.ownerEmail,
     this.ownerPhone,
+    this.primaryColor,
+    this.secondaryColor,
+    this.quotationLogoUrl,
   });
 
   final String id;
@@ -20,6 +23,9 @@ class CompanyModel {
   final String? ownerName;
   final String? ownerEmail;
   final String? ownerPhone;
+  final String? primaryColor;
+  final String? secondaryColor;
+  final String? quotationLogoUrl;
 
   factory CompanyModel.fromJson(Map<String, dynamic> json) => CompanyModel(
     id: json['id'] as String,
@@ -33,6 +39,9 @@ class CompanyModel {
     ownerName: json['ownerName'] as String?,
     ownerEmail: json['ownerEmail'] as String?,
     ownerPhone: json['ownerPhone'] as String?,
+    primaryColor: json['primaryColor'] as String?,
+    secondaryColor: json['secondaryColor'] as String?,
+    quotationLogoUrl: json['quotationLogoUrl'] as String?,
   );
 
   Map<String, dynamic> toJson() => {
@@ -45,5 +54,8 @@ class CompanyModel {
     'ownerName': ownerName,
     'ownerEmail': ownerEmail,
     'ownerPhone': ownerPhone,
+    'primaryColor': primaryColor,
+    'secondaryColor': secondaryColor,
+    'quotationLogoUrl': quotationLogoUrl,
   };
 }
