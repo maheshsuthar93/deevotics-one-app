@@ -283,6 +283,13 @@ class _BasePageState extends BaseState<BasePage> {
           'Platform';
     }
 
+    if (segments.last == 'create-package') {
+      final extra = router.state.extra;
+      return extra is Map && extra['packageId'] != null
+          ? 'Edit Package'
+          : 'New Package';
+    }
+
     const nestedTitles = <String, String>{
       'quotation-detail': 'Quotation Details',
       'order-detail': 'Order Details',
@@ -303,7 +310,6 @@ class _BasePageState extends BaseState<BasePage> {
       'project-detail': 'Project Details',
       'create-shipment': 'New Shipment',
       'shipment-detail': 'Shipment Details',
-      'create-package': 'New Package',
       'add-inventories': 'New Inventory',
       'inventories-detail': 'Inventory Details',
       'add-user': 'New User',
