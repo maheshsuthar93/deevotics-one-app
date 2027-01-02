@@ -215,3 +215,17 @@ extension OptimizationMaterialGroupMapper on OptimizationMaterialGroupModel {
     }
   }
 }
+
+extension SheetUsage on OptimizationSheetModel {
+  double? get displayUtilizationPercent {
+    final reported = utilizationPercent;
+    if (reported != null) return reported.clamp(0.0, 100.0);
+    if (width <= 0 || height <= 0) return null;
+
+    final usedArea = layoutItems.fold<double>(
+      0,
+      (sum, item) => sum + item.width * item.height,
+    );
+    return (usedArea / (width * height) * 100).clamp(0.0, 100.0);
+  }
+}

@@ -398,7 +398,7 @@ class _LayoutViewPageState extends BaseState<LayoutViewPage> {
   Widget _selectedSheetInfo(LayoutViewViewModel vm) {
     final selectedSheet = vm.selectedSheet;
     if (selectedSheet == null) return const SizedBox.shrink();
-    final utilization = selectedSheet.utilizationPercent?.clamp(0.0, 100.0);
+    final utilization = selectedSheet.displayUtilizationPercent;
     final unusedPercent = utilization == null ? null : 100 - utilization;
 
     return BorderedPanel(
@@ -615,6 +615,7 @@ class _ViewerPageState extends State<ViewerPage> {
       theme: const SheetViewerThemeData(
         showLabels: true,
         showGrain: true,
+        grainColor: Color(0x24000000),
         pieceCornerRadius: 0,
         showPieceShadow: false,
       ),
