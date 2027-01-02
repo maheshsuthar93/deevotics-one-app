@@ -617,7 +617,10 @@ class _DetailsState extends State<_Details> {
       canPop: !_busy,
       child: Dialog(
         backgroundColor: Colors.white,
-        insetPadding: const EdgeInsets.all(16),
+        insetPadding: ResponsiveHelper.dialogInsets(
+          context,
+          fallback: const EdgeInsets.all(16),
+        ),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 560),
           child: SingleChildScrollView(

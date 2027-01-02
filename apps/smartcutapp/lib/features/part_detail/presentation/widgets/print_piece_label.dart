@@ -99,7 +99,10 @@ class _PrintPieceLabelState extends BaseState<PrintPieceLabel> {
 
     return Dialog(
       backgroundColor: AppColors.transparent,
-      insetPadding: EdgeInsets.all(screenType == ScreenType.mobile ? 12 : 20),
+      insetPadding: ResponsiveHelper.dialogInsets(
+        context,
+        fallback: EdgeInsets.all(screenType == ScreenType.mobile ? 12 : 20),
+      ),
       child: ConstrainedBox(
         constraints: BoxConstraints(
           maxWidth: 500,

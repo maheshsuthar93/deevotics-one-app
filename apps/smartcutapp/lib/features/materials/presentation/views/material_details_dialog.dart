@@ -23,7 +23,10 @@ class MaterialDetailsDialog extends StatelessWidget {
         MaterialLocalizations.of(context).formatMediumDate(value.toLocal());
     void close() => Navigator.pop(context, false);
     return Dialog(
-      insetPadding: const EdgeInsets.all(16),
+      insetPadding: ResponsiveHelper.dialogInsets(
+        context,
+        fallback: const EdgeInsets.all(16),
+      ),
       backgroundColor: AppColors.surfaceColor,
       child: SizedBox(
         width: 560,

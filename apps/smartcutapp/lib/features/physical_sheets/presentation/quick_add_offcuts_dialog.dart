@@ -127,7 +127,10 @@ class _QuickAddOffcutsDialogState extends State<_QuickAddOffcutsDialog> {
     return PopScope(
       canPop: !saving,
       child: Dialog(
-        insetPadding: const EdgeInsets.all(12),
+        insetPadding: ResponsiveHelper.dialogInsets(
+          context,
+          fallback: const EdgeInsets.all(12),
+        ),
         backgroundColor: AppColors.surface,
         child: SizedBox(
           width: 550,

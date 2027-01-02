@@ -238,7 +238,10 @@ class _DriverFormDialogState extends State<_DriverFormDialog> {
     );
     return Dialog(
       backgroundColor: AppColors.transparent,
-      insetPadding: EdgeInsets.all(isSmall ? 12 : 40),
+      insetPadding: ResponsiveHelper.dialogInsets(
+        context,
+        fallback: EdgeInsets.all(isSmall ? 12 : 40),
+      ),
       child: Container(
         width: isSmall ? double.maxFinite : AppSize.dialogWidth,
         height: height,

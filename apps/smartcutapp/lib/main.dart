@@ -1,4 +1,5 @@
 import 'features/quotations/quotation_injection.dart';
+
 import 'package:deevotics_one/core/core_injection.dart';
 import 'package:deevotics_one/core/network/api_error_feedback.dart';
 import 'package:deevotics_one/core/network/interceptors/auth_interceptor.dart';
@@ -8,6 +9,7 @@ import 'package:flutter_web_plugins/url_strategy.dart';
 
 import 'core/theme/app_theme.dart';
 import 'core/util/app_brand.dart';
+import 'core/util/responsive_helper.dart';
 import 'features/features.dart';
 
 void main() async {
@@ -63,6 +65,10 @@ class _MyAppState extends State<MyApp> {
 
         return Theme(
           data: appTheme.copyWith(
+            dialogTheme: ResponsiveHelper.dialogTheme(
+              context,
+              appTheme.dialogTheme,
+            ),
             snackBarTheme: appTheme.snackBarTheme.copyWith(
               width: snackBarWidth,
             ),
