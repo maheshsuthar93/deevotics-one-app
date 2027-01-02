@@ -10,6 +10,8 @@ abstract class ShipmentDetailModel with _$ShipmentDetailModel {
   const factory ShipmentDetailModel({
     required String id,
     required String shipmentNo,
+    String? dispatchBlocker,
+    String? factoryId,
     required String orderId,
     String? driverId,
     String? deliveryAddress,
@@ -54,7 +56,7 @@ abstract class OrderModel with _$OrderModel {
     int? orderNumber,
     String? orderCode,
     required CustomerModel customer,
-    required ProjectModel project,
+    ProjectModel? project,
   }) = _OrderModel;
 
   factory OrderModel.fromJson(Map<String, dynamic> json) =>

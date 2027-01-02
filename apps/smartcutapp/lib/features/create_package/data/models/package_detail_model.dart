@@ -10,6 +10,7 @@ abstract class PackageDetailModel with _$PackageDetailModel {
     @JsonKey(readValue: _readName) required String name,
     @Default('PACKING') String status,
     String? shipmentId,
+    @Default([]) List<Map<String, dynamic>> items,
     @Default([]) List<Map<String, dynamic>> packageHardware,
   }) = _PackageDetailModel;
 

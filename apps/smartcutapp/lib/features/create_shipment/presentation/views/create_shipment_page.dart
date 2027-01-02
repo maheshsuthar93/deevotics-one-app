@@ -35,7 +35,6 @@ class _CreateShipmentPageState extends BaseState<CreateShipmentPage> {
   CreateShipmentProjectModel? _selectedProject;
   CreateShipmentOrderModel? _selectedOrder;
   ShipmentDriverModel? _selectedDriver;
-  ShipmentStatus? _selectedStatus = ShipmentStatus.pending;
   bool _isSubmitting = false;
 
   @override
@@ -59,9 +58,10 @@ class _CreateShipmentPageState extends BaseState<CreateShipmentPage> {
     final shipment = _shipmentViewModel.shipment;
     if (shipment == null || !mounted) return;
 
-    final projectId = shipment.order.project.id;
+    final projectId = shipment.order.project?.id;
     await Future.wait([
-      _shipmentViewModel.fetchOrders(projectId: projectId),
+      if (projectId != null)
+        _shipmentViewModel.fetchOrders(projectId: projectId),
       _shipmentViewModel.fetchDrivers(companyId: _companyId),
     ]);
     if (!mounted) return;
@@ -80,8 +80,8 @@ class _CreateShipmentPageState extends BaseState<CreateShipmentPage> {
     setState(() {
       _selectedProject = matchingProject.isEmpty
           ? CreateShipmentProjectModel(
-              id: projectId,
-              name: shipment.order.project.name,
+              id: projectId ?? '',
+              name: shipment.order.project?.name ?? 'No project',
             )
           : matchingProject.first;
       _selectedOrder = matchingOrder.isEmpty
@@ -104,7 +104,6 @@ class _CreateShipmentPageState extends BaseState<CreateShipmentPage> {
                     vehicleType: '',
                   ))
           : matchingDriver.first;
-      _selectedStatus = shipment.status;
       _address1Controller.text = shipment.deliveryAddress ?? '';
       _address2Controller.text = shipment.deliveryAddress2 ?? '';
       _cityController.text = shipment.deliveryCity ?? '';
@@ -234,57 +233,6 @@ class _CreateShipmentPageState extends BaseState<CreateShipmentPage> {
     ),
   );
 
-  Widget get _statusField {
-    return _buildAutoCompleteField(
-      labelText: 'Status',
-      initialValue: _selectedStatus?.label,
-      fieldKey: ValueKey(_selectedStatus),
-
-      options: _availableShipmentStatuses,
-      displayStringForOption: (status) => status.label,
-      isRequired: true,
-      prefixIcon: const Icon(
-        Icons.person,
-        color: AppColors.textFieldIcon,
-        size: 20,
-      ),
-      onSelected: (value) {
-        setState(() => _selectedStatus = value);
-      },
-      validator: (_) => _selectedStatus == null ? 'Select a status' : null,
-      onChanged: (_) => setState(() => _selectedStatus = null),
-      filterFn: (value, query) {
-        return value.label.toLowerCase().contains(query);
-      },
-    );
-  }
-
-  List<ShipmentStatus> get _availableShipmentStatuses {
-    if (widget.shipmentId == null) return const [ShipmentStatus.pending];
-    final current =
-        _shipmentViewModel.shipment?.status ??
-        _selectedStatus ??
-        ShipmentStatus.pending;
-    return switch (current) {
-      ShipmentStatus.pending => const [
-        ShipmentStatus.pending,
-        ShipmentStatus.dispatched,
-        ShipmentStatus.cancelled,
-      ],
-      ShipmentStatus.dispatched => const [
-        ShipmentStatus.dispatched,
-        ShipmentStatus.inTransit,
-      ],
-      ShipmentStatus.inTransit => const [
-        ShipmentStatus.inTransit,
-        ShipmentStatus.delivered,
-      ],
-      ShipmentStatus.delivered => const [ShipmentStatus.delivered],
-      ShipmentStatus.cancelled => const [ShipmentStatus.cancelled],
-      ShipmentStatus.unknown => const [ShipmentStatus.pending],
-    };
-  }
-
   List<CreateShipmentOrderModel> get _orderOptions {
     final selectedOrder = _selectedOrder;
     final orders = _shipmentViewModel.orders;
@@ -404,11 +352,7 @@ class _CreateShipmentPageState extends BaseState<CreateShipmentPage> {
 
                   Row(
                     spacing: 10,
-                    children: [
-                      Expanded(child: _vehicleNoField),
-                      if (widget.shipmentId != null)
-                        Expanded(child: _statusField),
-                    ],
+                    children: [Expanded(child: _vehicleNoField)],
                   ),
                   if (widget.shipmentId != null)
                     Row(
@@ -610,7 +554,6 @@ class _CreateShipmentPageState extends BaseState<CreateShipmentPage> {
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
 
-    final status = _selectedStatus ?? ShipmentStatus.pending;
     final order = _selectedOrder;
     final driver = _selectedDriver;
     if (order == null || driver == null) return;
@@ -623,7 +566,6 @@ class _CreateShipmentPageState extends BaseState<CreateShipmentPage> {
     final data = <String, dynamic>{
       'orderId': order.id,
       'driverId': driver.id,
-      'status': _statusApiValue(status),
       'deliveryInstructions': valueOrNull(_deliveryInstructionsController),
     };
     if (widget.shipmentId != null) {
@@ -668,15 +610,6 @@ class _CreateShipmentPageState extends BaseState<CreateShipmentPage> {
       if (mounted) setState(() => _isSubmitting = false);
     }
   }
-
-  String _statusApiValue(ShipmentStatus status) => switch (status) {
-    ShipmentStatus.pending => 'PENDING',
-    ShipmentStatus.dispatched => 'DISPATCHED',
-    ShipmentStatus.inTransit => 'IN_TRANSIT',
-    ShipmentStatus.delivered => 'DELIVERED',
-    ShipmentStatus.cancelled => 'CANCELLED',
-    ShipmentStatus.unknown => 'UNKNOWN',
-  };
 
   @override
   void dispose() {

@@ -31,7 +31,7 @@ abstract class OrderModel with _$OrderModel {
   const factory OrderModel({
     required String id,
     required CustomerModel customer,
-    required ProjectModel project,
+    ProjectModel? project,
   }) = _OrderModel;
 
   factory OrderModel.fromJson(Map<String, dynamic> json) =>

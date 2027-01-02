@@ -85,11 +85,18 @@ class PackageViewModel extends ChangeNotifier {
     isWarehousesLoading = true;
     notifyListeners();
     try {
-      final result = await getWarehouses(page: 1, limit: 100);
-      result.match(
-        (failure) => error = failure.message,
-        (response) => warehouses = response.items,
-      );
+      final all = <WarehouseModel>[];
+      for (var page = 1; ; page++) {
+        final result = await getWarehouses(page: page, limit: 100);
+        final response = result.match((failure) {
+          error = failure.message;
+          return null;
+        }, (value) => value);
+        if (response == null) return;
+        all.addAll(response.items);
+        if (page >= response.totalPages || response.items.isEmpty) break;
+      }
+      warehouses = all;
     } catch (e) {
       error = e.toString();
     } finally {

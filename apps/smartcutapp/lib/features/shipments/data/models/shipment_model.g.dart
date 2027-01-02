@@ -60,7 +60,9 @@ const _$ShipmentStatusEnumMap = {
 _OrderModel _$OrderModelFromJson(Map<String, dynamic> json) => _OrderModel(
   id: json['id'] as String,
   customer: CustomerModel.fromJson(json['customer'] as Map<String, dynamic>),
-  project: ProjectModel.fromJson(json['project'] as Map<String, dynamic>),
+  project: json['project'] == null
+      ? null
+      : ProjectModel.fromJson(json['project'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$OrderModelToJson(_OrderModel instance) =>

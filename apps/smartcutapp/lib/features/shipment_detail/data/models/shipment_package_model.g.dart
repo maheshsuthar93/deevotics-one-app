@@ -10,8 +10,8 @@ _ShipmentPackageModel _$ShipmentPackageModelFromJson(
   Map<String, dynamic> json,
 ) => _ShipmentPackageModel(
   id: json['id'] as String,
-  pieceNumber: (json['pieceNumber'] as num?)?.toInt() ?? 0,
-  pieceCode: json['pieceCode'] as String? ?? '',
+  packageNumber: (json['packageNumber'] as num?)?.toInt() ?? 0,
+  packageCode: json['packageCode'] as String? ?? '',
   status: json['status'] as String?,
   itemsCount: (json['itemsCount'] as num?)?.toInt(),
   hardwareCount: (json['hardwareCount'] as num?)?.toInt(),
@@ -25,8 +25,8 @@ Map<String, dynamic> _$ShipmentPackageModelToJson(
   _ShipmentPackageModel instance,
 ) => <String, dynamic>{
   'id': instance.id,
-  'pieceNumber': instance.pieceNumber,
-  'pieceCode': instance.pieceCode,
+  'packageNumber': instance.packageNumber,
+  'packageCode': instance.packageCode,
   'status': instance.status,
   'itemsCount': instance.itemsCount,
   'hardwareCount': instance.hardwareCount,

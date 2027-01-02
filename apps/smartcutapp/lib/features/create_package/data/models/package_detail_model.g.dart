@@ -12,6 +12,11 @@ _PackageDetailModel _$PackageDetailModelFromJson(Map<String, dynamic> json) =>
       name: _readName(json, 'name') as String,
       status: json['status'] as String? ?? 'PACKING',
       shipmentId: json['shipmentId'] as String?,
+      items:
+          (json['items'] as List<dynamic>?)
+              ?.map((e) => e as Map<String, dynamic>)
+              .toList() ??
+          const [],
       packageHardware:
           (json['packageHardware'] as List<dynamic>?)
               ?.map((e) => e as Map<String, dynamic>)
@@ -25,5 +30,6 @@ Map<String, dynamic> _$PackageDetailModelToJson(_PackageDetailModel instance) =>
       'name': instance.name,
       'status': instance.status,
       'shipmentId': instance.shipmentId,
+      'items': instance.items,
       'packageHardware': instance.packageHardware,
     };

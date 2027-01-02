@@ -343,7 +343,7 @@ $OrderModelCopyWith<$Res> get order {
 /// @nodoc
 mixin _$OrderModel {
 
- String get id; CustomerModel get customer; ProjectModel get project;
+ String get id; CustomerModel get customer; ProjectModel? get project;
 /// Create a copy of OrderModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -381,11 +381,11 @@ abstract mixin class $OrderModelCopyWith<$Res>  {
   factory $OrderModelCopyWith(OrderModel value, $Res Function(OrderModel) _then) = _$OrderModelCopyWithImpl;
 @useResult
 $Res call({
- String id, CustomerModel customer, ProjectModel project
+ String id, CustomerModel customer, ProjectModel? project
 });
 
 
-$CustomerModelCopyWith<$Res> get customer;$ProjectModelCopyWith<$Res> get project;
+$CustomerModelCopyWith<$Res> get customer;$ProjectModelCopyWith<$Res>? get project;
 
 }
 /// @nodoc
@@ -398,12 +398,12 @@ class _$OrderModelCopyWithImpl<$Res>
 
 /// Create a copy of OrderModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? customer = null,Object? project = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? customer = null,Object? project = freezed,}) {
   return _then(OrderModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,customer: null == customer ? _self.customer : customer // ignore: cast_nullable_to_non_nullable
-as CustomerModel,project: null == project ? _self.project : project // ignore: cast_nullable_to_non_nullable
-as ProjectModel,
+as CustomerModel,project: freezed == project ? _self.project : project // ignore: cast_nullable_to_non_nullable
+as ProjectModel?,
   ));
 }
 /// Create a copy of OrderModel
@@ -419,9 +419,12 @@ $CustomerModelCopyWith<$Res> get customer {
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$ProjectModelCopyWith<$Res> get project {
-  
-  return $ProjectModelCopyWith<$Res>(_self.project, (value) {
+$ProjectModelCopyWith<$Res>? get project {
+    if (_self.project == null) {
+    return null;
+  }
+
+  return $ProjectModelCopyWith<$Res>(_self.project!, (value) {
     return _then(_self.copyWith(project: value));
   });
 }
@@ -506,7 +509,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  CustomerModel customer,  ProjectModel project)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  CustomerModel customer,  ProjectModel? project)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OrderModel() when $default != null:
 return $default(_that.id,_that.customer,_that.project);case _:
@@ -527,7 +530,7 @@ return $default(_that.id,_that.customer,_that.project);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  CustomerModel customer,  ProjectModel project)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  CustomerModel customer,  ProjectModel? project)  $default,) {final _that = this;
 switch (_that) {
 case _OrderModel():
 return $default(_that.id,_that.customer,_that.project);case _:
@@ -547,7 +550,7 @@ return $default(_that.id,_that.customer,_that.project);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  CustomerModel customer,  ProjectModel project)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  CustomerModel customer,  ProjectModel? project)?  $default,) {final _that = this;
 switch (_that) {
 case _OrderModel() when $default != null:
 return $default(_that.id,_that.customer,_that.project);case _:
@@ -562,12 +565,12 @@ return $default(_that.id,_that.customer,_that.project);case _:
 @JsonSerializable()
 
 class _OrderModel implements OrderModel {
-  const _OrderModel({required this.id, required this.customer, required this.project});
+  const _OrderModel({required this.id, required this.customer, this.project});
   factory _OrderModel.fromJson(Map<String, dynamic> json) => _$OrderModelFromJson(json);
 
 @override final  String id;
 @override final  CustomerModel customer;
-@override final  ProjectModel project;
+@override final  ProjectModel? project;
 
 /// Create a copy of OrderModel
 /// with the given fields replaced by the non-null parameter values.
@@ -604,11 +607,11 @@ abstract mixin class _$OrderModelCopyWith<$Res> implements $OrderModelCopyWith<$
   factory _$OrderModelCopyWith(_OrderModel value, $Res Function(_OrderModel) _then) = __$OrderModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, CustomerModel customer, ProjectModel project
+ String id, CustomerModel customer, ProjectModel? project
 });
 
 
-@override $CustomerModelCopyWith<$Res> get customer;@override $ProjectModelCopyWith<$Res> get project;
+@override $CustomerModelCopyWith<$Res> get customer;@override $ProjectModelCopyWith<$Res>? get project;
 
 }
 /// @nodoc
@@ -621,12 +624,12 @@ class __$OrderModelCopyWithImpl<$Res>
 
 /// Create a copy of OrderModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? customer = null,Object? project = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? customer = null,Object? project = freezed,}) {
   return _then(_OrderModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,customer: null == customer ? _self.customer : customer // ignore: cast_nullable_to_non_nullable
-as CustomerModel,project: null == project ? _self.project : project // ignore: cast_nullable_to_non_nullable
-as ProjectModel,
+as CustomerModel,project: freezed == project ? _self.project : project // ignore: cast_nullable_to_non_nullable
+as ProjectModel?,
   ));
 }
 
@@ -643,9 +646,12 @@ $CustomerModelCopyWith<$Res> get customer {
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$ProjectModelCopyWith<$Res> get project {
-  
-  return $ProjectModelCopyWith<$Res>(_self.project, (value) {
+$ProjectModelCopyWith<$Res>? get project {
+    if (_self.project == null) {
+    return null;
+  }
+
+  return $ProjectModelCopyWith<$Res>(_self.project!, (value) {
     return _then(_self.copyWith(project: value));
   });
 }

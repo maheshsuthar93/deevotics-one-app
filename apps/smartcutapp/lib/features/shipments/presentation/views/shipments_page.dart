@@ -119,7 +119,7 @@ class _ShipmentsPageState extends BaseState<ShipmentsPage> {
         [
           shipment.shipmentNo,
           shipment.order.customer.name,
-          shipment.order.project.name,
+          shipment.order.project?.name ?? '',
         ].any((value) => value.toLowerCase().contains(_searchQuery));
     final status = shipment.status.label;
     return matchesText &&
@@ -157,7 +157,7 @@ class _ShipmentsPageState extends BaseState<ShipmentsPage> {
       source: ShipmentsDataSource(
         vm: vm,
         onEdit: (shipment) => _onEdit(shipment, vm),
-        onView: _onView,
+        onView: (shipment) => _onView(shipment, vm),
         isSmallScreen: isSmallScreen,
       ),
       records: vm.shipments,
@@ -165,8 +165,9 @@ class _ShipmentsPageState extends BaseState<ShipmentsPage> {
     ),
   );
 
-  void _onView(ShipmentModel shipment) {
-    ShipmentDetailPageRoute(shipment.id).push(context);
+  Future<void> _onView(ShipmentModel shipment, ShipmentsViewModel vm) async {
+    await ShipmentDetailPageRoute(shipment.id).push(context);
+    if (mounted) await vm.fetchShipments();
   }
 
   Future<void> _createShipment(ShipmentsViewModel vm) async {
@@ -214,7 +215,7 @@ class ShipmentsDataSource extends DataTableSource {
       //color: WidgetStateProperty.all(AppColors.gray1),
       cells: [
         DataCell(TableValue(label: customer.name)),
-        DataCell(TableValue(label: project.name)),
+        DataCell(TableValue(label: project?.name ?? '—')),
         DataCell(TableValue(label: shipment.dispatchDate?.toDdMMMyyyy() ?? '')),
         if (!isSmallScreen)
           DataCell(
@@ -247,7 +248,10 @@ class ShipmentsDataSource extends DataTableSource {
                   size: 20,
                   color: AppColors.textSecondary,
                 ),
-                onPressed: onEdit == null ? null : () => onEdit!(shipment),
+                onPressed:
+                    onEdit == null || shipment.status != ShipmentStatus.pending
+                    ? null
+                    : () => onEdit!(shipment),
               ),
             ],
           ),

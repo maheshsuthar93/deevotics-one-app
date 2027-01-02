@@ -1,0 +1,125 @@
+import 'package:deevotics_one/core/core_injection.dart';
+import 'package:deevotics_one/core/network/api_client.dart';
+import 'package:deevotics_one/features/shipment_detail/shipment_detail_injections.dart';
+import 'package:deevotics_one/features/shipment_detail/presentation/views/shipment_detail_page.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+class _Api extends Fake implements ApiClient {
+  String shipment = 'PENDING', package = 'PACKING';
+  String? blocker;
+  Response _response(String path, dynamic data) => Response(
+    requestOptions: RequestOptions(path: path),
+    data: {'success': true, 'message': 'OK', 'statusCode': 200, 'data': data},
+  );
+
+  @override
+  Future<Response> get(
+    String path, {
+    Map<String, dynamic>? queryParameters,
+  }) async {
+    if (path == '/api/packages/') {
+      return _response(path, [
+        {
+          'id': 'p',
+          'packageCode': 'PKG-0001',
+          'packageNumber': 1,
+          'itemsCount': 1,
+          'status': package,
+        },
+      ]);
+    }
+    return _response(path, {
+      'id': 's',
+      'shipmentNo': 'SHIP-0001',
+      'orderId': 'o',
+      'status': shipment,
+      'dispatchBlocker': blocker,
+      'createdAt': '2026-10-10',
+      'updatedAt': '2026-10-10',
+      'order': {
+        'id': 'o',
+        'customer': {'id': 'c', 'name': 'Test'},
+        'project': null,
+      },
+    });
+  }
+
+  @override
+  Future<Response> post(
+    String path, {
+    dynamic data,
+    Map<String, dynamic>? queryParameters,
+    Options? options,
+  }) async {
+    if (path == '/api/packages/p/pack') {
+      package = 'PACKED';
+    } else if (path == '/api/shipments/s/dispatch') {
+      shipment = 'DISPATCHED';
+    } else {
+      throw StateError(path);
+    }
+    return _response(path, null);
+  }
+}
+
+void main() {
+  late _Api api;
+  setUp(() async {
+    api = _Api();
+    sl.registerSingleton<ApiClient>(api);
+    await initShipmentDetail();
+  });
+  tearDown(() => sl.reset());
+  Future<void> open(WidgetTester tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: ShipmentDetailPage(shipmentId: 's')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('PKG-0001'), findsOneWidget);
+  }
+
+  Future<void> confirm(WidgetTester tester, String label) async {
+    await tester.ensureVisible(find.text(label));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(label));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 350));
+    await tester.tap(find.text(label).last);
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('Packing a draft refreshes the next action', (tester) async {
+    await open(tester);
+    await confirm(tester, 'Mark as Packed');
+    expect(find.text('Mark as Loaded'), findsOneWidget);
+    expect(find.text('Edit'), findsNothing);
+  });
+  testWidgets('Dispatch remains disabled if a piece is missing', (
+    tester,
+  ) async {
+    api.package = 'LOADED';
+    api.blocker = 'One piece missing';
+    await open(tester);
+    expect(find.text('One piece missing'), findsOneWidget);
+    expect(
+      tester
+          .widget<FilledButton>(
+            find.widgetWithText(FilledButton, 'Dispatch Shipment'),
+          )
+          .onPressed,
+      isNull,
+    );
+  });
+  testWidgets('Dispatch locks package changes and shows transit action', (
+    tester,
+  ) async {
+    api.package = 'LOADED';
+    await open(tester);
+    await confirm(tester, 'Dispatch Shipment');
+    expect(find.text('Create Package'), findsNothing);
+    expect(find.text('Remove from Shipment'), findsNothing);
+    expect(find.text('Mark as In Transit'), findsOneWidget);
+  });
+}

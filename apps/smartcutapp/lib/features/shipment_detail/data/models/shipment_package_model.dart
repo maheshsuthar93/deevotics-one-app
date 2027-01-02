@@ -7,8 +7,8 @@ part 'shipment_package_model.g.dart';
 abstract class ShipmentPackageModel with _$ShipmentPackageModel {
   const factory ShipmentPackageModel({
     required String id,
-    @Default(0) int pieceNumber,
-    @Default('') String pieceCode,
+    @Default(0) int packageNumber,
+    @Default('') String packageCode,
     String? status,
     int? itemsCount,
     int? hardwareCount,

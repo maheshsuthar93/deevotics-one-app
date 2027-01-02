@@ -45,8 +45,25 @@ class _CreatePackagePageState extends BaseState<CreatePackagePage> {
     await Future.wait([
       _viewModel.fetchWarehouses(),
       _viewModel.fetchPackage(widget.packageId!),
+      _viewModel.fetchAvailablePieces(widget.orderId),
     ]);
     if (!mounted) return;
+    final draft = _viewModel.package;
+    if (draft == null || draft.status != 'PACKING') {
+      showApiErrorFeedback('Only packing drafts can be edited.');
+      router.pop();
+      return;
+    }
+    final selected = draft.items
+        .map(
+          (item) => AvailablePackagePieceModel.fromJson(
+            item['piece'] as Map<String, dynamic>,
+          ),
+        )
+        .toList();
+    _viewModel.pieces = [...selected, ..._viewModel.pieces];
+    _pieceDataSource.selectedPieceIds.addAll(selected.map((piece) => piece.id));
+    _pieceDataSource.updatePieces(_viewModel.pieces);
     for (final line
         in _viewModel.package?.packageHardware ??
             const <Map<String, dynamic>>[]) {
@@ -80,9 +97,11 @@ class _CreatePackagePageState extends BaseState<CreatePackagePage> {
     _viewModel.orderId = widget.orderId;
     if (widget.packageId == null) _viewModel.fetchWarehouses();
     _pieceDataSource = PackagePieceDataSource(pieces: []);
-    _viewModel.fetchAvailablePieces(widget.orderId).then((_) {
-      if (mounted) _pieceDataSource.updatePieces(_viewModel.pieces);
-    });
+    if (widget.packageId == null) {
+      _viewModel.fetchAvailablePieces(widget.orderId).then((_) {
+        if (mounted) _pieceDataSource.updatePieces(_viewModel.pieces);
+      });
+    }
     if (widget.packageId != null) _restorePackage();
   }
 
@@ -102,7 +121,7 @@ class _CreatePackagePageState extends BaseState<CreatePackagePage> {
               viewModel.clearError();
             });
           }
-          if (viewModel.isLoading) {
+          if (viewModel.isLoading || _loadingPackage) {
             return const Center(child: CircularProgressIndicator());
           }
           return _buildPage(context, screenType);
@@ -195,6 +214,16 @@ class _CreatePackagePageState extends BaseState<CreatePackagePage> {
                   piecesCount: _viewModel.pieces.length,
                   hardwareCount: _viewModel.hardware.length,
                   onTabChanged: (tab) {
+                    if (tab != _selectedTab &&
+                        (_pieceDataSource.selectedPieceIds.isNotEmpty ||
+                            _allocations.values.any(
+                              (values) => values.values.any((v) => v > 0),
+                            ))) {
+                      showApiErrorFeedback(
+                        'Clear the current selection before switching contents.',
+                      );
+                      return;
+                    }
                     setState(() {
                       _selectedTab = tab;
                     });
@@ -244,10 +273,11 @@ class _CreatePackagePageState extends BaseState<CreatePackagePage> {
                   width: 160,
                   child: ButtonWidget.secondary(
                     label: 'Cancel',
-                    onPressed: router.pop,
+                    onPressed: _viewModel.isSaving ? null : router.pop,
                   ),
                 ),
-                SizedBox(width: 180, child: _buildCreateButton),
+                SizedBox(width: 180, child: _saveButton(false)),
+                SizedBox(width: 180, child: _saveButton(true)),
               ],
             ),
           ),
@@ -256,15 +286,18 @@ class _CreatePackagePageState extends BaseState<CreatePackagePage> {
     );
   }
 
-  Widget get _buildCreateButton => ButtonWidget(
-    label: widget.packageId == null ? 'Create Package' : 'Update Package',
+  Widget _saveButton(bool pack) => ButtonWidget(
+    label: pack ? 'Save & Pack' : 'Save as Draft',
     onPressed:
-        _viewModel.isSaving || _loadingPackage || _viewModel.isHardwareLoading
+        _viewModel.isSaving ||
+            _loadingPackage ||
+            _viewModel.isHardwareLoading ||
+            _viewModel.isPiecesLoading
         ? null
-        : _savePackage,
+        : () => _savePackage(pack),
   );
 
-  Future<void> _savePackage() async {
+  Future<void> _savePackage(bool pack) async {
     if (!_formKey.currentState!.validate()) return;
     final pieceIds = _selectedTab == PackageTab.pieces
         ? _pieceDataSource.selectedPieceIds.toList()
@@ -280,22 +313,48 @@ class _CreatePackagePageState extends BaseState<CreatePackagePage> {
                 'warehouseId': warehouse.key,
               },
     ];
+    if (pack) {
+      if (pieceIds.isEmpty && hardwareItems.isEmpty) {
+        showApiErrorFeedback('Select pieces or hardware before packing.');
+        return;
+      }
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: const Text('Save and pack?'),
+          content: Text(
+            hardwareItems.isEmpty
+                ? 'Lock this package with ${pieceIds.length} pieces?'
+                : 'Packing deducts hardware from inventory and locks the contents.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Save & Pack'),
+            ),
+          ],
+        ),
+      );
+      if (!mounted || confirmed != true) return;
+    }
     final isSaved = await _viewModel.save(
       packageId: widget.packageId,
       data: {
         'orderId': widget.orderId,
         'shipmentId': widget.shipmentId,
-        if (widget.packageId == null) 'pieceIds': pieceIds,
+        'pieceIds': pieceIds,
+        if (pack) 'packOnSave': true,
         if (widget.packageId == null) 'referenceId': stockReference(),
-        if (widget.packageId == null || _selectedTab == PackageTab.hardware)
-          'hardwareItems': hardwareItems,
+        'hardwareItems': hardwareItems,
       },
     );
     if (!mounted) return;
     if (isSaved) {
-      router.pop();
-    } else {
-      showApiErrorFeedback(_viewModel.error ?? 'Could not save package');
+      router.pop(pack ? 'Package packed' : 'Draft saved');
     }
   }
 

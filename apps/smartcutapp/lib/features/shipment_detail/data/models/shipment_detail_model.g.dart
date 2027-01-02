@@ -10,6 +10,8 @@ _ShipmentDetailModel _$ShipmentDetailModelFromJson(Map<String, dynamic> json) =>
     _ShipmentDetailModel(
       id: json['id'] as String,
       shipmentNo: json['shipmentNo'] as String,
+      dispatchBlocker: json['dispatchBlocker'] as String?,
+      factoryId: json['factoryId'] as String?,
       orderId: json['orderId'] as String,
       driverId: json['driverId'] as String?,
       deliveryAddress: json['deliveryAddress'] as String?,
@@ -42,6 +44,8 @@ Map<String, dynamic> _$ShipmentDetailModelToJson(
 ) => <String, dynamic>{
   'id': instance.id,
   'shipmentNo': instance.shipmentNo,
+  'dispatchBlocker': instance.dispatchBlocker,
+  'factoryId': instance.factoryId,
   'orderId': instance.orderId,
   'driverId': instance.driverId,
   'deliveryAddress': instance.deliveryAddress,
@@ -88,7 +92,9 @@ _OrderModel _$OrderModelFromJson(Map<String, dynamic> json) => _OrderModel(
   orderNumber: (json['orderNumber'] as num?)?.toInt(),
   orderCode: json['orderCode'] as String?,
   customer: CustomerModel.fromJson(json['customer'] as Map<String, dynamic>),
-  project: ProjectModel.fromJson(json['project'] as Map<String, dynamic>),
+  project: json['project'] == null
+      ? null
+      : ProjectModel.fromJson(json['project'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$OrderModelToJson(_OrderModel instance) =>

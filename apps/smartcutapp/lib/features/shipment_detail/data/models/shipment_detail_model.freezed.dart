@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ShipmentDetailModel {
 
- String get id; String get shipmentNo; String get orderId; String? get driverId; String? get deliveryAddress; String? get deliveryAddress2; String? get deliveryCity; String? get deliveryState; String? get deliveryPostalCode; String? get deliveryCountry; String? get deliveryInstructions; ShipmentStatus get status; DateTime? get dispatchDate; DateTime? get deliveryDate; DateTime? get actualDeliveryDate; DateTime get createdAt; DateTime get updatedAt; DriverModel? get driver; OrderModel get order;
+ String get id; String get shipmentNo; String? get dispatchBlocker; String? get factoryId; String get orderId; String? get driverId; String? get deliveryAddress; String? get deliveryAddress2; String? get deliveryCity; String? get deliveryState; String? get deliveryPostalCode; String? get deliveryCountry; String? get deliveryInstructions; ShipmentStatus get status; DateTime? get dispatchDate; DateTime? get deliveryDate; DateTime? get actualDeliveryDate; DateTime get createdAt; DateTime get updatedAt; DriverModel? get driver; OrderModel get order;
 /// Create a copy of ShipmentDetailModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $ShipmentDetailModelCopyWith<ShipmentDetailModel> get copyWith => _$ShipmentDeta
 @override
 bool operator ==(Object other) {
   final _this = this as ShipmentDetailModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShipmentDetailModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.shipmentNo, _this.shipmentNo) || other.shipmentNo == _this.shipmentNo)&&(identical(other.orderId, _this.orderId) || other.orderId == _this.orderId)&&(identical(other.driverId, _this.driverId) || other.driverId == _this.driverId)&&(identical(other.deliveryAddress, _this.deliveryAddress) || other.deliveryAddress == _this.deliveryAddress)&&(identical(other.deliveryAddress2, _this.deliveryAddress2) || other.deliveryAddress2 == _this.deliveryAddress2)&&(identical(other.deliveryCity, _this.deliveryCity) || other.deliveryCity == _this.deliveryCity)&&(identical(other.deliveryState, _this.deliveryState) || other.deliveryState == _this.deliveryState)&&(identical(other.deliveryPostalCode, _this.deliveryPostalCode) || other.deliveryPostalCode == _this.deliveryPostalCode)&&(identical(other.deliveryCountry, _this.deliveryCountry) || other.deliveryCountry == _this.deliveryCountry)&&(identical(other.deliveryInstructions, _this.deliveryInstructions) || other.deliveryInstructions == _this.deliveryInstructions)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.dispatchDate, _this.dispatchDate) || other.dispatchDate == _this.dispatchDate)&&(identical(other.deliveryDate, _this.deliveryDate) || other.deliveryDate == _this.deliveryDate)&&(identical(other.actualDeliveryDate, _this.actualDeliveryDate) || other.actualDeliveryDate == _this.actualDeliveryDate)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.driver, _this.driver) || other.driver == _this.driver)&&(identical(other.order, _this.order) || other.order == _this.order));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShipmentDetailModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.shipmentNo, _this.shipmentNo) || other.shipmentNo == _this.shipmentNo)&&(identical(other.dispatchBlocker, _this.dispatchBlocker) || other.dispatchBlocker == _this.dispatchBlocker)&&(identical(other.factoryId, _this.factoryId) || other.factoryId == _this.factoryId)&&(identical(other.orderId, _this.orderId) || other.orderId == _this.orderId)&&(identical(other.driverId, _this.driverId) || other.driverId == _this.driverId)&&(identical(other.deliveryAddress, _this.deliveryAddress) || other.deliveryAddress == _this.deliveryAddress)&&(identical(other.deliveryAddress2, _this.deliveryAddress2) || other.deliveryAddress2 == _this.deliveryAddress2)&&(identical(other.deliveryCity, _this.deliveryCity) || other.deliveryCity == _this.deliveryCity)&&(identical(other.deliveryState, _this.deliveryState) || other.deliveryState == _this.deliveryState)&&(identical(other.deliveryPostalCode, _this.deliveryPostalCode) || other.deliveryPostalCode == _this.deliveryPostalCode)&&(identical(other.deliveryCountry, _this.deliveryCountry) || other.deliveryCountry == _this.deliveryCountry)&&(identical(other.deliveryInstructions, _this.deliveryInstructions) || other.deliveryInstructions == _this.deliveryInstructions)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.dispatchDate, _this.dispatchDate) || other.dispatchDate == _this.dispatchDate)&&(identical(other.deliveryDate, _this.deliveryDate) || other.deliveryDate == _this.deliveryDate)&&(identical(other.actualDeliveryDate, _this.actualDeliveryDate) || other.actualDeliveryDate == _this.actualDeliveryDate)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.driver, _this.driver) || other.driver == _this.driver)&&(identical(other.order, _this.order) || other.order == _this.order));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as ShipmentDetailModel;
-  return Object.hashAll([runtimeType,_this.id,_this.shipmentNo,_this.orderId,_this.driverId,_this.deliveryAddress,_this.deliveryAddress2,_this.deliveryCity,_this.deliveryState,_this.deliveryPostalCode,_this.deliveryCountry,_this.deliveryInstructions,_this.status,_this.dispatchDate,_this.deliveryDate,_this.actualDeliveryDate,_this.createdAt,_this.updatedAt,_this.driver,_this.order]);
+  return Object.hashAll([runtimeType,_this.id,_this.shipmentNo,_this.dispatchBlocker,_this.factoryId,_this.orderId,_this.driverId,_this.deliveryAddress,_this.deliveryAddress2,_this.deliveryCity,_this.deliveryState,_this.deliveryPostalCode,_this.deliveryCountry,_this.deliveryInstructions,_this.status,_this.dispatchDate,_this.deliveryDate,_this.actualDeliveryDate,_this.createdAt,_this.updatedAt,_this.driver,_this.order]);
 }
 
 @override
 String toString() {
   final _this = this as ShipmentDetailModel;
-  return 'ShipmentDetailModel(id: ${_this.id}, shipmentNo: ${_this.shipmentNo}, orderId: ${_this.orderId}, driverId: ${_this.driverId}, deliveryAddress: ${_this.deliveryAddress}, deliveryAddress2: ${_this.deliveryAddress2}, deliveryCity: ${_this.deliveryCity}, deliveryState: ${_this.deliveryState}, deliveryPostalCode: ${_this.deliveryPostalCode}, deliveryCountry: ${_this.deliveryCountry}, deliveryInstructions: ${_this.deliveryInstructions}, status: ${_this.status}, dispatchDate: ${_this.dispatchDate}, deliveryDate: ${_this.deliveryDate}, actualDeliveryDate: ${_this.actualDeliveryDate}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, driver: ${_this.driver}, order: ${_this.order})';
+  return 'ShipmentDetailModel(id: ${_this.id}, shipmentNo: ${_this.shipmentNo}, dispatchBlocker: ${_this.dispatchBlocker}, factoryId: ${_this.factoryId}, orderId: ${_this.orderId}, driverId: ${_this.driverId}, deliveryAddress: ${_this.deliveryAddress}, deliveryAddress2: ${_this.deliveryAddress2}, deliveryCity: ${_this.deliveryCity}, deliveryState: ${_this.deliveryState}, deliveryPostalCode: ${_this.deliveryPostalCode}, deliveryCountry: ${_this.deliveryCountry}, deliveryInstructions: ${_this.deliveryInstructions}, status: ${_this.status}, dispatchDate: ${_this.dispatchDate}, deliveryDate: ${_this.deliveryDate}, actualDeliveryDate: ${_this.actualDeliveryDate}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, driver: ${_this.driver}, order: ${_this.order})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $ShipmentDetailModelCopyWith<$Res>  {
   factory $ShipmentDetailModelCopyWith(ShipmentDetailModel value, $Res Function(ShipmentDetailModel) _then) = _$ShipmentDetailModelCopyWithImpl;
 @useResult
 $Res call({
- String id, String shipmentNo, String orderId, String? driverId, String? deliveryAddress, String? deliveryAddress2, String? deliveryCity, String? deliveryState, String? deliveryPostalCode, String? deliveryCountry, String? deliveryInstructions, ShipmentStatus status, DateTime? dispatchDate, DateTime? deliveryDate, DateTime? actualDeliveryDate, DateTime createdAt, DateTime updatedAt, DriverModel? driver, OrderModel order
+ String id, String shipmentNo, String? dispatchBlocker, String? factoryId, String orderId, String? driverId, String? deliveryAddress, String? deliveryAddress2, String? deliveryCity, String? deliveryState, String? deliveryPostalCode, String? deliveryCountry, String? deliveryInstructions, ShipmentStatus status, DateTime? dispatchDate, DateTime? deliveryDate, DateTime? actualDeliveryDate, DateTime createdAt, DateTime updatedAt, DriverModel? driver, OrderModel order
 });
 
 
@@ -71,11 +71,13 @@ class _$ShipmentDetailModelCopyWithImpl<$Res>
 
 /// Create a copy of ShipmentDetailModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? shipmentNo = null,Object? orderId = null,Object? driverId = freezed,Object? deliveryAddress = freezed,Object? deliveryAddress2 = freezed,Object? deliveryCity = freezed,Object? deliveryState = freezed,Object? deliveryPostalCode = freezed,Object? deliveryCountry = freezed,Object? deliveryInstructions = freezed,Object? status = null,Object? dispatchDate = freezed,Object? deliveryDate = freezed,Object? actualDeliveryDate = freezed,Object? createdAt = null,Object? updatedAt = null,Object? driver = freezed,Object? order = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? shipmentNo = null,Object? dispatchBlocker = freezed,Object? factoryId = freezed,Object? orderId = null,Object? driverId = freezed,Object? deliveryAddress = freezed,Object? deliveryAddress2 = freezed,Object? deliveryCity = freezed,Object? deliveryState = freezed,Object? deliveryPostalCode = freezed,Object? deliveryCountry = freezed,Object? deliveryInstructions = freezed,Object? status = null,Object? dispatchDate = freezed,Object? deliveryDate = freezed,Object? actualDeliveryDate = freezed,Object? createdAt = null,Object? updatedAt = null,Object? driver = freezed,Object? order = null,}) {
   return _then(ShipmentDetailModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,shipmentNo: null == shipmentNo ? _self.shipmentNo : shipmentNo // ignore: cast_nullable_to_non_nullable
-as String,orderId: null == orderId ? _self.orderId : orderId // ignore: cast_nullable_to_non_nullable
+as String,dispatchBlocker: freezed == dispatchBlocker ? _self.dispatchBlocker : dispatchBlocker // ignore: cast_nullable_to_non_nullable
+as String?,factoryId: freezed == factoryId ? _self.factoryId : factoryId // ignore: cast_nullable_to_non_nullable
+as String?,orderId: null == orderId ? _self.orderId : orderId // ignore: cast_nullable_to_non_nullable
 as String,driverId: freezed == driverId ? _self.driverId : driverId // ignore: cast_nullable_to_non_nullable
 as String?,deliveryAddress: freezed == deliveryAddress ? _self.deliveryAddress : deliveryAddress // ignore: cast_nullable_to_non_nullable
 as String?,deliveryAddress2: freezed == deliveryAddress2 ? _self.deliveryAddress2 : deliveryAddress2 // ignore: cast_nullable_to_non_nullable
@@ -198,10 +200,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String shipmentNo,  String orderId,  String? driverId,  String? deliveryAddress,  String? deliveryAddress2,  String? deliveryCity,  String? deliveryState,  String? deliveryPostalCode,  String? deliveryCountry,  String? deliveryInstructions,  ShipmentStatus status,  DateTime? dispatchDate,  DateTime? deliveryDate,  DateTime? actualDeliveryDate,  DateTime createdAt,  DateTime updatedAt,  DriverModel? driver,  OrderModel order)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String shipmentNo,  String? dispatchBlocker,  String? factoryId,  String orderId,  String? driverId,  String? deliveryAddress,  String? deliveryAddress2,  String? deliveryCity,  String? deliveryState,  String? deliveryPostalCode,  String? deliveryCountry,  String? deliveryInstructions,  ShipmentStatus status,  DateTime? dispatchDate,  DateTime? deliveryDate,  DateTime? actualDeliveryDate,  DateTime createdAt,  DateTime updatedAt,  DriverModel? driver,  OrderModel order)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ShipmentDetailModel() when $default != null:
-return $default(_that.id,_that.shipmentNo,_that.orderId,_that.driverId,_that.deliveryAddress,_that.deliveryAddress2,_that.deliveryCity,_that.deliveryState,_that.deliveryPostalCode,_that.deliveryCountry,_that.deliveryInstructions,_that.status,_that.dispatchDate,_that.deliveryDate,_that.actualDeliveryDate,_that.createdAt,_that.updatedAt,_that.driver,_that.order);case _:
+return $default(_that.id,_that.shipmentNo,_that.dispatchBlocker,_that.factoryId,_that.orderId,_that.driverId,_that.deliveryAddress,_that.deliveryAddress2,_that.deliveryCity,_that.deliveryState,_that.deliveryPostalCode,_that.deliveryCountry,_that.deliveryInstructions,_that.status,_that.dispatchDate,_that.deliveryDate,_that.actualDeliveryDate,_that.createdAt,_that.updatedAt,_that.driver,_that.order);case _:
   return orElse();
 
 }
@@ -219,10 +221,10 @@ return $default(_that.id,_that.shipmentNo,_that.orderId,_that.driverId,_that.del
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String shipmentNo,  String orderId,  String? driverId,  String? deliveryAddress,  String? deliveryAddress2,  String? deliveryCity,  String? deliveryState,  String? deliveryPostalCode,  String? deliveryCountry,  String? deliveryInstructions,  ShipmentStatus status,  DateTime? dispatchDate,  DateTime? deliveryDate,  DateTime? actualDeliveryDate,  DateTime createdAt,  DateTime updatedAt,  DriverModel? driver,  OrderModel order)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String shipmentNo,  String? dispatchBlocker,  String? factoryId,  String orderId,  String? driverId,  String? deliveryAddress,  String? deliveryAddress2,  String? deliveryCity,  String? deliveryState,  String? deliveryPostalCode,  String? deliveryCountry,  String? deliveryInstructions,  ShipmentStatus status,  DateTime? dispatchDate,  DateTime? deliveryDate,  DateTime? actualDeliveryDate,  DateTime createdAt,  DateTime updatedAt,  DriverModel? driver,  OrderModel order)  $default,) {final _that = this;
 switch (_that) {
 case _ShipmentDetailModel():
-return $default(_that.id,_that.shipmentNo,_that.orderId,_that.driverId,_that.deliveryAddress,_that.deliveryAddress2,_that.deliveryCity,_that.deliveryState,_that.deliveryPostalCode,_that.deliveryCountry,_that.deliveryInstructions,_that.status,_that.dispatchDate,_that.deliveryDate,_that.actualDeliveryDate,_that.createdAt,_that.updatedAt,_that.driver,_that.order);case _:
+return $default(_that.id,_that.shipmentNo,_that.dispatchBlocker,_that.factoryId,_that.orderId,_that.driverId,_that.deliveryAddress,_that.deliveryAddress2,_that.deliveryCity,_that.deliveryState,_that.deliveryPostalCode,_that.deliveryCountry,_that.deliveryInstructions,_that.status,_that.dispatchDate,_that.deliveryDate,_that.actualDeliveryDate,_that.createdAt,_that.updatedAt,_that.driver,_that.order);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -239,10 +241,10 @@ return $default(_that.id,_that.shipmentNo,_that.orderId,_that.driverId,_that.del
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String shipmentNo,  String orderId,  String? driverId,  String? deliveryAddress,  String? deliveryAddress2,  String? deliveryCity,  String? deliveryState,  String? deliveryPostalCode,  String? deliveryCountry,  String? deliveryInstructions,  ShipmentStatus status,  DateTime? dispatchDate,  DateTime? deliveryDate,  DateTime? actualDeliveryDate,  DateTime createdAt,  DateTime updatedAt,  DriverModel? driver,  OrderModel order)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String shipmentNo,  String? dispatchBlocker,  String? factoryId,  String orderId,  String? driverId,  String? deliveryAddress,  String? deliveryAddress2,  String? deliveryCity,  String? deliveryState,  String? deliveryPostalCode,  String? deliveryCountry,  String? deliveryInstructions,  ShipmentStatus status,  DateTime? dispatchDate,  DateTime? deliveryDate,  DateTime? actualDeliveryDate,  DateTime createdAt,  DateTime updatedAt,  DriverModel? driver,  OrderModel order)?  $default,) {final _that = this;
 switch (_that) {
 case _ShipmentDetailModel() when $default != null:
-return $default(_that.id,_that.shipmentNo,_that.orderId,_that.driverId,_that.deliveryAddress,_that.deliveryAddress2,_that.deliveryCity,_that.deliveryState,_that.deliveryPostalCode,_that.deliveryCountry,_that.deliveryInstructions,_that.status,_that.dispatchDate,_that.deliveryDate,_that.actualDeliveryDate,_that.createdAt,_that.updatedAt,_that.driver,_that.order);case _:
+return $default(_that.id,_that.shipmentNo,_that.dispatchBlocker,_that.factoryId,_that.orderId,_that.driverId,_that.deliveryAddress,_that.deliveryAddress2,_that.deliveryCity,_that.deliveryState,_that.deliveryPostalCode,_that.deliveryCountry,_that.deliveryInstructions,_that.status,_that.dispatchDate,_that.deliveryDate,_that.actualDeliveryDate,_that.createdAt,_that.updatedAt,_that.driver,_that.order);case _:
   return null;
 
 }
@@ -254,11 +256,13 @@ return $default(_that.id,_that.shipmentNo,_that.orderId,_that.driverId,_that.del
 @JsonSerializable()
 
 class _ShipmentDetailModel implements ShipmentDetailModel {
-  const _ShipmentDetailModel({required this.id, required this.shipmentNo, required this.orderId, this.driverId, this.deliveryAddress, this.deliveryAddress2, this.deliveryCity, this.deliveryState, this.deliveryPostalCode, this.deliveryCountry, this.deliveryInstructions, required this.status, this.dispatchDate, this.deliveryDate, this.actualDeliveryDate, required this.createdAt, required this.updatedAt, this.driver, required this.order});
+  const _ShipmentDetailModel({required this.id, required this.shipmentNo, this.dispatchBlocker, this.factoryId, required this.orderId, this.driverId, this.deliveryAddress, this.deliveryAddress2, this.deliveryCity, this.deliveryState, this.deliveryPostalCode, this.deliveryCountry, this.deliveryInstructions, required this.status, this.dispatchDate, this.deliveryDate, this.actualDeliveryDate, required this.createdAt, required this.updatedAt, this.driver, required this.order});
   factory _ShipmentDetailModel.fromJson(Map<String, dynamic> json) => _$ShipmentDetailModelFromJson(json);
 
 @override final  String id;
 @override final  String shipmentNo;
+@override final  String? dispatchBlocker;
+@override final  String? factoryId;
 @override final  String orderId;
 @override final  String? driverId;
 @override final  String? deliveryAddress;
@@ -290,18 +294,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ShipmentDetailModel&&(identical(other.id, id) || other.id == id)&&(identical(other.shipmentNo, shipmentNo) || other.shipmentNo == shipmentNo)&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.driverId, driverId) || other.driverId == driverId)&&(identical(other.deliveryAddress, deliveryAddress) || other.deliveryAddress == deliveryAddress)&&(identical(other.deliveryAddress2, deliveryAddress2) || other.deliveryAddress2 == deliveryAddress2)&&(identical(other.deliveryCity, deliveryCity) || other.deliveryCity == deliveryCity)&&(identical(other.deliveryState, deliveryState) || other.deliveryState == deliveryState)&&(identical(other.deliveryPostalCode, deliveryPostalCode) || other.deliveryPostalCode == deliveryPostalCode)&&(identical(other.deliveryCountry, deliveryCountry) || other.deliveryCountry == deliveryCountry)&&(identical(other.deliveryInstructions, deliveryInstructions) || other.deliveryInstructions == deliveryInstructions)&&(identical(other.status, status) || other.status == status)&&(identical(other.dispatchDate, dispatchDate) || other.dispatchDate == dispatchDate)&&(identical(other.deliveryDate, deliveryDate) || other.deliveryDate == deliveryDate)&&(identical(other.actualDeliveryDate, actualDeliveryDate) || other.actualDeliveryDate == actualDeliveryDate)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.driver, driver) || other.driver == driver)&&(identical(other.order, order) || other.order == order));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ShipmentDetailModel&&(identical(other.id, id) || other.id == id)&&(identical(other.shipmentNo, shipmentNo) || other.shipmentNo == shipmentNo)&&(identical(other.dispatchBlocker, dispatchBlocker) || other.dispatchBlocker == dispatchBlocker)&&(identical(other.factoryId, factoryId) || other.factoryId == factoryId)&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.driverId, driverId) || other.driverId == driverId)&&(identical(other.deliveryAddress, deliveryAddress) || other.deliveryAddress == deliveryAddress)&&(identical(other.deliveryAddress2, deliveryAddress2) || other.deliveryAddress2 == deliveryAddress2)&&(identical(other.deliveryCity, deliveryCity) || other.deliveryCity == deliveryCity)&&(identical(other.deliveryState, deliveryState) || other.deliveryState == deliveryState)&&(identical(other.deliveryPostalCode, deliveryPostalCode) || other.deliveryPostalCode == deliveryPostalCode)&&(identical(other.deliveryCountry, deliveryCountry) || other.deliveryCountry == deliveryCountry)&&(identical(other.deliveryInstructions, deliveryInstructions) || other.deliveryInstructions == deliveryInstructions)&&(identical(other.status, status) || other.status == status)&&(identical(other.dispatchDate, dispatchDate) || other.dispatchDate == dispatchDate)&&(identical(other.deliveryDate, deliveryDate) || other.deliveryDate == deliveryDate)&&(identical(other.actualDeliveryDate, actualDeliveryDate) || other.actualDeliveryDate == actualDeliveryDate)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.driver, driver) || other.driver == driver)&&(identical(other.order, order) || other.order == order));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hashAll([runtimeType,id,shipmentNo,orderId,driverId,deliveryAddress,deliveryAddress2,deliveryCity,deliveryState,deliveryPostalCode,deliveryCountry,deliveryInstructions,status,dispatchDate,deliveryDate,actualDeliveryDate,createdAt,updatedAt,driver,order]);
+    return Object.hashAll([runtimeType,id,shipmentNo,dispatchBlocker,factoryId,orderId,driverId,deliveryAddress,deliveryAddress2,deliveryCity,deliveryState,deliveryPostalCode,deliveryCountry,deliveryInstructions,status,dispatchDate,deliveryDate,actualDeliveryDate,createdAt,updatedAt,driver,order]);
 }
 
 @override
 String toString() {
-    return 'ShipmentDetailModel(id: $id, shipmentNo: $shipmentNo, orderId: $orderId, driverId: $driverId, deliveryAddress: $deliveryAddress, deliveryAddress2: $deliveryAddress2, deliveryCity: $deliveryCity, deliveryState: $deliveryState, deliveryPostalCode: $deliveryPostalCode, deliveryCountry: $deliveryCountry, deliveryInstructions: $deliveryInstructions, status: $status, dispatchDate: $dispatchDate, deliveryDate: $deliveryDate, actualDeliveryDate: $actualDeliveryDate, createdAt: $createdAt, updatedAt: $updatedAt, driver: $driver, order: $order)';
+    return 'ShipmentDetailModel(id: $id, shipmentNo: $shipmentNo, dispatchBlocker: $dispatchBlocker, factoryId: $factoryId, orderId: $orderId, driverId: $driverId, deliveryAddress: $deliveryAddress, deliveryAddress2: $deliveryAddress2, deliveryCity: $deliveryCity, deliveryState: $deliveryState, deliveryPostalCode: $deliveryPostalCode, deliveryCountry: $deliveryCountry, deliveryInstructions: $deliveryInstructions, status: $status, dispatchDate: $dispatchDate, deliveryDate: $deliveryDate, actualDeliveryDate: $actualDeliveryDate, createdAt: $createdAt, updatedAt: $updatedAt, driver: $driver, order: $order)';
 }
 
 
@@ -312,7 +316,7 @@ abstract mixin class _$ShipmentDetailModelCopyWith<$Res> implements $ShipmentDet
   factory _$ShipmentDetailModelCopyWith(_ShipmentDetailModel value, $Res Function(_ShipmentDetailModel) _then) = __$ShipmentDetailModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String shipmentNo, String orderId, String? driverId, String? deliveryAddress, String? deliveryAddress2, String? deliveryCity, String? deliveryState, String? deliveryPostalCode, String? deliveryCountry, String? deliveryInstructions, ShipmentStatus status, DateTime? dispatchDate, DateTime? deliveryDate, DateTime? actualDeliveryDate, DateTime createdAt, DateTime updatedAt, DriverModel? driver, OrderModel order
+ String id, String shipmentNo, String? dispatchBlocker, String? factoryId, String orderId, String? driverId, String? deliveryAddress, String? deliveryAddress2, String? deliveryCity, String? deliveryState, String? deliveryPostalCode, String? deliveryCountry, String? deliveryInstructions, ShipmentStatus status, DateTime? dispatchDate, DateTime? deliveryDate, DateTime? actualDeliveryDate, DateTime createdAt, DateTime updatedAt, DriverModel? driver, OrderModel order
 });
 
 
@@ -329,11 +333,13 @@ class __$ShipmentDetailModelCopyWithImpl<$Res>
 
 /// Create a copy of ShipmentDetailModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? shipmentNo = null,Object? orderId = null,Object? driverId = freezed,Object? deliveryAddress = freezed,Object? deliveryAddress2 = freezed,Object? deliveryCity = freezed,Object? deliveryState = freezed,Object? deliveryPostalCode = freezed,Object? deliveryCountry = freezed,Object? deliveryInstructions = freezed,Object? status = null,Object? dispatchDate = freezed,Object? deliveryDate = freezed,Object? actualDeliveryDate = freezed,Object? createdAt = null,Object? updatedAt = null,Object? driver = freezed,Object? order = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? shipmentNo = null,Object? dispatchBlocker = freezed,Object? factoryId = freezed,Object? orderId = null,Object? driverId = freezed,Object? deliveryAddress = freezed,Object? deliveryAddress2 = freezed,Object? deliveryCity = freezed,Object? deliveryState = freezed,Object? deliveryPostalCode = freezed,Object? deliveryCountry = freezed,Object? deliveryInstructions = freezed,Object? status = null,Object? dispatchDate = freezed,Object? deliveryDate = freezed,Object? actualDeliveryDate = freezed,Object? createdAt = null,Object? updatedAt = null,Object? driver = freezed,Object? order = null,}) {
   return _then(_ShipmentDetailModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,shipmentNo: null == shipmentNo ? _self.shipmentNo : shipmentNo // ignore: cast_nullable_to_non_nullable
-as String,orderId: null == orderId ? _self.orderId : orderId // ignore: cast_nullable_to_non_nullable
+as String,dispatchBlocker: freezed == dispatchBlocker ? _self.dispatchBlocker : dispatchBlocker // ignore: cast_nullable_to_non_nullable
+as String?,factoryId: freezed == factoryId ? _self.factoryId : factoryId // ignore: cast_nullable_to_non_nullable
+as String?,orderId: null == orderId ? _self.orderId : orderId // ignore: cast_nullable_to_non_nullable
 as String,driverId: freezed == driverId ? _self.driverId : driverId // ignore: cast_nullable_to_non_nullable
 as String?,deliveryAddress: freezed == deliveryAddress ? _self.deliveryAddress : deliveryAddress // ignore: cast_nullable_to_non_nullable
 as String?,deliveryAddress2: freezed == deliveryAddress2 ? _self.deliveryAddress2 : deliveryAddress2 // ignore: cast_nullable_to_non_nullable
@@ -658,7 +664,7 @@ as String,
 /// @nodoc
 mixin _$OrderModel {
 
- String get id; int? get orderNumber; String? get orderCode; CustomerModel get customer; ProjectModel get project;
+ String get id; int? get orderNumber; String? get orderCode; CustomerModel get customer; ProjectModel? get project;
 /// Create a copy of OrderModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -696,11 +702,11 @@ abstract mixin class $OrderModelCopyWith<$Res>  {
   factory $OrderModelCopyWith(OrderModel value, $Res Function(OrderModel) _then) = _$OrderModelCopyWithImpl;
 @useResult
 $Res call({
- String id, int? orderNumber, String? orderCode, CustomerModel customer, ProjectModel project
+ String id, int? orderNumber, String? orderCode, CustomerModel customer, ProjectModel? project
 });
 
 
-$CustomerModelCopyWith<$Res> get customer;$ProjectModelCopyWith<$Res> get project;
+$CustomerModelCopyWith<$Res> get customer;$ProjectModelCopyWith<$Res>? get project;
 
 }
 /// @nodoc
@@ -713,14 +719,14 @@ class _$OrderModelCopyWithImpl<$Res>
 
 /// Create a copy of OrderModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? orderNumber = freezed,Object? orderCode = freezed,Object? customer = null,Object? project = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? orderNumber = freezed,Object? orderCode = freezed,Object? customer = null,Object? project = freezed,}) {
   return _then(OrderModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,orderNumber: freezed == orderNumber ? _self.orderNumber : orderNumber // ignore: cast_nullable_to_non_nullable
 as int?,orderCode: freezed == orderCode ? _self.orderCode : orderCode // ignore: cast_nullable_to_non_nullable
 as String?,customer: null == customer ? _self.customer : customer // ignore: cast_nullable_to_non_nullable
-as CustomerModel,project: null == project ? _self.project : project // ignore: cast_nullable_to_non_nullable
-as ProjectModel,
+as CustomerModel,project: freezed == project ? _self.project : project // ignore: cast_nullable_to_non_nullable
+as ProjectModel?,
   ));
 }
 /// Create a copy of OrderModel
@@ -736,9 +742,12 @@ $CustomerModelCopyWith<$Res> get customer {
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$ProjectModelCopyWith<$Res> get project {
-  
-  return $ProjectModelCopyWith<$Res>(_self.project, (value) {
+$ProjectModelCopyWith<$Res>? get project {
+    if (_self.project == null) {
+    return null;
+  }
+
+  return $ProjectModelCopyWith<$Res>(_self.project!, (value) {
     return _then(_self.copyWith(project: value));
   });
 }
@@ -823,7 +832,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  int? orderNumber,  String? orderCode,  CustomerModel customer,  ProjectModel project)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  int? orderNumber,  String? orderCode,  CustomerModel customer,  ProjectModel? project)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OrderModel() when $default != null:
 return $default(_that.id,_that.orderNumber,_that.orderCode,_that.customer,_that.project);case _:
@@ -844,7 +853,7 @@ return $default(_that.id,_that.orderNumber,_that.orderCode,_that.customer,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  int? orderNumber,  String? orderCode,  CustomerModel customer,  ProjectModel project)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  int? orderNumber,  String? orderCode,  CustomerModel customer,  ProjectModel? project)  $default,) {final _that = this;
 switch (_that) {
 case _OrderModel():
 return $default(_that.id,_that.orderNumber,_that.orderCode,_that.customer,_that.project);case _:
@@ -864,7 +873,7 @@ return $default(_that.id,_that.orderNumber,_that.orderCode,_that.customer,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  int? orderNumber,  String? orderCode,  CustomerModel customer,  ProjectModel project)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  int? orderNumber,  String? orderCode,  CustomerModel customer,  ProjectModel? project)?  $default,) {final _that = this;
 switch (_that) {
 case _OrderModel() when $default != null:
 return $default(_that.id,_that.orderNumber,_that.orderCode,_that.customer,_that.project);case _:
@@ -879,14 +888,14 @@ return $default(_that.id,_that.orderNumber,_that.orderCode,_that.customer,_that.
 @JsonSerializable()
 
 class _OrderModel implements OrderModel {
-  const _OrderModel({required this.id, this.orderNumber, this.orderCode, required this.customer, required this.project});
+  const _OrderModel({required this.id, this.orderNumber, this.orderCode, required this.customer, this.project});
   factory _OrderModel.fromJson(Map<String, dynamic> json) => _$OrderModelFromJson(json);
 
 @override final  String id;
 @override final  int? orderNumber;
 @override final  String? orderCode;
 @override final  CustomerModel customer;
-@override final  ProjectModel project;
+@override final  ProjectModel? project;
 
 /// Create a copy of OrderModel
 /// with the given fields replaced by the non-null parameter values.
@@ -923,11 +932,11 @@ abstract mixin class _$OrderModelCopyWith<$Res> implements $OrderModelCopyWith<$
   factory _$OrderModelCopyWith(_OrderModel value, $Res Function(_OrderModel) _then) = __$OrderModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, int? orderNumber, String? orderCode, CustomerModel customer, ProjectModel project
+ String id, int? orderNumber, String? orderCode, CustomerModel customer, ProjectModel? project
 });
 
 
-@override $CustomerModelCopyWith<$Res> get customer;@override $ProjectModelCopyWith<$Res> get project;
+@override $CustomerModelCopyWith<$Res> get customer;@override $ProjectModelCopyWith<$Res>? get project;
 
 }
 /// @nodoc
@@ -940,14 +949,14 @@ class __$OrderModelCopyWithImpl<$Res>
 
 /// Create a copy of OrderModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? orderNumber = freezed,Object? orderCode = freezed,Object? customer = null,Object? project = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? orderNumber = freezed,Object? orderCode = freezed,Object? customer = null,Object? project = freezed,}) {
   return _then(_OrderModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,orderNumber: freezed == orderNumber ? _self.orderNumber : orderNumber // ignore: cast_nullable_to_non_nullable
 as int?,orderCode: freezed == orderCode ? _self.orderCode : orderCode // ignore: cast_nullable_to_non_nullable
 as String?,customer: null == customer ? _self.customer : customer // ignore: cast_nullable_to_non_nullable
-as CustomerModel,project: null == project ? _self.project : project // ignore: cast_nullable_to_non_nullable
-as ProjectModel,
+as CustomerModel,project: freezed == project ? _self.project : project // ignore: cast_nullable_to_non_nullable
+as ProjectModel?,
   ));
 }
 
@@ -964,9 +973,12 @@ $CustomerModelCopyWith<$Res> get customer {
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$ProjectModelCopyWith<$Res> get project {
-  
-  return $ProjectModelCopyWith<$Res>(_self.project, (value) {
+$ProjectModelCopyWith<$Res>? get project {
+    if (_self.project == null) {
+    return null;
+  }
+
+  return $ProjectModelCopyWith<$Res>(_self.project!, (value) {
     return _then(_self.copyWith(project: value));
   });
 }
