@@ -31,3 +31,4 @@ export 'src/theme/sheet_viewer_theme_data.dart';
 
 // Enums
 export 'src/enums/enums.dart';
+export 'src/models/cut_sequence.dart';

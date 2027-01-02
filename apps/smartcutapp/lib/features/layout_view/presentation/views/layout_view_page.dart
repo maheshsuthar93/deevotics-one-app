@@ -5,6 +5,12 @@ import 'package:deevotics_one/features/layout_view/presentation/extensions/optim
 import 'package:deevotics_one/features/layout_view/presentation/view_models/layout_view_view_model.dart';
 import 'package:deevotics_one/shared/shared.dart';
 import 'package:flutter/material.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:printing/printing.dart' show Printing;
+import 'package:pdf/pdf.dart' show PdfPageFormat;
+
+import '../pdf/cutting_plan_pdf.dart';
+
 import 'package:provider/provider.dart';
 import 'package:sheet_viewer/sheet_viewer.dart';
 
@@ -28,6 +34,64 @@ class _LayoutViewPageState extends BaseState<LayoutViewPage> {
     super.initState();
     _vm = sl<LayoutViewViewModel>();
     _vm.optimizationMaterialGroupId = widget.optimizationMaterialGroupId;
+  }
+
+  bool _exporting = false;
+
+  Future<void> _exportPlan(LayoutViewViewModel vm, bool printPlan) async {
+    final group = vm.materialGroup;
+    final layout = vm.selectedLayout;
+    if (_exporting ||
+        group == null ||
+        layout == null ||
+        layout.sheets.isEmpty) {
+      return;
+    }
+    setState(() => _exporting = true);
+    try {
+      final number = group.optimization.optimizationNo;
+      final reference = layout.layoutNo ?? layout.id;
+      final name = 'cutting-plan-$number-$reference.pdf'.replaceAll(
+        RegExp(r'[^a-zA-Z0-9_.-]'),
+        '_',
+      );
+      final bytes = await buildCuttingPlanPdf(
+        layout: group.toSheetLayout(layout),
+        optimizationNo: number,
+        material: '${group.material.name} · ${group.material.thickness} mm',
+        layoutReference: 'Layout $reference · ${layout.status.name}',
+        sheetNumbers: [for (final sheet in layout.sheets) sheet.sheetNo],
+      );
+      if (!mounted) return;
+      if (printPlan) {
+        await Printing.layoutPdf(
+          name: name,
+          format: PdfPageFormat.a4,
+          dynamicLayout: false,
+          onLayout: (_) => bytes,
+        );
+      } else {
+        await FilePicker.saveFile(
+          fileName: name,
+          bytes: bytes,
+          mimeType: 'application/pdf',
+          type: FileType.custom,
+          allowedExtensions: ['pdf'],
+        );
+      }
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Could not export the cutting plan. Please try again.',
+            ),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _exporting = false);
+    }
   }
 
   bool _isTablet = false;
@@ -427,12 +491,41 @@ class _LayoutViewPageState extends BaseState<LayoutViewPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 10,
           children: [
-            Row(
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
               spacing: 10,
               children: [
                 Text(
                   'Sheet ${selectedSheet.sheetNo}',
                   style: AppTextStyle.labelLarge.responsive(context).bold,
+                ),
+                PopupMenuButton<bool>(
+                  enabled: !_exporting,
+                  tooltip: 'Export all sheets in this layout',
+                  onSelected: (printPlan) => _exportPlan(vm, printPlan),
+                  itemBuilder: (_) => const [
+                    PopupMenuItem(
+                      value: false,
+                      child: Text('Save PDF · all sheets'),
+                    ),
+                    PopupMenuItem(
+                      value: true,
+                      child: Text('Print · all sheets'),
+                    ),
+                  ],
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.picture_as_pdf_outlined, size: 18),
+                        const SizedBox(width: 6),
+                        Text(_exporting ? 'Preparing PDF…' : 'Cutting plan'),
+                        const Icon(Icons.arrow_drop_down),
+                      ],
+                    ),
+                  ),
                 ),
               ],
             ),
