@@ -144,9 +144,12 @@ class SheetViewerStatusBar extends StatelessWidget {
   }
 
   Widget _pieceChip() {
+    final count = controller.currentSheet.pieces
+        .where((piece) => piece.type == PieceType.normal)
+        .length;
     return Chip(
       avatar: const Icon(Icons.grid_view, size: 16),
-      label: Text('${controller.currentSheet.pieces.length} Pieces'),
+      label: Text('$count Pieces'),
     );
   }
 

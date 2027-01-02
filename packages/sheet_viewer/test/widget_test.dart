@@ -3,6 +3,46 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sheet_viewer/sheet_viewer.dart';
 
 void main() {
+  testWidgets('Footer excludes unused areas from the piece count', (
+    tester,
+  ) async {
+    final controller = SheetViewerController(
+      layout: SheetLayout(
+        sheets: [
+          Sheet(
+            id: 'A',
+            name: 'A',
+            width: 1200,
+            height: 600,
+            pieces: [
+              for (var i = 0; i < 6; i++)
+                Piece(
+                  id: '$i',
+                  label: 'Panel',
+                  materialId: 'oak',
+                  type: i < 4 ? PieceType.normal : PieceType.unused,
+                  bounds: PieceBounds(
+                    x: i * 200.0,
+                    y: 0,
+                    width: 200,
+                    height: 600,
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+    addTearDown(controller.dispose);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: SheetViewer(controller: controller)),
+      ),
+    );
+    expect(find.text('4 Pieces'), findsOneWidget);
+    expect(find.text('6 Pieces'), findsNothing);
+  });
+
   testWidgets('Toolbar navigation changes the active sheet', (tester) async {
     final controller = SheetViewerController(
       layout: SheetLayout(
