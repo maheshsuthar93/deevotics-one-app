@@ -122,4 +122,31 @@ void main() {
     expect(find.text('Remove from Shipment'), findsNothing);
     expect(find.text('Mark as In Transit'), findsOneWidget);
   });
+
+  for (final width in [360.0, 1280.0]) {
+    testWidgets('Shipment layout and package filters at $width', (
+      tester,
+    ) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = Size(width, 900);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await open(tester);
+      expect(find.text('SHIP-0001'), findsOneWidget);
+      if (width < 600) {
+        await tester.tap(find.text('Delivery details'));
+        await tester.pumpAndSettle();
+      }
+      expect(find.text('Delivery address'), findsOneWidget);
+      await tester.ensureVisible(find.text('Loaded (0)'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Loaded (0)'));
+      await tester.pumpAndSettle();
+      expect(find.text('PKG-0001'), findsNothing);
+      await tester.tap(find.text('All (1)'));
+      await tester.pumpAndSettle();
+      expect(find.text('PKG-0001'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
 }

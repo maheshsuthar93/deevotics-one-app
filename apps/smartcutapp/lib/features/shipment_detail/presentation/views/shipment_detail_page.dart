@@ -2,7 +2,7 @@ import 'package:deevotics_one/features/create_package/presentation/viewmodels/pa
 
 import '../../data/shipment_workflow.dart';
 
-import 'package:deevotics_one/core/core.dart';
+import 'package:deevotics_one/core/core.dart' hide MaterialType;
 import 'package:deevotics_one/core/core_injection.dart';
 import 'package:deevotics_one/shared/shared.dart';
 import 'package:flutter/material.dart';
@@ -21,7 +21,6 @@ class ShipmentDetailPage extends BaseStatefulScreen {
 }
 
 class _ShipmentDetailPageState extends BaseState<ShipmentDetailPage> {
-  bool _isCompactLayout = false;
   late ShipmentDetailViewModel _viewModel;
 
   @override
@@ -55,19 +54,11 @@ class _ShipmentDetailPageState extends BaseState<ShipmentDetailPage> {
               ),
             );
           }
-          _isCompactLayout =
-              screenType == ScreenType.mobile ||
-              screenType == ScreenType.tablet;
-
           return Scaffold(
             backgroundColor: AppColors.backgroundColor,
             body: SingleChildScrollView(
               primary: true,
-              child: switch (screenType) {
-                ScreenType.mobile => _buildContent(viewModel),
-                ScreenType.tablet => _buildContent(viewModel),
-                ScreenType.desktop => _buildContent(viewModel),
-              },
+              child: _buildContent(viewModel),
             ),
           );
         },
@@ -75,50 +66,15 @@ class _ShipmentDetailPageState extends BaseState<ShipmentDetailPage> {
     );
   }
 
-  Widget _buildContent(ShipmentDetailViewModel viewModel) {
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const SizedBox(height: 5),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            spacing: 10,
-            children: [
-              if (_isCompactLayout) ...[
-                _shipmentInfo(),
-                _deliveryInfo(),
-              ] else
-                IntrinsicHeight(
-                  child: Row(
-                    spacing: 16,
-                    children: [
-                      Expanded(child: _shipmentInfo()),
-                      Expanded(child: _deliveryInfo()),
-                    ],
-                  ),
-                ),
-              Divider(color: Colors.grey.withAlpha(100)),
-              _workflowPanel(),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
+  String? _filter;
   final _workflow = ShipmentWorkflow(sl<ApiClient>());
   bool _busy = false;
   bool get _pending => _viewModel.shipment?.status == ShipmentStatus.pending;
 
-  Widget _workflowPanel() {
-    final shipment = _viewModel.shipment!;
-    final packages = _viewModel.shipmentPackages;
-    int count(String status) =>
-        packages.where((p) => p.status == status).length;
-    final loaded = count('LOADED');
+  Widget _buildContent(ShipmentDetailViewModel vm) {
+    final shipment = vm.shipment!;
+    final packages = vm.shipmentPackages;
+    final loaded = packages.where((p) => p.status == 'LOADED').length;
     final next = switch (shipment.status) {
       ShipmentStatus.pending => WorkflowAction.dispatch,
       ShipmentStatus.dispatched => WorkflowAction.transit,
@@ -132,146 +88,556 @@ class _ShipmentDetailPageState extends BaseState<ShipmentDetailPage> {
             : loaded != packages.length
             ? 'Load all packages before dispatch.'
             : null);
-    return AbsorbPointer(
-      absorbing: _busy,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 12,
-        children: [
-          Wrap(
-            spacing: 12,
-            runSpacing: 8,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              Text(
-                'Packages (${packages.length})',
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              if (_pending) ...[
-                FilledButton.icon(
-                  onPressed: () => _edit(),
-                  icon: const Icon(Icons.add),
-                  label: const Text('Create Package'),
+    final order = shipment.order;
+    return LayoutBuilder(
+      builder: (context, bounds) {
+        final wide = bounds.maxWidth >= 980;
+        final details = _deliveryPanel(wide);
+        final list = _packages(packages, loaded);
+        return AbsorbPointer(
+          absorbing: _busy,
+          child: Padding(
+            padding: EdgeInsets.all(bounds.maxWidth < 500 ? 12 : 20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 16,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: 4,
+                        children: [
+                          Wrap(
+                            spacing: 12,
+                            runSpacing: 6,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              Text(
+                                shipment.shipmentNo,
+                                style: Theme.of(context).textTheme.headlineSmall
+                                    ?.copyWith(
+                                      fontWeight: FontWeight.bold,
+                                      color: AppColors.primaryNavy,
+                                    ),
+                              ),
+                              _badge(shipment.status.label),
+                            ],
+                          ),
+                          Text(
+                            [
+                              order.customer.name,
+                              ?order.orderCode,
+                              ?order.project?.name,
+                            ].join('  ·  '),
+                            style: const TextStyle(
+                              color: AppColors.textSecondary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: vm.fetchShipmentDetail,
+                      tooltip: 'Refresh',
+                      icon: const Icon(Icons.refresh),
+                    ),
+                    if (_pending)
+                      PopupMenuButton<WorkflowAction>(
+                        tooltip: 'Shipment options',
+                        onSelected: (action) => _perform(action),
+                        itemBuilder: (_) => [
+                          const PopupMenuItem(
+                            value: WorkflowAction.cancel,
+                            child: Text(
+                              'Cancel Shipment',
+                              style: TextStyle(color: AppColors.errorColor),
+                            ),
+                          ),
+                        ],
+                      ),
+                  ],
                 ),
-                OutlinedButton(
-                  onPressed: _assign,
-                  child: const Text('Assign Existing'),
-                ),
+                if (_busy) const LinearProgressIndicator(minHeight: 2),
+                if (shipment.status != ShipmentStatus.cancelled &&
+                    shipment.status != ShipmentStatus.unknown)
+                  _panel(
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: 14,
+                      children: [
+                        _tracker(shipment.status),
+                        if (next != null) ...[
+                          const Divider(
+                            height: 1,
+                            color: AppColors.borderColor,
+                          ),
+                          _adaptiveRow(
+                            Row(
+                              children: [
+                                Icon(
+                                  _pending && blocker != null
+                                      ? Icons.info_outline
+                                      : Icons.check_circle_outline,
+                                  size: 18,
+                                  color: _pending && blocker != null
+                                      ? AppColors.textSecondary
+                                      : AppColors.accentTeal,
+                                ),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(switch (shipment.status) {
+                                    ShipmentStatus.pending =>
+                                      blocker ??
+                                          'All $loaded packages loaded. Ready to dispatch.',
+                                    ShipmentStatus.dispatched =>
+                                      'Confirm when the vehicle is on its way.',
+                                    _ => 'Confirm delivery after the customer receives the order.',
+                                  }),
+                                ),
+                              ],
+                            ),
+                            FilledButton(
+                              onPressed: _pending && blocker != null
+                                  ? null
+                                  : () => _perform(next),
+                              child: Text(next.label),
+                            ),
+                            540,
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                if (wide)
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(child: list),
+                      const SizedBox(width: 16),
+                      SizedBox(width: 300, child: details),
+                    ],
+                  )
+                else ...[
+                  details,
+                  list,
+                ],
               ],
-              IconButton(
-                onPressed: _viewModel.fetchShipmentDetail,
-                tooltip: 'Refresh',
-                icon: const Icon(Icons.refresh),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _panel(Widget child) => BorderedPanel(
+    margin: EdgeInsets.zero,
+    child: Material(
+      type: MaterialType.transparency,
+      child: Padding(padding: const EdgeInsets.all(16), child: child),
+    ),
+  );
+
+  Widget _adaptiveRow(Widget left, Widget right, double threshold) =>
+      LayoutBuilder(
+        builder: (context, size) =>
+            size.maxWidth <
+                threshold * MediaQuery.textScalerOf(context).scale(1)
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 10,
+                children: [left, right],
+              )
+            : Row(
+                children: [
+                  Expanded(child: left),
+                  const SizedBox(width: 12),
+                  right,
+                ],
               ),
-            ],
-          ),
-          Text(
-            "${count('PACKING')} packing   •   ${count('PACKED')} packed   •   $loaded of ${packages.length} loaded",
-          ),
-          LinearProgressIndicator(
-            value: _busy
-                ? null
-                : packages.isEmpty
-                ? 0
-                : loaded / packages.length,
-          ),
-          for (final pkg in packages) _packageCard(pkg),
-          if (_pending && blocker != null) Text(blocker),
-          Wrap(
-            alignment: WrapAlignment.end,
-            spacing: 12,
-            runSpacing: 8,
-            children: [
-              if (_pending)
-                TextButton(
-                  onPressed: () => _perform(WorkflowAction.cancel),
-                  child: const Text('Cancel Shipment'),
+      );
+
+  Widget _tracker(ShipmentStatus status) {
+    const stages = [
+      ShipmentStatus.pending,
+      ShipmentStatus.dispatched,
+      ShipmentStatus.inTransit,
+      ShipmentStatus.delivered,
+    ];
+    final current = stages.indexOf(status);
+    return LayoutBuilder(
+      builder: (context, size) {
+        final small =
+            size.maxWidth < 430 * MediaQuery.textScalerOf(context).scale(1);
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final (i, stage) in stages.indexed)
+              Expanded(
+                child: Column(
+                  spacing: 6,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Divider(
+                            thickness: 2,
+                            color: i == 0
+                                ? Colors.transparent
+                                : i <= current
+                                ? AppColors.accentTeal
+                                : AppColors.borderColor,
+                          ),
+                        ),
+                        CircleAvatar(
+                          radius: 13,
+                          backgroundColor: i < current || current == 3
+                              ? AppColors.accentTeal
+                              : i == current
+                              ? AppColors.primaryColor
+                              : AppColors.lightNeutral,
+                          child: i < current || current == 3
+                              ? const Icon(
+                                  Icons.check,
+                                  size: 16,
+                                  color: Colors.white,
+                                )
+                              : Text(
+                                  '${i + 1}',
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: i == current
+                                        ? Colors.white
+                                        : AppColors.textSecondary,
+                                  ),
+                                ),
+                        ),
+                        Expanded(
+                          child: Divider(
+                            thickness: 2,
+                            color: i == 3
+                                ? Colors.transparent
+                                : i < current
+                                ? AppColors.accentTeal
+                                : AppColors.borderColor,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Text(
+                      small
+                          ? const ['Pending', 'Sent', 'Transit', 'Delivered'][i]
+                          : stage.label,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: small ? 11 : 13,
+                        fontWeight: i == current
+                            ? FontWeight.bold
+                            : FontWeight.normal,
+                        color: i == current
+                            ? AppColors.primaryNavy
+                            : AppColors.textSecondary,
+                      ),
+                    ),
+                  ],
                 ),
-              if (next != null)
-                FilledButton(
-                  onPressed: _pending && blocker != null
-                      ? null
-                      : () => _perform(next),
-                  child: Text(next.label),
-                ),
-            ],
+              ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _deliveryPanel(bool wide) {
+    final s = _viewModel.shipment!;
+    final heading = Text(
+      'Delivery details',
+      style: Theme.of(context).textTheme.titleMedium,
+    );
+    final body = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 14,
+      children: [
+        _field(
+          Icons.location_on_outlined,
+          'Delivery address',
+          _deliveryAddressLabel,
+        ),
+        _field(Icons.person_outline, 'Driver', s.driver?.name ?? 'Unassigned'),
+        if (s.driver != null) ...[
+          _field(Icons.phone_outlined, 'Phone', s.driver!.phone),
+          _field(
+            Icons.local_shipping_outlined,
+            'Vehicle',
+            s.driver!.vehicleNumber,
           ),
+        ],
+        if (s.deliveryInstructions?.trim().isNotEmpty == true)
+          _field(Icons.notes, 'Instructions', s.deliveryInstructions!),
+        if (s.dispatchDate != null)
+          _field(Icons.schedule, 'Dispatched', s.dispatchDate!.toDdMMMyyyy()),
+        if (s.deliveryDate != null)
+          _field(
+            Icons.event_available,
+            'Delivered',
+            s.deliveryDate!.toDdMMMyyyy(),
+          ),
+      ],
+    );
+    return wide
+        ? _panel(
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 16,
+              children: [heading, body],
+            ),
+          )
+        : BorderedPanel(
+            margin: EdgeInsets.zero,
+            child: Material(
+              type: MaterialType.transparency,
+              child: ExpansionTile(
+                key: PageStorageKey(widget.shipmentId),
+                title: heading,
+                subtitle: Text(s.driver?.name ?? 'Driver unassigned'),
+                childrenPadding: const EdgeInsets.all(16),
+                children: [body],
+              ),
+            ),
+          );
+  }
+
+  Widget _field(IconData icon, String label, String value) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Icon(icon, size: 18, color: AppColors.textSecondary),
+      const SizedBox(width: 10),
+      Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 3,
+          children: [
+            Text(
+              label,
+              style: const TextStyle(
+                fontSize: 12,
+                color: AppColors.textSecondary,
+              ),
+            ),
+            SelectionArea(child: Text(value.isEmpty ? '—' : value)),
+          ],
+        ),
+      ),
+    ],
+  );
+
+  Widget _packages(List<ShipmentPackageModel> packages, int loaded) {
+    final filtered = packages.where(
+      (p) => _filter == null || p.status == _filter,
+    );
+    final total = packages.length;
+    return _panel(
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 14,
+        children: [
+          _adaptiveRow(
+            Text('Packages', style: Theme.of(context).textTheme.titleLarge),
+            _pending
+                ? Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    children: [
+                      FilledButton.icon(
+                        onPressed: () => _edit(),
+                        icon: const Icon(Icons.add, size: 18),
+                        label: const Text('Create Package'),
+                      ),
+                      TextButton(
+                        onPressed: _assign,
+                        child: const Text('Assign Existing'),
+                      ),
+                    ],
+                  )
+                : const SizedBox.shrink(),
+            520,
+          ),
+          if (total == 0)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 24),
+              child: Column(
+                spacing: 10,
+                children: [
+                  const Icon(
+                    Icons.inventory_2_outlined,
+                    size: 32,
+                    color: AppColors.textSecondary,
+                  ),
+                  Text(
+                    _pending
+                        ? 'Create a package or assign one from this order.'
+                        : 'No packages assigned.',
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
+            )
+          else ...[
+            Text(
+              '$loaded of $total loaded',
+              style: const TextStyle(fontWeight: FontWeight.w600),
+            ),
+            LinearProgressIndicator(
+              value: loaded / total,
+              color: AppColors.accentTeal,
+              backgroundColor: AppColors.lightNeutral,
+              minHeight: 6,
+              borderRadius: BorderRadius.circular(6),
+            ),
+            Wrap(
+              spacing: 6,
+              runSpacing: 4,
+              children: [
+                for (final status in [null, 'PACKING', 'PACKED', 'LOADED'])
+                  ChoiceChip(
+                    showCheckmark: false,
+                    selected: _filter == status,
+                    onSelected: (_) => setState(() => _filter = status),
+                    label: Text(
+                      '${_label(status)} (${status == null ? total : packages.where((p) => p.status == status).length})',
+                    ),
+                  ),
+              ],
+            ),
+            if (filtered.isEmpty)
+              TextButton(
+                onPressed: () => setState(() => _filter = null),
+                child: const Text('No matches · Show all packages'),
+              ),
+            for (final pkg in filtered) ...[
+              const Divider(height: 1, color: AppColors.borderColor),
+              _packageRow(pkg),
+            ],
+          ],
         ],
       ),
     );
   }
 
-  Widget _packageCard(ShipmentPackageModel pkg) {
+  String _label(String? status) => switch (status) {
+    null => 'All',
+    'PACKING' => 'Packing',
+    'PACKED' => 'Packed',
+    'LOADED' => 'Loaded',
+    _ => status,
+  };
+
+  Widget _badge(String label) {
+    final color = switch (label) {
+      'Loaded' || 'Delivered' => const Color(0xFF087360),
+      'Packing' || 'Pending' => const Color(0xFF945402),
+      'Cancelled' => AppColors.errorColor,
+      _ => AppColors.primaryColor,
+    };
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: color.withAlpha(22),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          color: color,
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    );
+  }
+
+  Widget _packageRow(ShipmentPackageModel pkg) {
     final pieces = pkg.itemsCount ?? 0, hardware = pkg.hardwareCount ?? 0;
     final empty = pieces + hardware == 0;
-    return BorderedPanel(
-      color: AppColors.surfaceColor,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
+    final draft = pkg.status == 'PACKING';
+    final next = switch (pkg.status) {
+      'PACKING' when !empty => WorkflowAction.pack,
+      'PACKED' => WorkflowAction.load,
+      _ => null,
+    };
+    return _adaptiveRow(
+      InkWell(
+        onTap: () => _details(pkg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 8,
+          spacing: 4,
           children: [
             Wrap(
-              spacing: 12,
-              runSpacing: 6,
+              spacing: 8,
+              runSpacing: 4,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                const Icon(Icons.inventory_2_outlined),
                 Text(
                   pkg.packageCode,
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
-                _packageStatus(pkg.status ?? 'Unknown'),
-                Text(
-                  empty
-                      ? 'Empty draft'
-                      : pieces > 0
-                      ? '$pieces pieces'
-                      : '$hardware hardware lines',
-                ),
+                _badge(_label(pkg.status ?? 'Unknown')),
               ],
             ),
-            Wrap(
-              spacing: 8,
-              runSpacing: 6,
-              children: [
-                TextButton(
-                  onPressed: () => _details(pkg),
-                  child: const Text('View contents'),
-                ),
-                if (_pending) ...[
-                  if (pkg.status == 'PACKING') ...[
-                    TextButton(
-                      onPressed: () => _edit(pkg),
-                      child: const Text('Edit'),
-                    ),
-                    if (empty)
-                      TextButton(
-                        onPressed: () => _perform(WorkflowAction.delete, pkg),
-                        child: const Text('Delete Draft'),
-                      )
-                    else
-                      FilledButton(
-                        onPressed: () => _perform(WorkflowAction.pack, pkg),
-                        child: const Text('Mark as Packed'),
-                      ),
-                  ],
-                  if (pkg.status == 'PACKED')
-                    FilledButton(
-                      onPressed: () => _perform(WorkflowAction.load, pkg),
-                      child: const Text('Mark as Loaded'),
-                    ),
-                  TextButton(
-                    onPressed: () => _perform(WorkflowAction.remove, pkg),
-                    child: const Text('Remove from Shipment'),
-                  ),
-                ],
-              ],
+            Text(
+              empty
+                  ? 'Empty draft'
+                  : pieces > 0
+                  ? '$pieces physical ${pieces == 1 ? "piece" : "pieces"}'
+                  : '$hardware hardware ${hardware == 1 ? "line" : "lines"}',
+              style: const TextStyle(color: AppColors.textSecondary),
             ),
           ],
         ),
       ),
+      Wrap(
+        spacing: 4,
+        runSpacing: 4,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          TextButton(
+            onPressed: () => _details(pkg),
+            child: const Text('View contents'),
+          ),
+          if (_pending) ...[
+            if (draft)
+              TextButton(
+                onPressed: () => _edit(pkg),
+                child: const Text('Edit'),
+              ),
+            if (next != null)
+              OutlinedButton(
+                onPressed: () => _perform(next, pkg),
+                child: Text(next.label),
+              ),
+            PopupMenuButton<WorkflowAction>(
+              tooltip: 'Options for ${pkg.packageCode}',
+              onSelected: (action) => _perform(action, pkg),
+              itemBuilder: (_) => [
+                const PopupMenuItem(
+                  value: WorkflowAction.remove,
+                  child: Text('Remove from Shipment'),
+                ),
+                if (empty && draft)
+                  const PopupMenuItem(
+                    value: WorkflowAction.delete,
+                    child: Text(
+                      'Delete Draft',
+                      style: TextStyle(color: AppColors.errorColor),
+                    ),
+                  ),
+              ],
+            ),
+          ],
+        ],
+      ),
+      680,
     );
   }
 
@@ -286,7 +652,10 @@ class _ShipmentDetailPageState extends BaseState<ShipmentDetailPage> {
       if (pkg != null) 'packageId': pkg.id,
     }).push<String>(context);
     if (!mounted) return;
-    if (result != null) _feedback(result);
+    if (result != null) {
+      _filter = null;
+      _feedback(result);
+    }
     await _viewModel.fetchShipmentDetail();
   }
 
@@ -448,6 +817,7 @@ class _ShipmentDetailPageState extends BaseState<ShipmentDetailPage> {
         warehouseId: warehouse,
       );
       if (mounted) {
+        _filter = null;
         _feedback(
           pkg == null ? 'Shipment updated' : '${pkg.packageCode} updated',
         );
@@ -456,89 +826,6 @@ class _ShipmentDetailPageState extends BaseState<ShipmentDetailPage> {
       if (mounted) await _viewModel.fetchShipmentDetail();
     }
   });
-  Widget _packageStatus(String status) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        color: AppColors.primaryColor.withAlpha(24),
-        borderRadius: BorderRadius.circular(AppSize.borderRadius),
-      ),
-      child: Text(
-        status.replaceAll('_', ' '),
-        style: TextStyle(fontSize: 10, color: AppColors.primaryColor),
-      ),
-    );
-  }
-
-  Widget _shipmentInfo() {
-    final shipment = _viewModel.shipment;
-    return _infoCard(
-      title: 'Shipment Information',
-      details: [
-        _detail('Shipment ID', shipment?.id),
-        _detail('Shipment No', shipment?.shipmentNo),
-        _detail('Customer', shipment?.order.customer.name),
-        _detail('Order', shipment?.order.orderCode),
-        _detail('Project Name', shipment?.order.project?.name),
-        _detail('No of Packages', '${_viewModel.shipmentPackages.length}'),
-        _detail('Status', shipment?.status.label),
-        _detail('Dispatch Date', _formatDate(shipment?.dispatchDate)),
-        _detail('Delivery Date', _formatDate(shipment?.deliveryDate)),
-      ],
-    );
-  }
-
-  Widget _deliveryInfo() {
-    final shipment = _viewModel.shipment;
-    return _infoCard(
-      title: 'Delivery Information',
-      details: [
-        _detail('Address', _deliveryAddressLabel, maxLines: 2),
-        _detail('Driver Name', shipment?.driver?.name),
-        _detail('Driver Phone', shipment?.driver?.phone),
-        _detail('Vehicle Number', shipment?.driver?.vehicleNumber),
-        _detail(
-          'Delivery Instructions',
-          shipment?.deliveryInstructions,
-          maxLines: 3,
-        ),
-      ],
-    );
-  }
-
-  Widget _infoCard({required String title, required List<Widget> details}) =>
-      BorderedPanel(
-        color: AppColors.surfaceColor,
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: AppTextStyle.labelLarge
-                    .responsive(context)
-                    .bold
-                    .copyWith(color: AppColors.textPrimary),
-              ),
-              const SizedBox(height: 12),
-              ...details,
-            ],
-          ),
-        ),
-      );
-
-  Widget _detail(String label, String? value, {int maxLines = 2}) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 6),
-    child: ItemSectionWidget(
-      label: label,
-      value: value?.trim().isNotEmpty == true ? value! : '—',
-      maxLines: maxLines,
-    ),
-  );
-
-  String _formatDate(DateTime? date) => date == null ? '—' : date.toDdMMMyyyy();
-
   String get _deliveryAddressLabel => [
     _viewModel.shipment?.deliveryAddress,
     _viewModel.shipment?.deliveryAddress2,
