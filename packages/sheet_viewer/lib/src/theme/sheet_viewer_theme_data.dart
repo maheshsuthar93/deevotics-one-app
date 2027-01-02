@@ -168,6 +168,7 @@ class SheetViewerThemeData {
   SheetViewerThemeData copyWith({
     Color? backgroundColor,
     Color? sheetColor,
+    double? sheetBorderWidth,
     Color? sheetBorderColor,
     bool? showSheetShadow,
     Color? sheetShadowColor,
@@ -193,6 +194,7 @@ class SheetViewerThemeData {
     return SheetViewerThemeData(
       backgroundColor: backgroundColor ?? this.backgroundColor,
       sheetColor: sheetColor ?? this.sheetColor,
+      sheetBorderWidth: sheetBorderWidth ?? this.sheetBorderWidth,
       sheetBorderColor: sheetBorderColor ?? this.sheetBorderColor,
       showSheetShadow: showSheetShadow ?? this.showSheetShadow,
       sheetShadowColor: sheetShadowColor ?? this.sheetShadowColor,
@@ -252,6 +254,7 @@ class SheetViewerThemeData {
           runtimeType == other.runtimeType &&
           backgroundColor == other.backgroundColor &&
           sheetColor == other.sheetColor &&
+          sheetBorderWidth == other.sheetBorderWidth &&
           sheetBorderColor == other.sheetBorderColor &&
           showSheetShadow == other.showSheetShadow &&
           sheetShadowColor == other.sheetShadowColor &&
@@ -278,6 +281,7 @@ class SheetViewerThemeData {
   int get hashCode => Object.hashAll([
     backgroundColor,
     sheetColor,
+    sheetBorderWidth,
     sheetBorderColor,
     showSheetShadow,
     sheetShadowColor,

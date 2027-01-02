@@ -614,6 +614,8 @@ class _ViewerPageState extends State<ViewerPage> {
           .toList(),
       theme: const SheetViewerThemeData(
         showLabels: true,
+        sheetBorderColor: Color(0xFF334155),
+        sheetBorderWidth: 2,
         showGrain: true,
         grainColor: Color(0x24000000),
         pieceCornerRadius: 0,

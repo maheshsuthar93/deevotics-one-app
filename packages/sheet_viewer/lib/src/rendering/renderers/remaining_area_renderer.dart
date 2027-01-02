@@ -5,7 +5,6 @@ import '../render_context.dart';
 import '../render_scene.dart';
 import '../renderer.dart';
 
-
 final class RemainingAreaRenderer implements Renderer {
   const RemainingAreaRenderer();
 
@@ -26,6 +25,7 @@ final class RemainingAreaRenderer implements Renderer {
     canvas.save();
     canvas.clipRect(rect);
 
+    canvas.drawColor(const Color(0xFFEAF2F6), BlendMode.srcOver);
     _drawHatch(canvas, rect);
 
     canvas.restore();
@@ -36,15 +36,11 @@ final class RemainingAreaRenderer implements Renderer {
     const double spacing = 18.0;
 
     final paint = Paint()
-      ..color = const Color(0x14000000)
+      ..color = const Color(0x4051768A)
       ..strokeWidth = 1
       ..style = PaintingStyle.stroke;
 
-    for (
-    double x = rect.left - rect.height;
-    x < rect.right;
-    x += spacing
-    ) {
+    for (double x = rect.left - rect.height; x < rect.right; x += spacing) {
       canvas.drawLine(
         Offset(x, rect.top),
         Offset(x + rect.height, rect.bottom),

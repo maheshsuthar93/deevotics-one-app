@@ -22,6 +22,8 @@ final class SheetRenderer implements Renderer {
 
     canvas.drawRect(rect, context.cache.paint.sheet);
 
-    canvas.drawRect(rect, context.cache.paint.sheetBorder);
+    // Keep the perimeter visible when pieces reach the edge of the sheet.
+    final border = context.cache.paint.sheetBorder;
+    canvas.drawRect(rect.inflate(border.strokeWidth / 2), border);
   }
 }

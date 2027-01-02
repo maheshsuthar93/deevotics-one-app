@@ -136,7 +136,11 @@ extension OptimizationMaterialGroupMapper on OptimizationMaterialGroupModel {
             ...sheet.remainingAreas.map((area) {
               return sheet_lib.Piece(
                 id: area.id,
-                label: 'Unused',
+                label: switch (area.status) {
+                  RemainingAreaStatus.pending => 'Unused',
+                  RemainingAreaStatus.offcut => 'Offcut',
+                  RemainingAreaStatus.scrap => 'Scrap',
+                },
                 materialId: material.id,
                 type: sheet_lib.PieceType.unused,
                 data: area,

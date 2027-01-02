@@ -3,6 +3,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sheet_viewer/sheet_viewer.dart';
 
 void main() {
+  test('sheet border width survives viewer theme overrides', () {
+    const theme = SheetViewerThemeData(sheetBorderWidth: 2);
+    final updated = theme.copyWith(showLabels: false);
+    expect(updated.sheetBorderWidth, 2);
+    expect(updated.copyWith(sheetBorderWidth: 1), isNot(updated));
+  });
+
   testWidgets('Footer excludes unused areas from the piece count', (
     tester,
   ) async {
