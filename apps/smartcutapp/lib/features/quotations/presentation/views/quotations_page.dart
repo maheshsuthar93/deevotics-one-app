@@ -442,30 +442,26 @@ class _InputState extends State<_Input> {
   }
 
   @override
-  Widget build(BuildContext context) => _labeled(
-    widget.label,
-    TextFormFieldWidget(
-      hasLabel: false,
-      controller: controller,
-      focusNode: widget.focusNode,
-      validator: widget.validator,
-      labelText: widget.label,
-      maxLines: widget.wide ? 3 : 1,
-      onTap: widget.onTap,
-      readOnly: widget.onTap != null,
-      prefixIcon: widget.onClear != null
-          ? IconButton(
-              tooltip: "Remove validity",
-              onPressed: widget.onClear,
-              icon: const Icon(Icons.close, size: 16),
-            )
-          : widget.onTap != null
-          ? const Icon(Icons.calendar_month_outlined, size: 18)
-          : null,
-      keyboardType: widget.number
-          ? const TextInputType.numberWithOptions(decimal: true)
-          : null,
-      onChanged: widget.onChanged,
-    ),
+  Widget build(BuildContext context) => TextFormFieldWidget(
+    controller: controller,
+    focusNode: widget.focusNode,
+    validator: widget.validator,
+    labelText: widget.label,
+    maxLines: widget.wide ? 3 : 1,
+    onTap: widget.onTap,
+    readOnly: widget.onTap != null,
+    prefixIcon: widget.onClear != null
+        ? IconButton(
+            tooltip: "Remove validity",
+            onPressed: widget.onClear,
+            icon: const Icon(Icons.close, size: 16),
+          )
+        : widget.onTap != null
+        ? const Icon(Icons.calendar_month_outlined, size: 18)
+        : null,
+    keyboardType: widget.number
+        ? const TextInputType.numberWithOptions(decimal: true)
+        : null,
+    onChanged: widget.onChanged,
   );
 }

@@ -43,43 +43,39 @@ mixin _Fields<T extends StatefulWidget> on State<T> {
     bool showAll = false,
   }) {
     final values = {if (optional) '': 'None', ...choices};
-    return _labeled(
-      label,
-      AutoCompleteWidget<String>(
-        hasLabel: false,
-        key: ValueKey('$key-${data[key]}'),
-        labelText: label,
-        hintText: 'Select ${label.toLowerCase()}',
-        options: values.keys.toList(),
-        filterFn: showAll ? (_, _) => true : null,
-        validator: (text) {
-          if (optional && (text ?? '').isEmpty && data[key] == null) {
-            return null;
-          }
-          if (text != values[data[key]] &&
-              !(optional && data[key] == null && text == 'None')) {
-            return 'Choose an option from the list';
-          }
+    return AutoCompleteWidget<String>(
+      key: ValueKey('$key-${data[key]}'),
+      labelText: label,
+      hintText: 'Select ${label.toLowerCase()}',
+      options: values.keys.toList(),
+      filterFn: showAll ? (_, _) => true : null,
+      validator: (text) {
+        if (optional && (text ?? '').isEmpty && data[key] == null) {
           return null;
-        },
-        initialValue: values[data[key]],
-        displayStringForOption: (v) => values[v] ?? '',
-        onChanged: (text) {
-          if (optional && text.isEmpty) {
-            data.remove(key);
-            update();
-          }
-        },
-        onSelected: (v) {
-          if (data[key] == v) return;
-          if (v.isEmpty) {
-            data.remove(key);
-          } else {
-            data[key] = v;
-          }
+        }
+        if (text != values[data[key]] &&
+            !(optional && data[key] == null && text == 'None')) {
+          return 'Choose an option from the list';
+        }
+        return null;
+      },
+      initialValue: values[data[key]],
+      displayStringForOption: (v) => values[v] ?? '',
+      onChanged: (text) {
+        if (optional && text.isEmpty) {
+          data.remove(key);
           update();
-        },
-      ),
+        }
+      },
+      onSelected: (v) {
+        if (data[key] == v) return;
+        if (v.isEmpty) {
+          data.remove(key);
+        } else {
+          data[key] = v;
+        }
+        update();
+      },
     );
   }
 
@@ -921,14 +917,6 @@ String _beforeTax(Json? line) {
     '${net.substring(0, net.length - 2)}.${net.substring(net.length - 2)}',
   );
 }
-
-Widget _labeled(String label, Widget child) => Semantics(
-  label: label,
-  child: _stack([
-    ExcludeSemantics(child: Text(label, style: AppTextStyle.labelSmall.bold)),
-    child,
-  ], gap: 4),
-);
 
 class _ItemButton extends StatelessWidget {
   const _ItemButton({required this.label, required this.onPressed, this.width});

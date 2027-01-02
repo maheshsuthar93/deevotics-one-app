@@ -2,6 +2,10 @@ import 'package:deevotics_one/core/core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+/// Shared form field used across Deevotics One.
+///
+/// Prefix icons are optional. Pass [prefixIcon] for fields where an icon
+/// helps identify the action, such as search, date selection or email.
 class TextFormFieldWidget extends StatefulWidget {
   const TextFormFieldWidget({
     super.key,
@@ -23,6 +27,11 @@ class TextFormFieldWidget extends StatefulWidget {
     this.validator,
     this.obscureText = false,
     this.autovalidateMode,
+    this.enabled = true,
+    this.suffixIcon,
+    this.textInputAction,
+    this.helperText,
+    this.useAutomaticInputRules = true,
   });
 
   final String? labelText;
@@ -44,11 +53,30 @@ class TextFormFieldWidget extends StatefulWidget {
   final bool obscureText;
   final AutovalidateMode? autovalidateMode;
 
+  final bool enabled;
+  final Widget? suffixIcon;
+  final TextInputAction? textInputAction;
+  final String? helperText;
+
+  /// Retains the existing phone/postal code input rules by default.
+  ///
+  /// Set to false when using explicit formatters and length limits, or
+  /// when supporting international phone numbers and postal codes.
+  final bool useAutomaticInputRules;
+
   @override
   State<TextFormFieldWidget> createState() => _TextFormFieldWidgetState();
 }
 
 class _TextFormFieldWidgetState extends State<TextFormFieldWidget> {
+  // Local color tokens so this file can be used without changing AppColors.
+  // Move these to the shared theme when standardizing other form widgets.
+  static const _inputBorderColor = Color(0xFFCBD5E1);
+  static const _inputBackgroundColor = Color(0xFFFFFFFF);
+  static const _inputDisabledColor = Color(0xFFF1F5F9);
+  static const _inputIconColor = Color(0xFF64748B);
+  static const _inputHintColor = Color(0xFF64748B);
+
   late bool _obscureText;
 
   @override
@@ -58,154 +86,208 @@ class _TextFormFieldWidgetState extends State<TextFormFieldWidget> {
   }
 
   @override
+  void didUpdateWidget(covariant TextFormFieldWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    if (oldWidget.obscureText != widget.obscureText) {
+      _obscureText = widget.obscureText;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final fieldText = '${widget.labelText ?? ''} ${widget.hintText ?? ''}'
         .toLowerCase();
-    final autoMaxLength = widget.maxLength ?? _autoMaxLength(fieldText);
-    final autoInputFormatters = _autoInputFormatters(
-      fieldText,
-      widget.inputFormatters,
+    final maxLength = widget.maxLength ??
+        (widget.useAutomaticInputRules ? _autoMaxLength(fieldText) : null);
+    final inputFormatters = widget.useAutomaticInputRules
+        ? _autoInputFormatters(fieldText, widget.inputFormatters)
+        : widget.inputFormatters;
+
+    final label = widget.labelText?.trim();
+    final showLabel = widget.hasLabel && label != null && label.isNotEmpty;
+    final maxLines = widget.obscureText ? 1 : widget.maxLines;
+    final labelStyle = AppTextStyle.labelSmall
+        .responsive(context)
+        .medium
+        .copyWith(
+          color: widget.enabled
+              ? AppColors.textPrimary
+              : AppColors.textMuted,
+        );
+
+    final field = TextFormField(
+      enabled: widget.enabled,
+      readOnly: widget.readOnly,
+      controller: widget.controller,
+      focusNode: widget.focusNode,
+      style: _textStyle(context),
+      maxLines: maxLines,
+      obscureText: _obscureText,
+      keyboardType: widget.keyboardType,
+      textInputAction: widget.textInputAction,
+      inputFormatters: inputFormatters,
+      maxLength: maxLength,
+      validator: widget.validator,
+      autovalidateMode: widget.autovalidateMode,
+      onTap: widget.onTap,
+      onChanged: widget.onChanged,
+      onFieldSubmitted: widget.onFieldSubmitted,
+      decoration: InputDecoration(
+        constraints: maxLines > 1
+            ? null
+            : const BoxConstraints(minHeight: AppSize.inputHeight),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 12,
+          vertical: 12,
+        ),
+        counterText: '',
+        filled: true,
+        fillColor: widget.enabled
+            ? _inputBackgroundColor
+            : _inputDisabledColor,
+        border: _inputBorder(_inputBorderColor),
+        enabledBorder: _inputBorder(_inputBorderColor),
+        focusedBorder: _inputBorder(
+          AppColors.primaryColor,
+          width: 1.5,
+        ),
+        errorBorder: _inputBorder(AppColors.errorColor),
+        focusedErrorBorder: _inputBorder(
+          AppColors.errorColor,
+          width: 1.5,
+        ),
+        disabledBorder: _inputBorder(_inputBorderColor),
+        hintText: widget.hintText,
+        hintStyle: _hintTextStyle(context),
+        helperText: widget.helperText,
+        helperMaxLines: 3,
+        helperStyle: AppTextStyle.labelSmall
+            .responsive(context)
+            .regular
+            .copyWith(color: AppColors.textMuted),
+        errorMaxLines: 3,
+        errorStyle: AppTextStyle.labelSmall
+            .responsive(context)
+            .regular
+            .copyWith(color: AppColors.errorColor),
+        prefixIcon: widget.prefixIcon,
+        prefixIconConstraints: const BoxConstraints(
+          minWidth: 40,
+          minHeight: AppSize.inputHeight,
+        ),
+        prefixIconColor: _resolveIconColor(),
+        suffixIconColor: _resolveIconColor(),
+        suffixIcon: widget.obscureText
+            ? IconButton(
+                tooltip: _obscureText ? 'Show password' : 'Hide password',
+                icon: Icon(
+                  _obscureText
+                      ? Icons.visibility_outlined
+                      : Icons.visibility_off_outlined,
+                  size: 20,
+                ),
+                onPressed: widget.enabled
+                    ? () => setState(() => _obscureText = !_obscureText)
+                    : null,
+              )
+            : widget.suffixIcon,
+      ),
     );
 
     return Column(
+      mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // add required asterisk to label if text filed is required
-        if (widget.hasLabel)
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Text(
-                widget.labelText ?? '',
-                style: AppTextStyle.labelSmall.responsive(context).bold,
-              ),
-              if (widget.isRequired)
-                Text(
-                  ' *',
-                  style: AppTextStyle.labelSmall
-                      .responsive(context)
-                      .bold
-                      .copyWith(color: Colors.red),
-                ),
-            ],
-          ),
-        if (widget.hasLabel) const SizedBox(height: 4),
-        TextFormField(
-          style: _textStyle(context),
-          maxLines: widget.maxLines,
-          obscureText: _obscureText,
-          keyboardType: widget.keyboardType,
-          inputFormatters: autoInputFormatters,
-          controller: widget.controller,
-          focusNode: widget.focusNode,
-          onTap: widget.onTap,
-          readOnly: widget.readOnly,
-          maxLength: autoMaxLength,
-          validator: widget.validator,
-          autovalidateMode: widget.autovalidateMode,
-          onChanged: widget.onChanged,
-          onFieldSubmitted: widget.onFieldSubmitted,
-          decoration: InputDecoration(
-            constraints: widget.maxLines > 1
-                ? null
-                : const BoxConstraints(minHeight: AppSize.inputHeight),
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 12,
-              vertical: 6,
-            ),
-            counterText: '',
-            filled: true,
-            // 2. Set your custom background color
-            fillColor: Colors.white,
-            errorStyle: AppTextStyle.labelSmall
-                .responsive(context)
-                .regular
-                .copyWith(color: AppColors.errorColor),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(AppSize.borderRadius),
-              borderSide: BorderSide(color: AppColors.secondaryColor, width: 1),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(AppSize.borderRadius),
-              borderSide: BorderSide(color: AppColors.secondaryColor, width: 1),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(AppSize.borderRadius),
-              borderSide: BorderSide(color: AppColors.primaryColor, width: 1),
-            ),
-            errorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(AppSize.borderRadius),
-              borderSide: BorderSide(color: AppColors.errorColor, width: 1),
-            ),
-            focusedErrorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(AppSize.borderRadius),
-              borderSide: BorderSide(color: AppColors.errorColor, width: 1),
-            ),
-            disabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(AppSize.borderRadius),
-              borderSide: BorderSide(color: AppColors.secondaryColor, width: 1),
-            ),
-            // labelText: widget.labelText,
-            labelStyle: TextStyle(color: AppColors.secondaryColor),
-            hintText: widget.hintText,
-            hintStyle: _hintTextStyle(context),
-            prefixIcon:
-                widget.prefixIcon ?? Icon(_prefixIconForField(), size: 18),
-            prefixIconConstraints: const BoxConstraints(
-              minWidth: 36,
-              minHeight: AppSize.inputHeight,
-            ),
-            suffixIcon: widget.obscureText
-                ? IconButton(
-                    tooltip: _obscureText ? 'Show password' : 'Hide password',
-                    icon: Icon(
-                      _obscureText ? Icons.visibility : Icons.visibility_off,
+        if (showLabel) ...[
+          ExcludeSemantics(
+            child: Text.rich(
+              TextSpan(
+                text: label,
+                style: labelStyle,
+                children: [
+                  if (widget.isRequired)
+                    TextSpan(
+                      text: ' *',
+                      style: labelStyle.copyWith(
+                        color: AppColors.errorColor,
+                      ),
                     ),
-                    onPressed: () =>
-                        setState(() => _obscureText = !_obscureText),
-                  )
-                : null,
-            prefixIconColor: WidgetStateColor.resolveWith((states) {
-              if (states.contains(WidgetState.focused)) {
-                return AppColors.primaryColor;
-              }
-
-              if (states.contains(WidgetState.error)) {
-                return const Color(0xFFDC2626); // Error red
-              }
-
-              return const Color(0xFF64748B); // Default slate blue
-            }),
+                ],
+              ),
+            ),
           ),
-        ),
+          const SizedBox(height: 6),
+        ],
+        if (label != null && label.isNotEmpty)
+          Semantics(
+            label: widget.isRequired ? '$label, required' : label,
+            child: field,
+          )
+        else
+          field,
       ],
     );
+  }
+
+  OutlineInputBorder _inputBorder(Color color, {double width = 1}) {
+    return OutlineInputBorder(
+      borderRadius: BorderRadius.circular(AppSize.borderRadius),
+      borderSide: BorderSide(color: color, width: width),
+    );
+  }
+
+  WidgetStateColor _resolveIconColor() {
+    return WidgetStateColor.resolveWith((states) {
+      if (states.contains(WidgetState.disabled)) {
+        return AppColors.textMuted;
+      }
+
+      if (states.contains(WidgetState.error)) {
+        return AppColors.errorColor;
+      }
+
+      if (states.contains(WidgetState.focused)) {
+        return AppColors.primaryColor;
+      }
+
+      return _inputIconColor;
+    });
   }
 
   TextStyle _hintTextStyle(BuildContext context) {
     return AppTextStyle.bodyXSmall
         .responsive(context)
         .regular
-        .copyWith(color: AppColors.textMuted);
+        .copyWith(color: _inputHintColor);
   }
 
   TextStyle _textStyle(BuildContext context) {
     return AppTextStyle.bodyXSmall
         .responsive(context)
         .medium
-        .copyWith(color: AppColors.textPrimary);
+        .copyWith(
+          color: widget.enabled
+              ? AppColors.textPrimary
+              : AppColors.textMuted,
+        );
+  }
+
+  // Keep existing rules to avoid breaking current Indian-local forms.
+  bool _isPostalField(String fieldText) {
+    return fieldText.contains('pincode') ||
+        fieldText.contains('postal') ||
+        fieldText.contains('zip code') ||
+        fieldText.contains('zip');
+  }
+
+  bool _isPhoneField(String fieldText) {
+    return fieldText.contains('phone') || fieldText.contains('mobile');
   }
 
   int? _autoMaxLength(String fieldText) {
-    if (fieldText.contains('pincode') ||
-        fieldText.contains('postal') ||
-        fieldText.contains('zip code') ||
-        fieldText.contains('zip')) {
-      return 6;
-    }
-    if (fieldText.contains('phone') || fieldText.contains('mobile')) {
-      return 10;
-    }
+    if (_isPostalField(fieldText)) return 6;
+    if (_isPhoneField(fieldText)) return 10;
     return null;
   }
 
@@ -213,81 +295,10 @@ class _TextFormFieldWidgetState extends State<TextFormFieldWidget> {
     String fieldText,
     List<TextInputFormatter>? customFormatters,
   ) {
-    final formatters = <TextInputFormatter>[];
-    final isDigitOnlyField =
-        fieldText.contains('phone') ||
-        fieldText.contains('mobile') ||
-        fieldText.contains('pincode') ||
-        fieldText.contains('postal') ||
-        fieldText.contains('zip code') ||
-        fieldText.contains('zip');
-
-    if (isDigitOnlyField) {
-      formatters.add(FilteringTextInputFormatter.digitsOnly);
-    }
-    if (customFormatters != null) {
-      formatters.addAll(customFormatters);
-    }
-    return formatters;
-  }
-
-  IconData _prefixIconForField() {
-    final text = '${widget.labelText ?? ''} ${widget.hintText ?? ''}'
-        .toLowerCase();
-
-    if (text.contains('search')) return Icons.search_rounded;
-    if (text.contains('password')) return Icons.lock_outline_rounded;
-    if (text.contains('email')) return Icons.email_outlined;
-    if (text.contains('phone') || text.contains('mobile')) {
-      return Icons.phone_outlined;
-    }
-    if (text.contains('address')) return Icons.location_on_outlined;
-    if (text.contains('city') || text.contains('state')) {
-      return Icons.location_city_outlined;
-    }
-    if (text.contains('postal') ||
-        text.contains('pincode') ||
-        text.contains('zip')) {
-      return Icons.markunread_mailbox_outlined;
-    }
-    if (text.contains('date')) return Icons.calendar_today_outlined;
-    if (text.contains('quantity') || text.contains('stock')) {
-      return Icons.numbers_rounded;
-    }
-    if (text.contains('width') ||
-        text.contains('height') ||
-        text.contains('depth') ||
-        text.contains('thickness') ||
-        text.contains('kerf') ||
-        text.contains('(mm)')) {
-      return Icons.straighten_rounded;
-    }
-    if (text.contains('status')) return Icons.flag_outlined;
-    if (text.contains('note') ||
-        text.contains('description') ||
-        text.contains('remark') ||
-        text.contains('specification')) {
-      return Icons.notes_outlined;
-    }
-    if (text.contains('code') ||
-        text.contains('number') ||
-        text.contains('reference')) {
-      return Icons.tag_rounded;
-    }
-    if (text.contains('unit')) return Icons.square_foot_outlined;
-    if (text.contains('type') || text.contains('category')) {
-      return Icons.category_outlined;
-    }
-    if (text.contains('person') || text.contains('contact')) {
-      return Icons.person_outline_rounded;
-    }
-    if (text.contains('name')) return Icons.inventory_2_outlined;
-    if (text.contains('brand')) return Icons.sell_outlined;
-    if (text.contains('finish')) return Icons.palette_outlined;
-    if (text.contains('ip address') || text.contains('printer')) {
-      return Icons.print_outlined;
-    }
-    if (text.contains('port')) return Icons.settings_ethernet_rounded;
-    return Icons.edit_outlined;
+    return [
+      if (_isPhoneField(fieldText) || _isPostalField(fieldText))
+        FilteringTextInputFormatter.digitsOnly,
+      ...?customFormatters,
+    ];
   }
 }
