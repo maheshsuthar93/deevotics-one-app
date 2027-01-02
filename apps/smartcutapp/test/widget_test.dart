@@ -6,9 +6,12 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void expectLoginTypography(WidgetTester tester, String heading) {
-  for (final label in [heading, 'Email Address', 'Password', 'Login']) {
+  for (final label in [heading, 'Email Address *', 'Password *', 'Login']) {
+    final finder = find.text(label);
+    expect(finder, findsOneWidget);
+    final text = tester.widget<Text>(finder);
     expect(
-      tester.widget<Text>(find.text(label)).style?.fontFamily,
+      (text.textSpan?.style ?? text.style)?.fontFamily,
       'Inter',
       reason: label,
     );

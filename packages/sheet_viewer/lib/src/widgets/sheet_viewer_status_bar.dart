@@ -77,32 +77,29 @@ class SheetViewerStatusBar extends StatelessWidget {
   }
 
   Widget _buildTablet(ThemeData theme) {
-    return SizedBox(
-      height: 100,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                _sheetChip(),
-                const SizedBox(width: 8),
-                _pieceChip(),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              _sheetChip(),
+              const SizedBox(width: 8),
+              _pieceChip(),
 
-                const Spacer(),
+              const Spacer(),
 
-                Text(
-                  'Used ${(controller.utilization * 100).toStringAsFixed(1)}%',
-                  style: theme.textTheme.labelLarge,
-                ),
-              ],
-            ),
-            const Spacer(),
-
-            _statusLegend(),
-          ],
-        ),
+              Text(
+                'Used ${(controller.utilization * 100).toStringAsFixed(1)}%',
+                style: theme.textTheme.labelLarge,
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          _statusLegend(),
+        ],
       ),
     );
   }

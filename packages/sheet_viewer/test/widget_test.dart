@@ -1,30 +1,29 @@
-// // This is a basic Flutter widget test.
-// //
-// // To perform an interactions with a widget in your test, use the WidgetTester
-// // utility in the flutter_test package. For example, you can send tap and scroll
-// // gestures. You can also use WidgetTester to find child widgets in the widget
-// // tree, read text, and verify that the values of widget properties are correct.
-//
-// import 'package:flutter/material.dart';
-// import 'package:flutter_test/flutter_test.dart';
-//
-// import '../example/lib/main.dart';
-//
-// void main() {
-//   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-//     // Build our app and trigger a frame.
-//     await tester.pumpWidget(const MyApp());
-//
-//     // Verify that our counter starts at 0.
-//     expect(find.text('0'), findsOneWidget);
-//     expect(find.text('1'), findsNothing);
-//
-//     // Tap the '+' icon and trigger a frame.
-//     await tester.tap(find.byIcon(Icons.add));
-//     await tester.pump();
-//
-//     // Verify that our counter has incremented.
-//     expect(find.text('0'), findsNothing);
-//     expect(find.text('1'), findsOneWidget);
-//   });
-// }
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:sheet_viewer/sheet_viewer.dart';
+
+void main() {
+  testWidgets('Toolbar navigation changes the active sheet', (tester) async {
+    final controller = SheetViewerController(
+      layout: SheetLayout(
+        sheets: [
+          for (final id in ['A', 'B'])
+            Sheet(id: id, name: id, width: 1200, height: 600, pieces: const []),
+        ],
+      ),
+    );
+    addTearDown(controller.dispose);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: SheetViewer(controller: controller)),
+      ),
+    );
+    expect(controller.currentSheet.id, 'A');
+    await tester.tap(find.byTooltip('Next Sheet'));
+    await tester.pumpAndSettle();
+    expect(controller.currentSheet.id, 'B');
+    await tester.tap(find.byTooltip('Previous Sheet'));
+    await tester.pumpAndSettle();
+    expect(controller.currentSheet.id, 'A');
+  });
+}
