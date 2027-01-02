@@ -15,28 +15,33 @@ final class RemainingAreaRenderer implements Renderer {
         continue;
       }
 
-      _drawUnusedArea(canvas, piece.bounds.rect, context);
+      _drawUnusedArea(canvas, piece.bounds.rect, context, piece.piece);
     }
   }
 
-  void _drawUnusedArea(Canvas canvas, Rect rect, RenderContext context) {
+  void _drawUnusedArea(
+    Canvas canvas,
+    Rect rect,
+    RenderContext context,
+    Piece piece,
+  ) {
     if (rect.isEmpty) return;
 
     canvas.save();
     canvas.clipRect(rect);
 
-    canvas.drawColor(const Color(0xFFEAF2F6), BlendMode.srcOver);
-    _drawHatch(canvas, rect);
+    canvas.drawColor(piece.unusedAreaStyle.fill, BlendMode.srcOver);
+    _drawHatch(canvas, rect, piece.unusedAreaStyle.hatch);
 
     canvas.restore();
     canvas.drawRect(rect, context.cache.paint.pieceBorder);
   }
 
-  void _drawHatch(Canvas canvas, Rect rect) {
+  void _drawHatch(Canvas canvas, Rect rect, Color color) {
     const double spacing = 18.0;
 
     final paint = Paint()
-      ..color = const Color(0x4051768A)
+      ..color = color.withAlpha(64)
       ..strokeWidth = 1
       ..style = PaintingStyle.stroke;
 

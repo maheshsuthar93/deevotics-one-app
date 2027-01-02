@@ -31,6 +31,7 @@ abstract class Optimization with _$Optimization {
   const factory Optimization({
     required String id,
     required String optimizationNo,
+    double? kerf,
     required String orderId,
     required String status,
   }) = _Optimization;

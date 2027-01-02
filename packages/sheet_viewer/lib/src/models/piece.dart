@@ -1,3 +1,5 @@
+import 'dart:ui' show Color;
+
 import 'package:flutter/foundation.dart';
 import 'package:sheet_viewer/src/enums/enums.dart';
 
@@ -15,6 +17,10 @@ class Piece {
     this.rotation = PieceRotation.none,
     this.grainDirection = GrainDirection.none,
     this.edgeBands = const <EdgeSide>{},
+    this.unusedAreaStyle = const (
+      fill: Color(0xFFEAF2F6),
+      hatch: Color(0xFF51768A),
+    ),
     this.data,
     this.partNo,
     this.materialName,
@@ -51,6 +57,7 @@ class Piece {
 
   final Object? data;
   final PieceType type;
+  final ({Color fill, Color hatch}) unusedAreaStyle;
 
   bool hasEdgeBand(EdgeSide side) => edgeBands.contains(side);
 
@@ -65,6 +72,7 @@ class Piece {
     PieceRotation? rotation,
     GrainDirection? grainDirection,
     Set<EdgeSide>? edgeBands,
+    ({Color fill, Color hatch})? unusedAreaStyle,
     Object? data = _sentinel,
   }) {
     return Piece(
@@ -77,6 +85,7 @@ class Piece {
       grainDirection: grainDirection ?? this.grainDirection,
       edgeBands: edgeBands ?? this.edgeBands,
       data: identical(data, _sentinel) ? this.data : data,
+      unusedAreaStyle: unusedAreaStyle ?? this.unusedAreaStyle,
       type: type,
     );
   }
@@ -94,6 +103,7 @@ class Piece {
           grainDirection == other.grainDirection &&
           setEquals(edgeBands, other.edgeBands) &&
           data == other.data &&
+          unusedAreaStyle == other.unusedAreaStyle &&
           type == other.type;
 
   @override
@@ -107,6 +117,7 @@ class Piece {
     grainDirection,
     Object.hashAll(edgeBands),
     data,
+    unusedAreaStyle,
     type,
   );
 }

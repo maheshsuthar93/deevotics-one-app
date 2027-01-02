@@ -10,6 +10,7 @@ final class Sheet {
     required this.width,
     required this.height,
     this.pieces = const <Piece>[],
+    this.kerf,
     this.data,
   });
 
@@ -28,6 +29,9 @@ final class Sheet {
 
   /// Sheet height (mm).
   final double height;
+
+  /// Saw blade width in millimetres. Null for layouts without cut data.
+  final double? kerf;
 
   /// Pieces placed on this sheet.
   final List<Piece> pieces;
@@ -50,6 +54,7 @@ final class Sheet {
     String? name,
     double? width,
     double? height,
+    double? kerf,
     List<Piece>? pieces,
     Object? data = _sentinel,
   }) {
@@ -58,6 +63,7 @@ final class Sheet {
       name: name ?? this.name,
       width: width ?? this.width,
       height: height ?? this.height,
+      kerf: kerf ?? this.kerf,
       pieces: pieces ?? this.pieces,
       data: identical(data, _sentinel) ? this.data : data,
     );
@@ -66,23 +72,18 @@ final class Sheet {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-          other is Sheet &&
-              id == other.id &&
-              name == other.name &&
-              width == other.width &&
-              height == other.height &&
-              listEquals(pieces, other.pieces) &&
-              data == other.data;
+      other is Sheet &&
+          id == other.id &&
+          name == other.name &&
+          width == other.width &&
+          height == other.height &&
+          kerf == other.kerf &&
+          listEquals(pieces, other.pieces) &&
+          data == other.data;
 
   @override
-  int get hashCode => Object.hash(
-    id,
-    name,
-    width,
-    height,
-    Object.hashAll(pieces),
-    data,
-  );
+  int get hashCode =>
+      Object.hash(id, name, width, height, kerf, Object.hashAll(pieces), data);
 }
 
 const _sentinel = Object();

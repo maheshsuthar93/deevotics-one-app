@@ -87,6 +87,7 @@ extension OptimizationMaterialGroupMapper on OptimizationMaterialGroupModel {
           id: sheet.id,
           name: '$displayWidth x $displayHeight',
           width: displayWidth,
+          kerf: optimization.kerf,
           height: displayHeight,
 
           pieces: [
@@ -98,6 +99,7 @@ extension OptimizationMaterialGroupMapper on OptimizationMaterialGroupModel {
 
               return sheet_lib.Piece(
                 id: piece.id,
+                partNo: piece.pieceCode,
                 label: piece.part?.name ?? '',
                 materialId: material.id,
                 type: sheet_lib.PieceType.normal,
@@ -136,11 +138,8 @@ extension OptimizationMaterialGroupMapper on OptimizationMaterialGroupModel {
             ...sheet.remainingAreas.map((area) {
               return sheet_lib.Piece(
                 id: area.id,
-                label: switch (area.status) {
-                  RemainingAreaStatus.pending => 'Unused',
-                  RemainingAreaStatus.offcut => 'Offcut',
-                  RemainingAreaStatus.scrap => 'Scrap',
-                },
+                label: area.status.viewerLabel,
+                unusedAreaStyle: area.status.viewerStyle,
                 materialId: material.id,
                 type: sheet_lib.PieceType.unused,
                 data: area,
@@ -232,4 +231,27 @@ extension SheetUsage on OptimizationSheetModel {
     );
     return (usedArea / (width * height) * 100).clamp(0.0, 100.0);
   }
+}
+
+extension RemainingAreaAppearance on RemainingAreaStatus {
+  String get viewerLabel => switch (this) {
+    RemainingAreaStatus.pending => 'Unused',
+    RemainingAreaStatus.offcut => 'Offcut',
+    RemainingAreaStatus.scrap => 'Scrap',
+  };
+
+  ({Color fill, Color hatch}) get viewerStyle => switch (this) {
+    RemainingAreaStatus.pending => const (
+      fill: Color(0xFFEAF2F6),
+      hatch: Color(0xFF51768A),
+    ),
+    RemainingAreaStatus.offcut => const (
+      fill: Color(0xFFD1FAE5),
+      hatch: Color(0xFF047857),
+    ),
+    RemainingAreaStatus.scrap => const (
+      fill: Color(0xFFFEE2E2),
+      hatch: Color(0xFFB91C1C),
+    ),
+  };
 }

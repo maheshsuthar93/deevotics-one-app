@@ -1,4 +1,5 @@
 import '../../../sheet_viewer.dart';
+
 import 'package:characters/characters.dart';
 
 final class PieceInfoLayout {
@@ -14,6 +15,8 @@ final class PieceInfoLayout {
     required Piece piece,
     required double width,
     required double height,
+    bool showLabels = true,
+    bool showDimensions = true,
   }) {
     final shortest = width < height ? width : height;
 
@@ -22,24 +25,13 @@ final class PieceInfoLayout {
       return const PieceInfoLayout(lines: []);
     }
 
-    // Very small
-    if (shortest < 40) {
-      return PieceInfoLayout(lines: [piece.label.characters.first]);
-    }
-
-    // Small
-    if (shortest < 80) {
-      return PieceInfoLayout(lines: [piece.label]);
-    }
-
-    // Normal
-    if (shortest < 160) {
-      return PieceInfoLayout(lines: [piece.label, piece.sizeLabel]);
-    }
-
-    // Large
     return PieceInfoLayout(
-      lines: [piece.label, piece.sizeLabel, 'Qty ${piece.quantity}'],
+      lines: [
+        if (showLabels && piece.label.isNotEmpty)
+          shortest < 40 ? piece.label.characters.first : piece.label,
+        if (showDimensions && (shortest >= 80 || !showLabels)) piece.sizeLabel,
+        if (showLabels && shortest >= 160) 'Qty ${piece.quantity}',
+      ],
     );
   }
 }

@@ -28,8 +28,44 @@ final class SheetViewerController extends ChangeNotifier {
 
   final PieceStatusController status = PieceStatusController();
 
+  Size get viewportSize => _viewportSize;
+
   void setViewportSize(Size size) {
     _viewportSize = size;
+  }
+
+  // Keep the same point under the viewport center and preserve zoom relative
+  // to Fit when changing between embedded and full-screen canvases.
+  void restoreAfterResize(Size oldSize) {
+    final from = _fitScale(oldSize, 24);
+    final to = _fitScale(_viewportSize, 24);
+    if (from <= 0 || to <= 0 || oldSize == _viewportSize) return;
+    final ratio = to / from;
+    final center = oldSize.center(Offset.zero);
+    _viewport = _viewport.copyWith(
+      scale: scale * ratio,
+      offset: _viewportSize.center(Offset.zero) + (offset - center) * ratio,
+    );
+    notifyListeners();
+  }
+
+  /// Reveal a list selection without opening the host app's detail view.
+  void revealPiece(Piece piece) {
+    final rect = Rect.fromCenter(
+      center: piece.bounds.center * scale + offset,
+      width: piece.bounds.width * scale,
+      height: piece.bounds.height * scale,
+    );
+    final visible = (Offset.zero & _viewportSize).deflate(4);
+    if (!visible.contains(rect.topLeft) ||
+        !visible.contains(rect.bottomRight)) {
+      if (rect.width > visible.width || rect.height > visible.height) {
+        fitToScreen();
+      } else {
+        setOffset(visible.center - piece.bounds.center * scale);
+      }
+    }
+    selection.select(piece);
   }
 
   void selectPiece(Piece? piece) {
@@ -70,6 +106,8 @@ final class SheetViewerController extends ChangeNotifier {
 
   void setLayout(SheetLayout layout) {
     _layout = layout;
+    selection.clear();
+    _hoveredPiece = null;
 
     if (_currentSheetIndex >= layout.sheets.length) {
       _currentSheetIndex = 0;
@@ -88,29 +126,15 @@ final class SheetViewerController extends ChangeNotifier {
     }
 
     _currentSheetIndex = index;
+    selection.clear();
+    _hoveredPiece = null;
 
     notifyListeners();
   }
 
-  void nextSheet() {
-    if (_currentSheetIndex >= _layout.sheets.length - 1) {
-      return;
-    }
+  void nextSheet() => showSheet(_currentSheetIndex + 1);
 
-    _currentSheetIndex++;
-
-    notifyListeners();
-  }
-
-  void previousSheet() {
-    if (_currentSheetIndex <= 0) {
-      return;
-    }
-
-    _currentSheetIndex--;
-
-    notifyListeners();
-  }
+  void previousSheet() => showSheet(_currentSheetIndex - 1);
 
   //--------------------------------------------------------------------------
   // Viewport
@@ -150,22 +174,17 @@ final class SheetViewerController extends ChangeNotifier {
     notifyListeners();
   }
 
+  double _fitScale(Size size, double padding) {
+    final x = (size.width - padding * 2) / currentSheet.width;
+    final y = (size.height - padding * 2) / currentSheet.height;
+    return x < y ? x : y;
+  }
+
   /// Fits the current sheet into the available viewport.
-  //void fitToScreen(Size viewportSize, {double padding = 24}) {
   void fitToScreen({double padding = 24}) {
     final sheet = currentSheet;
-
-    final availableWidth = _viewportSize.width - padding * 2;
-    final availableHeight = _viewportSize.height - padding * 2;
-
-    if (availableWidth <= 0 || availableHeight <= 0) {
-      return;
-    }
-
-    final scaleX = availableWidth / sheet.width;
-    final scaleY = availableHeight / sheet.height;
-
-    final scale = scaleX < scaleY ? scaleX : scaleY;
+    final scale = _fitScale(_viewportSize, padding);
+    if (scale <= 0) return;
 
     final offset = Offset(
       (_viewportSize.width - sheet.width * scale) / 2,
@@ -256,8 +275,12 @@ final class SheetViewerController extends ChangeNotifier {
     final maxY = margin;
 
     return Offset(
-      offset.dx.clamp(minX, maxX).toDouble(),
-      offset.dy.clamp(minY, maxY).toDouble(),
+      minX > maxX
+          ? (viewport.width - sheetWidth) / 2
+          : offset.dx.clamp(minX, maxX).toDouble(),
+      minY > maxY
+          ? (viewport.height - sheetHeight) / 2
+          : offset.dy.clamp(minY, maxY).toDouble(),
     );
   }
 

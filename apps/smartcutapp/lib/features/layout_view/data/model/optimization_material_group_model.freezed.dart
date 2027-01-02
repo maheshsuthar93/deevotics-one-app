@@ -361,7 +361,7 @@ $MaterialModelCopyWith<$Res> get material {
 /// @nodoc
 mixin _$Optimization {
 
- String get id; String get optimizationNo; String get orderId; String get status;
+ String get id; String get optimizationNo; double? get kerf; String get orderId; String get status;
 /// Create a copy of Optimization
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -375,20 +375,20 @@ $OptimizationCopyWith<Optimization> get copyWith => _$OptimizationCopyWithImpl<O
 @override
 bool operator ==(Object other) {
   final _this = this as Optimization;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Optimization&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.optimizationNo, _this.optimizationNo) || other.optimizationNo == _this.optimizationNo)&&(identical(other.orderId, _this.orderId) || other.orderId == _this.orderId)&&(identical(other.status, _this.status) || other.status == _this.status));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Optimization&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.optimizationNo, _this.optimizationNo) || other.optimizationNo == _this.optimizationNo)&&(identical(other.kerf, _this.kerf) || other.kerf == _this.kerf)&&(identical(other.orderId, _this.orderId) || other.orderId == _this.orderId)&&(identical(other.status, _this.status) || other.status == _this.status));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Optimization;
-  return Object.hash(runtimeType,_this.id,_this.optimizationNo,_this.orderId,_this.status);
+  return Object.hash(runtimeType,_this.id,_this.optimizationNo,_this.kerf,_this.orderId,_this.status);
 }
 
 @override
 String toString() {
   final _this = this as Optimization;
-  return 'Optimization(id: ${_this.id}, optimizationNo: ${_this.optimizationNo}, orderId: ${_this.orderId}, status: ${_this.status})';
+  return 'Optimization(id: ${_this.id}, optimizationNo: ${_this.optimizationNo}, kerf: ${_this.kerf}, orderId: ${_this.orderId}, status: ${_this.status})';
 }
 
 
@@ -399,7 +399,7 @@ abstract mixin class $OptimizationCopyWith<$Res>  {
   factory $OptimizationCopyWith(Optimization value, $Res Function(Optimization) _then) = _$OptimizationCopyWithImpl;
 @useResult
 $Res call({
- String id, String optimizationNo, String orderId, String status
+ String id, String optimizationNo, double? kerf, String orderId, String status
 });
 
 
@@ -416,11 +416,12 @@ class _$OptimizationCopyWithImpl<$Res>
 
 /// Create a copy of Optimization
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? optimizationNo = null,Object? orderId = null,Object? status = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? optimizationNo = null,Object? kerf = freezed,Object? orderId = null,Object? status = null,}) {
   return _then(Optimization(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,optimizationNo: null == optimizationNo ? _self.optimizationNo : optimizationNo // ignore: cast_nullable_to_non_nullable
-as String,orderId: null == orderId ? _self.orderId : orderId // ignore: cast_nullable_to_non_nullable
+as String,kerf: freezed == kerf ? _self.kerf : kerf // ignore: cast_nullable_to_non_nullable
+as double?,orderId: null == orderId ? _self.orderId : orderId // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,
   ));
@@ -507,10 +508,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String optimizationNo,  String orderId,  String status)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String optimizationNo,  double? kerf,  String orderId,  String status)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Optimization() when $default != null:
-return $default(_that.id,_that.optimizationNo,_that.orderId,_that.status);case _:
+return $default(_that.id,_that.optimizationNo,_that.kerf,_that.orderId,_that.status);case _:
   return orElse();
 
 }
@@ -528,10 +529,10 @@ return $default(_that.id,_that.optimizationNo,_that.orderId,_that.status);case _
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String optimizationNo,  String orderId,  String status)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String optimizationNo,  double? kerf,  String orderId,  String status)  $default,) {final _that = this;
 switch (_that) {
 case _Optimization():
-return $default(_that.id,_that.optimizationNo,_that.orderId,_that.status);case _:
+return $default(_that.id,_that.optimizationNo,_that.kerf,_that.orderId,_that.status);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -548,10 +549,10 @@ return $default(_that.id,_that.optimizationNo,_that.orderId,_that.status);case _
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String optimizationNo,  String orderId,  String status)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String optimizationNo,  double? kerf,  String orderId,  String status)?  $default,) {final _that = this;
 switch (_that) {
 case _Optimization() when $default != null:
-return $default(_that.id,_that.optimizationNo,_that.orderId,_that.status);case _:
+return $default(_that.id,_that.optimizationNo,_that.kerf,_that.orderId,_that.status);case _:
   return null;
 
 }
@@ -563,11 +564,12 @@ return $default(_that.id,_that.optimizationNo,_that.orderId,_that.status);case _
 @JsonSerializable()
 
 class _Optimization implements Optimization {
-  const _Optimization({required this.id, required this.optimizationNo, required this.orderId, required this.status});
+  const _Optimization({required this.id, required this.optimizationNo, this.kerf, required this.orderId, required this.status});
   factory _Optimization.fromJson(Map<String, dynamic> json) => _$OptimizationFromJson(json);
 
 @override final  String id;
 @override final  String optimizationNo;
+@override final  double? kerf;
 @override final  String orderId;
 @override final  String status;
 
@@ -584,18 +586,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Optimization&&(identical(other.id, id) || other.id == id)&&(identical(other.optimizationNo, optimizationNo) || other.optimizationNo == optimizationNo)&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.status, status) || other.status == status));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Optimization&&(identical(other.id, id) || other.id == id)&&(identical(other.optimizationNo, optimizationNo) || other.optimizationNo == optimizationNo)&&(identical(other.kerf, kerf) || other.kerf == kerf)&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.status, status) || other.status == status));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,optimizationNo,orderId,status);
+    return Object.hash(runtimeType,id,optimizationNo,kerf,orderId,status);
 }
 
 @override
 String toString() {
-    return 'Optimization(id: $id, optimizationNo: $optimizationNo, orderId: $orderId, status: $status)';
+    return 'Optimization(id: $id, optimizationNo: $optimizationNo, kerf: $kerf, orderId: $orderId, status: $status)';
 }
 
 
@@ -606,7 +608,7 @@ abstract mixin class _$OptimizationCopyWith<$Res> implements $OptimizationCopyWi
   factory _$OptimizationCopyWith(_Optimization value, $Res Function(_Optimization) _then) = __$OptimizationCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String optimizationNo, String orderId, String status
+ String id, String optimizationNo, double? kerf, String orderId, String status
 });
 
 
@@ -623,11 +625,12 @@ class __$OptimizationCopyWithImpl<$Res>
 
 /// Create a copy of Optimization
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? optimizationNo = null,Object? orderId = null,Object? status = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? optimizationNo = null,Object? kerf = freezed,Object? orderId = null,Object? status = null,}) {
   return _then(_Optimization(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,optimizationNo: null == optimizationNo ? _self.optimizationNo : optimizationNo // ignore: cast_nullable_to_non_nullable
-as String,orderId: null == orderId ? _self.orderId : orderId // ignore: cast_nullable_to_non_nullable
+as String,kerf: freezed == kerf ? _self.kerf : kerf // ignore: cast_nullable_to_non_nullable
+as double?,orderId: null == orderId ? _self.orderId : orderId // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,
   ));

@@ -9,10 +9,16 @@ class SheetViewerToolbar extends StatelessWidget {
     super.key,
     required this.controller,
     required this.callbacks,
+    this.partsButton,
+    this.visibilityMenu,
+    this.fullScreenButton,
   });
 
   final SheetViewerController controller;
   final SheetViewerCallbacks callbacks;
+  final Widget? partsButton;
+  final Widget? visibilityMenu;
+  final Widget? fullScreenButton;
 
   @override
   Widget build(BuildContext context) {
@@ -64,10 +70,15 @@ class SheetViewerToolbar extends StatelessWidget {
         Expanded(
           child: Align(
             alignment: Alignment.centerLeft,
-            child: SheetNavigator(controller: controller),
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: SheetNavigator(controller: controller),
+            ),
           ),
         ),
 
+        ?partsButton,
+        ?visibilityMenu,
         _zoomButtons(),
 
         const SizedBox(width: 8),
@@ -77,6 +88,7 @@ class SheetViewerToolbar extends StatelessWidget {
         const SizedBox(width: 12),
 
         _zoomChip(theme, zoom),
+        ?fullScreenButton,
       ],
     );
   }
@@ -88,14 +100,22 @@ class SheetViewerToolbar extends StatelessWidget {
   Widget _buildTablet(ThemeData theme, int current, int total, int zoom) {
     return Row(
       children: [
-        _sheetChip(current, total),
+        Expanded(
+          child: FittedBox(
+            alignment: Alignment.centerLeft,
+            fit: BoxFit.scaleDown,
+            child: _sheetChip(current, total),
+          ),
+        ),
 
         const SizedBox(width: 8),
 
         _navigationButtons(current, total),
 
-        const Spacer(),
+        const SizedBox(width: 4),
 
+        ?partsButton,
+        ?visibilityMenu,
         _zoomButtons(),
 
         const SizedBox(width: 8),
@@ -105,6 +125,7 @@ class SheetViewerToolbar extends StatelessWidget {
         const SizedBox(width: 12),
 
         _zoomChip(theme, zoom),
+        ?fullScreenButton,
       ],
     );
   }
@@ -120,21 +141,15 @@ class SheetViewerToolbar extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            _sheetChip(current, total),
-            Row(
-              children: [
-                IconButton(
-                  tooltip: 'Previous Sheet',
-                  onPressed: current > 1 ? controller.previousSheet : null,
-                  icon: const Icon(Icons.chevron_left),
-                ),
-                IconButton(
-                  tooltip: 'Next Sheet',
-                  onPressed: current < total ? controller.nextSheet : null,
-                  icon: const Icon(Icons.chevron_right),
-                ),
-              ],
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: _sheetChip(current, total),
+              ),
             ),
+            ?visibilityMenu,
+            ?fullScreenButton,
+            _navigationButtons(current, total),
           ],
         ),
 
@@ -142,15 +157,20 @@ class SheetViewerToolbar extends StatelessWidget {
 
         Row(
           children: [
+            ?partsButton,
             _zoomButtons(),
 
             const SizedBox(width: 8),
 
             _fitButton(),
 
-            const Spacer(),
-
-            _zoomChip(theme, zoom),
+            Expanded(
+              child: FittedBox(
+                alignment: Alignment.centerRight,
+                fit: BoxFit.scaleDown,
+                child: _zoomChip(theme, zoom),
+              ),
+            ),
           ],
         ),
       ],

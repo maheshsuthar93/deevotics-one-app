@@ -14,6 +14,8 @@ final class KerfRenderer implements Renderer {
 
   @override
   void paint(Canvas canvas, RenderContext context, RenderScene scene) {
+    if (!context.theme.showKerf) return;
+
     final pieces = scene.pieces
         .where((item) => item.piece.type == PieceType.normal)
         .toList(growable: false);
@@ -50,7 +52,9 @@ final class KerfRenderer implements Renderer {
     final right = firstIsLeft ? second : first;
     final width = right.left - left.right;
     final overlapTop = left.top > right.top ? left.top : right.top;
-    final overlapBottom = left.bottom < right.bottom ? left.bottom : right.bottom;
+    final overlapBottom = left.bottom < right.bottom
+        ? left.bottom
+        : right.bottom;
 
     if (width > 0 && overlapBottom > overlapTop) {
       final x = (left.right + right.left) / 2;

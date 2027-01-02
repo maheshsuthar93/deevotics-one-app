@@ -63,6 +63,7 @@ class SheetViewerThemeData {
     this.edgeBandColor = const Color(0xFF1565C0),
     this.showEdgeBand = true,
     this.showDimensions = true,
+    this.showKerf = true,
     this.dimensionStyle = const TextStyle(fontSize: 10, color: Colors.black54),
     this.selectionColor = const Color(0xFF1976D2),
     this.selectionStrokeWidth = 2.5,
@@ -74,6 +75,7 @@ class SheetViewerThemeData {
 
   final Color selectionHandleColor;
   final bool showDimensions;
+  final bool showKerf;
 
   final TextStyle dimensionStyle;
 
@@ -184,6 +186,8 @@ class SheetViewerThemeData {
     Color? grainColor,
     double? grainStrokeWidth,
     bool? showLabels,
+    bool? showDimensions,
+    bool? showKerf,
     TextStyle? labelStyle,
     TextStyle? titleStyle,
     TextStyle? subtitleStyle,
@@ -210,6 +214,8 @@ class SheetViewerThemeData {
       grainColor: grainColor ?? this.grainColor,
       grainStrokeWidth: grainStrokeWidth ?? this.grainStrokeWidth,
       showLabels: showLabels ?? this.showLabels,
+      showDimensions: showDimensions ?? this.showDimensions,
+      showKerf: showKerf ?? this.showKerf,
       labelStyle: labelStyle ?? this.labelStyle,
       titleStyle: titleStyle ?? this.titleStyle,
       subtitleStyle: subtitleStyle ?? this.subtitleStyle,
@@ -270,6 +276,8 @@ class SheetViewerThemeData {
           grainColor == other.grainColor &&
           grainStrokeWidth == other.grainStrokeWidth &&
           showLabels == other.showLabels &&
+          showDimensions == other.showDimensions &&
+          showKerf == other.showKerf &&
           labelStyle == other.labelStyle &&
           titleStyle == other.titleStyle &&
           subtitleStyle == other.subtitleStyle &&
@@ -297,6 +305,8 @@ class SheetViewerThemeData {
     grainColor,
     grainStrokeWidth,
     showLabels,
+    showDimensions,
+    showKerf,
     labelStyle,
     titleStyle,
     subtitleStyle,

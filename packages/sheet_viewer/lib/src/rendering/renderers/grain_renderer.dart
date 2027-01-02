@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../sheet_viewer.dart';
+import '../layout/grain_arrow.dart';
 import '../render_context.dart';
 import '../render_scene.dart';
 import '../renderer.dart';
@@ -15,6 +16,10 @@ final class GrainRenderer implements Renderer {
     }
 
     final paint = context.cache.paint.grain;
+    final arrowPaint = Paint()
+      ..color = context.theme.labelStyle.color?.withAlpha(165) ?? Colors.black54
+      ..strokeWidth = 1.6
+      ..strokeCap = StrokeCap.round;
 
     for (final renderPiece in scene.pieces) {
       final piece = renderPiece.piece;
@@ -41,6 +46,21 @@ final class GrainRenderer implements Renderer {
           break;
       }
 
+      final arrow = grainArrow(rect, piece.grainDirection);
+      if (arrow != null) {
+        final delta = arrow.end - arrow.start;
+        final axis = delta / delta.distance;
+        final wing = Offset(-axis.dy, axis.dx) * 3.5;
+        canvas.drawLine(arrow.start, arrow.end, arrowPaint);
+        for (final side in [wing, -wing]) {
+          canvas.drawLine(
+            arrow.start,
+            arrow.start + axis * 5 + side,
+            arrowPaint,
+          );
+          canvas.drawLine(arrow.end, arrow.end - axis * 5 + side, arrowPaint);
+        }
+      }
       canvas.restore();
     }
   }

@@ -64,7 +64,18 @@ class _SheetViewState extends State<SheetView>
       builder: (context, constraints) {
         final size = Size(constraints.maxWidth, constraints.maxHeight);
 
-        widget.controller.setViewportSize(size);
+        final controller = widget.controller;
+        final oldSize = controller.viewportSize;
+        controller.setViewportSize(size);
+        if (oldSize != size && !oldSize.isEmpty) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted &&
+                widget.controller == controller &&
+                controller.viewportSize == size) {
+              controller.restoreAfterResize(oldSize);
+            }
+          });
+        }
 
         return GestureLayer(
           controller: widget.controller,

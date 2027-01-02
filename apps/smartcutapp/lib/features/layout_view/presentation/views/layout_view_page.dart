@@ -395,6 +395,21 @@ class _LayoutViewPageState extends BaseState<LayoutViewPage> {
     );
   }
 
+  Widget _legendItem(Widget marker, String label) => Row(
+    mainAxisSize: MainAxisSize.min,
+    spacing: 6,
+    children: [
+      marker,
+      Text(
+        label,
+        style: AppTextStyle.labelSmall
+            .responsive(context)
+            .regular
+            .copyWith(color: AppColors.textSecondary),
+      ),
+    ],
+  );
+
   Widget _selectedSheetInfo(LayoutViewViewModel vm) {
     final selectedSheet = vm.selectedSheet;
     if (selectedSheet == null) return const SizedBox.shrink();
@@ -421,21 +436,33 @@ class _LayoutViewPageState extends BaseState<LayoutViewPage> {
                 ),
               ],
             ),
-            Row(
-              mainAxisSize: MainAxisSize.min,
+            Wrap(
+              spacing: 16,
+              runSpacing: 8,
               children: [
-                const CustomPaint(
-                  size: Size(24, 8),
-                  painter: _KerfLegendLinePainter(),
+                _legendItem(
+                  const CustomPaint(
+                    size: Size(24, 8),
+                    painter: _KerfLegendLinePainter(),
+                  ),
+                  'Kerf gaps',
                 ),
-                const SizedBox(width: 4),
-                Text(
-                  'Orange dashed lines mark kerf gaps',
-                  style: AppTextStyle.labelSmall
-                      .responsive(context)
-                      .regular
-                      .copyWith(color: AppColors.textSecondary),
-                ),
+                for (final status in RemainingAreaStatus.values)
+                  if (selectedSheet.remainingAreas.any(
+                    (area) => area.status == status,
+                  ))
+                    _legendItem(
+                      Container(
+                        width: 18,
+                        height: 12,
+                        decoration: BoxDecoration(
+                          color: status.viewerStyle.fill,
+                          border: Border.all(color: status.viewerStyle.hatch),
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                      status.viewerLabel,
+                    ),
               ],
             ),
             Row(

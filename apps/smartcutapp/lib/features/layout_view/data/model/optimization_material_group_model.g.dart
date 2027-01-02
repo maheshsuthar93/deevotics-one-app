@@ -46,6 +46,7 @@ _Optimization _$OptimizationFromJson(Map<String, dynamic> json) =>
     _Optimization(
       id: json['id'] as String,
       optimizationNo: json['optimizationNo'] as String,
+      kerf: (json['kerf'] as num?)?.toDouble(),
       orderId: json['orderId'] as String,
       status: json['status'] as String,
     );
@@ -54,6 +55,7 @@ Map<String, dynamic> _$OptimizationToJson(_Optimization instance) =>
     <String, dynamic>{
       'id': instance.id,
       'optimizationNo': instance.optimizationNo,
+      'kerf': instance.kerf,
       'orderId': instance.orderId,
       'status': instance.status,
     };

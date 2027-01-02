@@ -38,8 +38,8 @@ class SheetViewerStatusBar extends StatelessWidget {
   }
 
   Widget _buildDesktop(ThemeData theme) {
-    return SizedBox(
-      height: 52,
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 52),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: Row(
@@ -67,9 +67,14 @@ class SheetViewerStatusBar extends StatelessWidget {
               style: theme.textTheme.labelLarge,
             ),
 
-            const Spacer(),
-
-            _statusLegend(),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Align(
+                alignment: Alignment.centerRight,
+                heightFactor: 1,
+                child: _statusLegend(),
+              ),
+            ),
           ],
         ),
       ),

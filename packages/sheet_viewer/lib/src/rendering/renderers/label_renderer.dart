@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../layout/piece_info_layout.dart';
+import '../layout/grain_arrow.dart';
 import '../render_context.dart';
 import '../render_scene.dart';
 import '../renderer.dart';
@@ -12,7 +13,7 @@ final class LabelRenderer implements Renderer {
 
   @override
   void paint(Canvas canvas, RenderContext context, RenderScene scene) {
-    if (!context.theme.showLabels) {
+    if (!context.theme.showLabels && !context.theme.showDimensions) {
       return;
     }
 
@@ -21,6 +22,8 @@ final class LabelRenderer implements Renderer {
 
       final info = PieceInfoLayout.build(
         piece: renderPiece.piece,
+        showLabels: context.theme.showLabels,
+        showDimensions: context.theme.showDimensions,
         width: rect.width,
         height: rect.height,
       );
@@ -36,10 +39,14 @@ final class LabelRenderer implements Renderer {
         maxLines: info.lines.length,
       );
 
-      final fit = fitPieceLabel(rect.size, painter.size);
+      final arrow = context.theme.showGrain
+          ? grainArrow(rect, renderPiece.piece.grainDirection)
+          : null;
+      final labelRect = arrow?.labelRect ?? rect;
+      final fit = fitPieceLabel(labelRect.size, painter.size);
       canvas.save();
-      canvas.clipRect(rect);
-      canvas.translate(rect.center.dx, rect.center.dy);
+      canvas.clipRect(labelRect);
+      canvas.translate(labelRect.center.dx, labelRect.center.dy);
       if (fit.vertical) canvas.rotate(-math.pi / 2);
       canvas.scale(fit.scale);
       painter.paint(canvas, Offset(-painter.width / 2, -painter.height / 2));

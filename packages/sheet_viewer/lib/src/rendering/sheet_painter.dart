@@ -14,7 +14,7 @@ final class SheetPainter extends CustomPainter {
     required this.pipeline,
   }) : _cache = RenderCache(theme: theme),
        _sceneBuilder = const RenderSceneBuilder(),
-       super(repaint: controller);
+       super(repaint: Listenable.merge([controller, controller.selection]));
 
   final SheetViewerController controller;
 
