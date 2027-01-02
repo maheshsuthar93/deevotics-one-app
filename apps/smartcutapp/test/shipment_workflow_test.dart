@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 class _Api extends Fake implements ApiClient {
   String shipment = 'PENDING', package = 'PACKING';
   String? blocker;
+  int count = 1;
   Response _response(String path, dynamic data) => Response(
     requestOptions: RequestOptions(path: path),
     data: {'success': true, 'message': 'OK', 'statusCode': 200, 'data': data},
@@ -28,6 +29,14 @@ class _Api extends Fake implements ApiClient {
           'itemsCount': 1,
           'status': package,
         },
+        for (int i = 2; i <= count; i++)
+          {
+            'id': 'p$i',
+            'packageCode': 'PKG-${i.toString().padLeft(4, '0')}',
+            'packageNumber': i,
+            'hardwareCount': 2,
+            'status': 'LOADED',
+          },
       ]);
     }
     return _response(path, {
@@ -94,7 +103,7 @@ void main() {
     await open(tester);
     await confirm(tester, 'Mark as Packed');
     expect(find.text('Mark as Loaded'), findsOneWidget);
-    expect(find.text('Edit'), findsNothing);
+    expect(find.byTooltip('Edit PKG-0001'), findsNothing);
   });
   testWidgets('Dispatch remains disabled if a piece is missing', (
     tester,
@@ -149,4 +158,29 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('Search spans pages and combines with status filters', (
+    tester,
+  ) async {
+    api.count = 12;
+    await open(tester);
+    expect(find.text('PKG-0012'), findsNothing);
+    final next = find.byTooltip('Next page');
+    await tester.ensureVisible(next);
+    await tester.pumpAndSettle();
+    await tester.tap(next);
+    await tester.pumpAndSettle();
+    expect(find.text('PKG-0012'), findsOneWidget);
+    final search = find.byType(TextField);
+    await tester.ensureVisible(search);
+    await tester.enterText(search, 'pkg-0001');
+    await tester.pumpAndSettle();
+    expect(find.text('PKG-0001'), findsOneWidget);
+    expect(find.text('11 of 12 loaded'), findsOneWidget);
+    await tester.ensureVisible(find.text('Loaded (11)'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Loaded (11)'));
+    await tester.pumpAndSettle();
+    expect(find.text('No matches · Show all packages'), findsOneWidget);
+  });
 }

@@ -67,6 +67,21 @@ class _ShipmentDetailPageState extends BaseState<ShipmentDetailPage> {
   }
 
   String? _filter;
+  static const _pageSize = 10;
+  int _page = 0;
+  final _search = TextEditingController();
+  void _resetList() {
+    _page = 0;
+    _search.clear();
+    _filter = null;
+  }
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
   final _workflow = ShipmentWorkflow(sl<ApiClient>());
   bool _busy = false;
   bool get _pending => _viewModel.shipment?.status == ShipmentStatus.pending;
@@ -433,9 +448,21 @@ class _ShipmentDetailPageState extends BaseState<ShipmentDetailPage> {
   );
 
   Widget _packages(List<ShipmentPackageModel> packages, int loaded) {
-    final filtered = packages.where(
-      (p) => _filter == null || p.status == _filter,
-    );
+    final query = _search.text.trim().toLowerCase();
+    final filtered = packages
+        .where(
+          (p) =>
+              (_filter == null || p.status == _filter) &&
+              p.packageCode.toLowerCase().contains(query),
+        )
+        .toList();
+    final start = filtered.isEmpty
+        ? 0
+        : (_page * _pageSize).clamp(
+            0,
+            ((filtered.length - 1) ~/ _pageSize) * _pageSize,
+          );
+    final visible = filtered.skip(start).take(_pageSize);
     final total = packages.length;
     return _panel(
       Column(
@@ -443,7 +470,10 @@ class _ShipmentDetailPageState extends BaseState<ShipmentDetailPage> {
         spacing: 14,
         children: [
           _adaptiveRow(
-            Text('Packages', style: Theme.of(context).textTheme.titleLarge),
+            Text(
+              'Packages ($total)',
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
             _pending
                 ? Wrap(
                     spacing: 8,
@@ -495,35 +525,151 @@ class _ShipmentDetailPageState extends BaseState<ShipmentDetailPage> {
               minHeight: 6,
               borderRadius: BorderRadius.circular(6),
             ),
-            Wrap(
-              spacing: 6,
-              runSpacing: 4,
-              children: [
-                for (final status in [null, 'PACKING', 'PACKED', 'LOADED'])
-                  ChoiceChip(
-                    showCheckmark: false,
-                    selected: _filter == status,
-                    onSelected: (_) => setState(() => _filter = status),
-                    label: Text(
-                      '${_label(status)} (${status == null ? total : packages.where((p) => p.status == status).length})',
+            _adaptiveRow(
+              Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                children: [
+                  for (final status in [null, 'PACKING', 'PACKED', 'LOADED'])
+                    ChoiceChip(
+                      showCheckmark: false,
+                      selected: _filter == status,
+                      onSelected: (_) => setState(() {
+                        _filter = status;
+                        _page = 0;
+                      }),
+                      label: Text(
+                        '${_label(status)} (${status == null ? total : packages.where((p) => p.status == status).length})',
+                      ),
+                    ),
+                ],
+              ),
+
+              SizedBox(
+                width: 240,
+                child: TextField(
+                  controller: _search,
+                  onChanged: (_) => setState(() => _page = 0),
+                  decoration: InputDecoration(
+                    hintText: 'Search package code',
+                    isDense: true,
+                    prefixIcon: const Icon(Icons.search, size: 20),
+                    suffixIcon: _search.text.isEmpty
+                        ? null
+                        : IconButton(
+                            tooltip: 'Clear search',
+                            onPressed: () => setState(() {
+                              _search.clear();
+                              _page = 0;
+                            }),
+                            icon: const Icon(Icons.close, size: 18),
+                          ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8),
                     ),
                   ),
-              ],
+                ),
+              ),
+              780,
             ),
             if (filtered.isEmpty)
               TextButton(
-                onPressed: () => setState(() => _filter = null),
+                onPressed: () => setState(_resetList),
                 child: const Text('No matches · Show all packages'),
+              )
+            else
+              LayoutBuilder(
+                builder: (context, size) {
+                  final table =
+                      size.maxWidth >=
+                      660 * MediaQuery.textScalerOf(context).scale(1);
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: table ? 0 : 10,
+                    children: [
+                      if (table)
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 10,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.lightNeutral,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: DefaultTextStyle(
+                            style: const TextStyle(
+                              color: AppColors.textSecondary,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                            ),
+                            child: _columns(
+                              const Text('Package'),
+                              const Text('Contents'),
+                              const Text('Status'),
+                              const Text('Actions', textAlign: TextAlign.end),
+                            ),
+                          ),
+                        ),
+                      for (final pkg in visible) ...[
+                        _packageRow(pkg, table),
+                        if (table)
+                          const Divider(
+                            height: 1,
+                            color: AppColors.borderColor,
+                          ),
+                      ],
+                    ],
+                  );
+                },
               ),
-            for (final pkg in filtered) ...[
-              const Divider(height: 1, color: AppColors.borderColor),
-              _packageRow(pkg),
-            ],
+            if (filtered.length > _pageSize)
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      '${start + 1}–${start + visible.length} of ${filtered.length}',
+                      style: const TextStyle(color: AppColors.textSecondary),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: 'Previous page',
+                    onPressed: start == 0
+                        ? null
+                        : () => setState(() => _page = start ~/ _pageSize - 1),
+                    icon: const Icon(Icons.chevron_left),
+                  ),
+                  IconButton(
+                    tooltip: 'Next page',
+                    onPressed: start + _pageSize >= filtered.length
+                        ? null
+                        : () => setState(() => _page = start ~/ _pageSize + 1),
+                    icon: const Icon(Icons.chevron_right),
+                  ),
+                ],
+              ),
           ],
         ],
       ),
     );
   }
+
+  Widget _columns(
+    Widget code,
+    Widget contents,
+    Widget status,
+    Widget actions,
+  ) => Row(
+    children: [
+      Expanded(child: code),
+      Expanded(child: contents),
+      SizedBox(
+        width: 94,
+        child: Align(alignment: Alignment.centerLeft, child: status),
+      ),
+      SizedBox(width: _pending ? 300 : 154, child: actions),
+    ],
+  );
 
   String _label(String? status) => switch (status) {
     null => 'All',
@@ -557,7 +703,7 @@ class _ShipmentDetailPageState extends BaseState<ShipmentDetailPage> {
     );
   }
 
-  Widget _packageRow(ShipmentPackageModel pkg) {
+  Widget _packageRow(ShipmentPackageModel pkg, bool table) {
     final pieces = pkg.itemsCount ?? 0, hardware = pkg.hardwareCount ?? 0;
     final empty = pieces + hardware == 0;
     final draft = pkg.status == 'PACKING';
@@ -566,78 +712,118 @@ class _ShipmentDetailPageState extends BaseState<ShipmentDetailPage> {
       'PACKED' => WorkflowAction.load,
       _ => null,
     };
-    return _adaptiveRow(
-      InkWell(
-        onTap: () => _details(pkg),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 4,
-          children: [
-            Wrap(
-              spacing: 8,
-              runSpacing: 4,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                Text(
-                  pkg.packageCode,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                _badge(_label(pkg.status ?? 'Unknown')),
-              ],
-            ),
-            Text(
-              empty
-                  ? 'Empty draft'
-                  : pieces > 0
-                  ? '$pieces physical ${pieces == 1 ? "piece" : "pieces"}'
-                  : '$hardware hardware ${hardware == 1 ? "line" : "lines"}',
-              style: const TextStyle(color: AppColors.textSecondary),
-            ),
-          ],
-        ),
-      ),
-      Wrap(
-        spacing: 4,
-        runSpacing: 4,
-        crossAxisAlignment: WrapCrossAlignment.center,
+
+    final code = InkWell(
+      onTap: () => _details(pkg),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
+          Icon(
+            hardware > 0 ? Icons.hardware_outlined : Icons.inventory_2_outlined,
+            size: 18,
+            color: AppColors.primaryColor,
+          ),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              pkg.packageCode,
+              style: const TextStyle(
+                color: AppColors.primaryColor,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    final contents = Text(
+      empty
+          ? 'Empty draft'
+          : pieces > 0
+          ? '$pieces physical ${pieces == 1 ? "piece" : "pieces"}'
+          : '$hardware hardware ${hardware == 1 ? "line" : "lines"}',
+      style: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
+    );
+    final status = _badge(_label(pkg.status ?? 'Unknown'));
+    final actions = Wrap(
+      alignment: WrapAlignment.end,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        if (_pending && next != null)
+          OutlinedButton(
+            style: OutlinedButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+            ),
+            onPressed: () => _perform(next, pkg),
+            child: Text(next.label),
+          ),
+        if (_pending && draft)
+          IconButton(
+            tooltip: 'Edit ${pkg.packageCode}',
+            onPressed: () => _edit(pkg),
+            icon: const Icon(Icons.edit_outlined, size: 19),
+          ),
+        if (next == null || !_pending)
           TextButton(
             onPressed: () => _details(pkg),
             child: const Text('View contents'),
+          )
+        else
+          IconButton(
+            tooltip: 'View contents',
+            onPressed: () => _details(pkg),
+            icon: const Icon(Icons.visibility_outlined, size: 19),
           ),
-          if (_pending) ...[
-            if (draft)
-              TextButton(
-                onPressed: () => _edit(pkg),
-                child: const Text('Edit'),
+        if (_pending)
+          PopupMenuButton<WorkflowAction>(
+            tooltip: 'Options for ${pkg.packageCode}',
+            onSelected: (action) => _perform(action, pkg),
+            itemBuilder: (_) => [
+              const PopupMenuItem(
+                value: WorkflowAction.remove,
+                child: Text('Remove from Shipment'),
               ),
-            if (next != null)
-              OutlinedButton(
-                onPressed: () => _perform(next, pkg),
-                child: Text(next.label),
-              ),
-            PopupMenuButton<WorkflowAction>(
-              tooltip: 'Options for ${pkg.packageCode}',
-              onSelected: (action) => _perform(action, pkg),
-              itemBuilder: (_) => [
+              if (empty && draft)
                 const PopupMenuItem(
-                  value: WorkflowAction.remove,
-                  child: Text('Remove from Shipment'),
-                ),
-                if (empty && draft)
-                  const PopupMenuItem(
-                    value: WorkflowAction.delete,
-                    child: Text(
-                      'Delete Draft',
-                      style: TextStyle(color: AppColors.errorColor),
-                    ),
+                  value: WorkflowAction.delete,
+                  child: Text(
+                    'Delete Draft',
+                    style: TextStyle(color: AppColors.errorColor),
                   ),
-              ],
-            ),
-          ],
-        ],
+                ),
+            ],
+          ),
+      ],
+    );
+    if (table) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        child: _columns(code, contents, status, actions),
+      );
+    }
+    return BorderedPanel(
+      margin: EdgeInsets.zero,
+      child: Material(
+        type: MaterialType.transparency,
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 8,
+            children: [
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                spacing: 8,
+                runSpacing: 6,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [code, status],
+              ),
+              contents,
+              actions,
+            ],
+          ),
+        ),
       ),
-      680,
     );
   }
 
@@ -653,7 +839,7 @@ class _ShipmentDetailPageState extends BaseState<ShipmentDetailPage> {
     }).push<String>(context);
     if (!mounted) return;
     if (result != null) {
-      _filter = null;
+      _resetList();
       _feedback(result);
     }
     await _viewModel.fetchShipmentDetail();
@@ -817,7 +1003,7 @@ class _ShipmentDetailPageState extends BaseState<ShipmentDetailPage> {
         warehouseId: warehouse,
       );
       if (mounted) {
-        _filter = null;
+        _resetList();
         _feedback(
           pkg == null ? 'Shipment updated' : '${pkg.packageCode} updated',
         );
